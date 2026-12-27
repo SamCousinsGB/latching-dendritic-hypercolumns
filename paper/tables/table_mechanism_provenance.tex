@@ -1,0 +1,22 @@
+\begin{table}[t]
+\centering
+\caption{Mechanism provenance in Latching Dendritic Hypercolumns (LDH). The architecture is biologically inspired; biological plausibility is not claimed as a scientific conclusion.}
+\label{tab:mechanism_provenance}
+\scriptsize
+\renewcommand{\arraystretch}{0.92}
+\begin{tabular}{>{\raggedright\arraybackslash}p{3.9cm} c >{\raggedright\arraybackslash}p{7.5cm}}
+\toprule
+Mechanism & Category & Role and relation to prior work \\
+\midrule
+Three-factor eligibility traces ($P_{W1}, E_{\text{hebb}}, E_{\text{hab}}$) & Biologically supported & Neuromodulated synaptic tagging and eligibility traces \citep{gerstner2018eligibility}; updated online in $O(1)$ memory in $T$. \\
+Homeostatic threshold sliding ($\theta_{h^\star,i}$) & Biologically supported & Intrinsic excitability homeostasis and BCM-like sliding threshold \citep{bienenstock1982bcm}. \\
+Dendritic plateau latching ($m_{i,b}$) & Simplified & Thresholded leaky latch inspired by NMDA/Ca$^{2+}$ plateau potentials; holds sparse cues in $O(1)$ state. \\
+Pairwise dendritic trunks ($C_{\text{trunk}}$) & Simplified & $n_{\text{tr}}=24$ oblique branch pairs inspired by nonlinear dendritic coincidence detection \citep{poirazi2003pyramidal}. \\
+Habituation LTD ($E_{\text{hab}}$) & Simplified & Loudness-triggered anti-Hebbian long-term depression suppressing high-energy distractors. \\
+Slow afterhyperpolarization ($c_{\text{sAHP}}$) & Simplified & Internal episode-boundary reset (external reset restores 99.95\% when $c_{\text{sAHP}}$ is removed). \\
+Sleep-aligned feedback weights ($B_{1,\text{fb}}, B_{2,\text{fb}}$) & Simplified & Aligned to $W_2, W_3$ via spontaneous unipolar ReLU covariance (sleep-phase weight mirroring, \citealp{akrout2019weight}; no weight transport, uses layer-wide burst mean subtraction). \\
+Local 1-bit teaching signal ($v_{a3}, u_{3,\text{td}}$) & Engineered / Simplified & Original LDH pairs scalar policy gradient with tonic offset $e_{3,\text{rate}}$; \texttt{LDH-likelihood} replaces both with a local reward-likelihood gradient \citep{ackley1989generalization}. \\
+Oja + Gram-Schmidt router ($R_{\text{sub}}$) and Top-1 competition & Engineered & Modular subspace router \citep{oja1982simplified} with rank $d_{\text{sub}}=3$ and single-column write protection; Gram-Schmidt acts across basis rows. \\
+\bottomrule
+\end{tabular}
+\end{table}

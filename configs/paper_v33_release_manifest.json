@@ -1,0 +1,32 @@
+{
+  "release_tag": "v3.3-paper",
+  "git_commit": "f228678",
+  "model": "CorticalHypercolumnNetworkV3(use_1step_wta=True, graded_readout_gain=0.80, use_sst=False)",
+  "license": "MIT (LICENSE)",
+  "master_repro_script": "scripts/reproduce_paper_v33.py",
+  "pinned_requirements": "configs/requirements_v33.txt",
+  "disclosures_doc": "docs/DISCLOSURES_V33.md",
+  "evidence_summary_doc": "docs/PAPER_EVIDENCE_SUMMARY_V33.md",
+  "protocols": [
+    "configs/protocol_v33.json",
+    "configs/protocol_v33_tests_A_B1.json",
+    "configs/protocol_eeg_s51_s109_prereg.json",
+    "configs/baselines_tuned_100shift.json"
+  ],
+  "raw_result_jsons_v33": [
+    "results/v33_core_and_ablations_blind11001.json",
+    "results/verify_v32_vs_v33_same_script.json",
+    "results/v33_8rule_and_gru_sweep_blind11001.json",
+    "results/v33_eeg_full53_blind11001.json",
+    "results/v33_test_a_multi_action_blind11001.json",
+    "results/v33_diag_test_a_k16_and_plateau_blind11001.json",
+    "results/v33_test_b1_gru_plus_latch_blind11001.json",
+    "results/v33_test_b1b_gru_oracle_memory_blind11001.json",
+    "results/v33_limitations_and_flops_blind11001.json",
+    "results/v33_xor100_gru_budget_sweep_blind11001.json"
+  ],
+  "figures": [
+    "results/figures/fig_v33_test_a_multi_action_scaling.svg",
+    "results/figures/fig_v33_causal_ladder_b1_b1b.svg"
+  ]
+}

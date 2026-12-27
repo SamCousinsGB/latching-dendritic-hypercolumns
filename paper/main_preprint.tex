@@ -1,0 +1,329 @@
+\documentclass[10pt]{article}
+\usepackage[preprint]{tmlr}
+
+\usepackage{amsmath,amssymb}
+\usepackage{array}
+\usepackage{booktabs}
+\usepackage{float}
+\usepackage{graphicx}
+\usepackage{hyperref}
+\usepackage{url}
+\usepackage{microtype}
+\allowdisplaybreaks
+
+\title{Latching Dendritic Hypercolumns:\\ Learning Parity Locally from One-Bit Reward}
+
+\author{\name Sam Cousins \email sam@dendritic.uk \\
+      \addr Independent Researcher}
+
+\begin{document}
+
+\maketitle
+
+\begin{abstract}
+Can a network learn nonlinear rules from delayed cues and one bit of reward without backpropagation? We study two-action, three-cue parity, where individual cues carry no linear signal and arrive among louder distractors. Latching Dendritic Hypercolumns (LDH) learn online through module-local three-factor updates using online loudness filtering, dendritic plateau latches, sleep-aligned feedback weights, and write-protected hypercolumns, without automatic differentiation, weight transport, or replay buffers. In 600 episodes per rule, original LDH averages 96.2\% accuracy across fresh seeds, while unfiltered gated recurrent units (GRUs) and bistable recurrent cells (BRCs) stay near chance. Adding the same online loudness filter lifts a backpropagated BRC from 50.3\% to 99.97\% at lower compute. Replacing LDH's teaching signal with a local reward-likelihood gradient raises parity accuracy to 99.96\%, nearly clears exception-rule stalls, and sustains accuracy over 100 rule shifts. Key limits remain: the filter assumes louder distractors, and LDH fails under equal-energy distractors, long-delay training, four-cue sixteen-action rules, partially observable reinforcement learning, shared-input electroencephalography, tuned ridge regression on electroencephalography, and post-capacity retention.
+\end{abstract}
+
+\section{Introduction}\begingroup\renewcommand\thefootnote{}\footnote{AI assistance disclosure: AI assistants were used during this project for software refactoring, experiment automation, manuscript editing, and suggesting literature connections. All experimental designs, code, analyses, and final claims were directed, verified, and approved by the author.}\addtocounter{footnote}{-1}\endgroup
+
+Learning nonlinear rules online from delayed, sparse feedback is difficult for recurrent networks trained with backpropagation through time (BPTT). In three-cue parity, a network must bind three cues separated by louder distractors using only a single terminal right-or-wrong reward. Because no individual cue correlates linearly with the correct action, BPTT must propagate credit across distracting steps while storing an activation graph over the sequence. Over long non-stationary streams, repeated gradient updates also overwrite earlier rules and erode plasticity \citep{dohare2024loss,lyle2023understanding}.
+
+Cortical pyramidal neurons integrate synaptic drive across active dendritic branches that generate plateau potentials \citep{poirazi2003pyramidal,london2005dendritic,bittner2017btsp}. They also maintain eligibility traces gated by delayed neuromodulation \citep{gerstner2018eligibility} and operate inside modular competitive circuits such as Bayesian Confidence Propagation Neural Networks (BCPNN; \citealp{ravichandran2025bcpnn}). Drawing on these principles, we study Latching Dendritic Hypercolumns (LDH), a module-local architecture that learns delayed temporal binding online without automatic differentiation, weight transport, or replay buffers. We use ``hypercolumn'' in the functional sense of a write-protected module storing one rule. We do not claim biological plausibility as a scientific conclusion, nor lower compute than gradient-based networks.
+
+We evaluate two variants throughout. Original LDH pairs a scalar policy-gradient error with a tonic hidden-layer rate term, $e_{3,\text{rate}}$. A second variant, \texttt{LDH-likelihood}, replaces both with a local one-bit reward-likelihood gradient related to complementary reinforcement back-propagation (CRBP; \citealp{ackley1989generalization}). Because one-bit reward implies the correct label when there are only two actions, we also test multi-action tasks where a miss does not identify the right answer.
+
+Our experiments establish five findings. First, original LDH learns three-cue parity in 600 episodes per rule, averaging 96.22\% across 80 fresh seeds, while unfiltered gated recurrent units (GRUs; \citealp{cho2014gru}), bistable recurrent cells (BRCs; \citealp{vecoven2021bistable}), and pure backpropagated LDH stay near chance (Section~\ref{sec:res_parity}). Second, giving a backpropagated BRC the same online loudness filter lifts 1-pass BRC from 50.3\% to 99.97\% at lower compute, showing that fast parity learning does not require dendrites (Section~\ref{sec:res_filter}). Third, built-in bistability speeds single-pass online learning over a filtered GRU, though multi-pass replay lets the GRU catch up (Section~\ref{sec:res_latch}). Fourth, pure policy gradient stalls even with filtering, whereas a reward-likelihood teaching signal removes that stall, lets \texttt{LDH-likelihood} match clip-matched backpropagation on parity, and nearly clears \citet{shepard1961learning} Type~V exception failures (Sections~\ref{sec:res_signal}--\ref{sec:res_shj}). Fifth, modular LDH stays accurate across 100 rule shifts without plasticity loss, yet clear limits remain on post-capacity retention, equal-energy distractors, long-delay training, four-cue 16-action rules, partially observable reinforcement learning (POPGym; \citealp{morad2023popgym}), and human electroencephalography (EEG) decoding (Sections~\ref{sec:res_continual}--\ref{sec:res_failures}).
+
+\section{Related Work}
+
+\paragraph{Active dendrites, local credit assignment, and continual learning.}
+Biophysical work shows that pyramidal branches act as nonlinear subunits \citep{poirazi2003pyramidal,london2005dendritic,hawkins2016why}. \citet{bicknell2021synaptic} derived a cable-theory learning rule using dendritic nonlinearities for feature binding. Multi-layer dendritic models approximate backpropagation locally through segregated apical compartments \citep{urbanczik2014learning,guerguiev2017towards,sacramento2018dendritic,payeur2021burst} or energy-based spike-timing-dependent plasticity (STDP; \citealp{bengio2017stdp}). \citet{khodadadi2025local} studied plateau-dependent, reward-gated local binding. Closest in continual learning, \citet{iyer2022avoiding} used active dendritic context gating to prevent forgetting, training by backpropagation with explicit task context signals. LDH instead learns online from one-bit reward without automatic differentiation, pairing plateau latches with unsupervised subspace routing.
+
+\paragraph{Feedback alignment, weight mirroring, and one-bit teaching signals.}
+Feedback alignment \citep{lillicrap2016random} avoids weight transport using fixed random backward weights, and weight mirroring \citep{akrout2019weight} aligns backward weights locally with zero-mean noise. \citet{cheon2024pretraining} showed that noise pretraining aligns forward weights to fixed backward weights before task learning. LDH's initial sharp-wave ripple (SWR) sleep does the reverse, aligning backward weights to forward weights via spontaneous-activity covariance before and during training. LDH's sliding threshold draws on Bienenstock-Cooper-Munro (BCM) homeostasis \citep{bienenstock1982bcm}. Its delayed updates use NeoHebbian eligibility traces \citep{gerstner2018eligibility} alongside attentional working-memory tagging models such as AuGMEnT \citep{rombouts2015augment}, rather than truncated BPTT as in eligibility propagation (e-prop; \citealp{bellec2020eprop}). Softmax policy gradients stall on confident mistakes \citep{mei2020escaping}. The reward-likelihood update in \texttt{LDH-likelihood} shares the failure-pushing motivation of CRBP \citep{ackley1989generalization}, which on failure trains toward the opposite of the chosen output.
+
+\paragraph{Bistable recurrence, plasticity loss, modularity, and category structure.}
+\citet{vecoven2021bistable} introduced the BRC, a backpropagated recurrent unit with cellular bistability that provides a direct baseline for plateau latching. Loss of plasticity \citep{dohare2024loss,lyle2023understanding} is often countered by Continual Backprop (CBP; \citealp{dohare2024loss}), L2-Init \citep{kumar2024maintaining}, Shrink and Perturb \citep{ash2020warm}, or LayerNorm \citep{ba2016layer} with weight decay (LN+WD). Modular architectures isolate task parameters across columns or subnetworks \citep{rusu2016progressive,hashmi2010cortical,ravichandran2025bcpnn}. Behavioral timescale synaptic plasticity (BTSP; \citealp{bittner2017btsp}) has been adapted to binary associative memory \citep{wu2025simplebtsp} and static class-incremental embeddings \citep{zhang2026btspcam}. Our six-class analysis of balanced three-cue maps follows the classic category types of \citet{shepard1961learning}.
+
+\section{Model: Latching Dendritic Hypercolumns}
+\label{sec:model}
+
+Figure~\ref{fig:model_arch} summarizes the architecture, and Table~\ref{tab:mechanism_provenance} records the provenance of each component. The PyTorch forward pass matches Equations~(1)--(6) against our hybrid backpropagated reference within $5.96\times 10^{-8}$ in 32-bit floating point (fp32), and the C++ implementation matches PyTorch within $5.29\times 10^{-7}$.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.85\textwidth]{figures/fig1_model_architecture.pdf}
+  \caption{Latching Dendritic Hypercolumns (LDH). An online loudness tracker separates cues from louder distractors, a subspace router locks one write-protected hypercolumn $h^\star$ per episode, and local three-factor updates act on 16 pyramidal trees ($B=8$ branches, $n_{\text{tr}}=24$ pairwise trunks, 64 column features, 50\% sparse $W_2$) with sleep-aligned feedback weights ($B_{1,\text{fb}}, B_{2,\text{fb}}$).}
+  \label{fig:model_arch}
+\end{figure}
+
+\input{tables/table_mechanism_provenance}
+
+\subsection{Online Loudness Tracking and Subspace Routing}
+
+At each timestep $t \in \{0, \dots, T-1\}$, LDH receives $x_t \in \mathbb{R}^{d_{\text{in}}}$ and computes shifted energy $e_t = \|x_t\|_2^2 + 1$. Let $\zeta_{\text{rst}}^{(t)} \in [0, 1]$ be the post-decision episode-reset gate defined in Section~\ref{sec:latch}, and let $\psi_{\text{act}}^{(t)} = 1 - \zeta_{\text{rst}}^{(t)}$ be the active-episode gate. During training, a background energy tracker $\bar{e}_{\text{bg}}$ (seeded from $e_0$) and log-event tracker $\bar{\ell}_{\text{ev}}$ update online:
+\begin{align}
+  \bar{e}_{\text{bg}} &\leftarrow (1 - \alpha_{\text{bg}} \psi_{\text{act}}^{(t)})\,\bar{e}_{\text{bg}} + \alpha_{\text{bg}} \psi_{\text{act}}^{(t)}\, e_t, \qquad \alpha_{\text{bg}} = \begin{cases} 0.05 & e_t < \bar{e}_{\text{bg}}, \\ 0.005 & \text{otherwise}, \end{cases} \\
+  \mathbb{I}_{\text{ev}}^{(t)} &= \mathbb{I}[e_t > 2.2\,\bar{e}_{\text{bg}}]\,\psi_{\text{act}}^{(t)}, \qquad \bar{\ell}_{\text{ev}} \leftarrow (1 - \alpha_{\text{ev}})\,\bar{\ell}_{\text{ev}} + \alpha_{\text{ev}} \log e_t,
+\end{align}
+where $\alpha_{\text{ev}} = \max(0.01, 1/n_{\text{ev}})$ on event steps with running event count $n_{\text{ev}}$. Setting $e_{\text{ref}} = \exp(\bar{\ell}_{\text{ev}})$, the loud-volley excess and habituation gain are
+\begin{equation}
+  v_{\text{ex}}^{(t)} = \mathrm{ReLU}\!\left(\frac{e_t}{e_{\text{ref}} + 10^{-6}} - 1.40\right)\mathbb{I}_{\text{ev}}^{(t)}, \qquad
+  \gamma_{\text{hill}}^{(t)} = \frac{(v_{\text{ex}}^{(t)})^2}{(v_{\text{ex}}^{(t)})^2 + 0.10}.
+\end{equation}
+A step is flagged as a candidate cue when $\mathbb{I}_{\text{ev}}^{(t)} > 0.5$, $\gamma_{\text{hill}}^{(t)} < 0.10$, and $e_t < 1.35\,e_{\text{ref}}$.
+
+Each of the $H$ hypercolumns holds an orthonormal basis $R_{\text{sub},h} \in \mathbb{R}^{d_{\text{sub}} \times d_{\text{in}}}$ with rank $d_{\text{sub}}=3$. On the first candidate cue of an episode ($H>1$), the unit input $\hat{x}_t = x_t / \|x_t\|_2$ locks one winner via Top-1 winner-take-all (WTA) competition, $h^\star = \arg\max_h (\|R_{\text{sub},h}\hat{x}_t\|_2^2 + b_{\text{route},h})$. Here $b_{\text{route},h}=0.20$ for virgin columns during training and $0$ once recruited or during evaluation. If a later cue in the same episode resonates above $0.5$ energy with an already-used column $h_{\text{home}}$ while $h^\star$ is virgin, recruitment is canceled, weight writes are skipped for that episode, and cue absorption redirects to $h_{\text{home}}$. At episode end, novel orthogonal cues with residual energy above $0.5$ imprint into unused rows of $R_{\text{sub},h_{\text{home}}}$. Familiar cues apply an Oja principal component analysis (PCA) update \citep{oja1982simplified} followed by Modified Gram-Schmidt orthonormalization across basis rows. Inactive columns ($h \neq h^\star$) receive zero writes.
+
+\subsection{Dendritic Latching, Trunks, and Somatic Readout}
+\label{sec:latch}
+
+Each hypercolumn contains $d_{\text{pyr}}=16$ pyramidal units with $B=8$ basal branches ($n_{\text{bin}}=6$ binary latch and $n_{\text{grad}}=2$ graded) and weights $W_{1,h^\star} \in \mathbb{R}^{16 \times 8 \times d_{\text{in}}}$ initialized with row norm $2.0$:
+\begin{equation}
+  u_{i,b}^{(t)} = w_{h^\star,i,b}^\top x_t, \qquad v_{i,b}^{(t)} = \mathrm{ReLU}(u_{i,b}^{(t)}), \qquad d_{i,b}^{(t)} = \tanh(0.85\,v_{i,b}^{(t)}).
+\end{equation}
+Let $\chi_h^{(t)} = \mathbb{I}[\text{routed}]$ (or $1$ if $H=1$) and $\psi_h^{(t)} = \psi_{\text{act}}^{(t)} \chi_h^{(t)}$. A slow afterhyperpolarization (sAHP) calcium state $c_{\text{sAHP}}^{(t)}$ decays by $0.62$ per step and jumps to $1.0$ after the episode decision step $t_{\text{dec}}$. This yields the reset gate $\zeta_{\text{rst}}^{(t)} = (c_{\text{sAHP}}^{(t)})^4 / ((c_{\text{sAHP}}^{(t)})^4 + 0.025)$ and branch leak $\lambda_{\text{eff}}^{(t)} = 0.9985(1 - 0.85\,\zeta_{\text{rst}}^{(t)})$. For binary branches $b \in \{1,\dots,6\}$ with sliding threshold $\theta_{h^\star,i}$ and cable offset $\delta_b \in [0.18, -0.18]$, the 1-step competitive shunting latch gate $g_{i,b}^{(t)}$ is
+\begin{align}
+  s_{i,b}^{(t)} &= \sigma\!\bigl(-4.0 + 15.0\,\mathrm{ReLU}(v_{i,b}^{(t)} - \theta_{h^\star,i}) - 8.0\,m_{i,b}^{(t-1)}\bigr), \\
+  q_{i,b}^{(t)} &= -4.5\,m_{i,b}^{(t-1)} + 2.60\tanh\!\bigl(1.10\,\mathrm{ReLU}(v_{i,b}^{(t)} - 0.65\,\theta_{h^\star,i})\bigr) + \delta_b - 0.75, \nonumber\\
+  g_{i,b}^{(t)} &= \psi_h^{(t)}\,s_{i,b}^{(t)}\,\sigma(3.5\,q_{i,b}^{(t)})\,\mathrm{clip}\!\bigl(1.05\,\mathrm{softmax}_b(12.0\,q_{i,b}^{(t)}), 0, 1\bigr).
+\end{align}
+Binary branch states update in $O(1)$ memory in sequence length $T$: $m_{i,b}^{(t)} = (1 - g_{i,b}^{(t)})\lambda_{\text{eff}}^{(t)} m_{i,b}^{(t-1)} + g_{i,b}^{(t)} d_{i,b}^{(t)}$. Graded branches ($b \in \{7,8\}$) integrate $m_{i,b}^{(t)} = \mathrm{clip}(\lambda_{\text{eff}}^{(t)} m_{i,b}^{(t-1)} + 0.22\,\psi_h^{(t)}\mathrm{ReLU}(v_{i,b}^{(t)} - 0.55)/(1 + 0.25\,v_{i,b}^{(t)}), 0, 1.8)$.
+
+Clean branch outputs $m_{\text{clean}}$ apply $\tanh(2.5\,m_{i,b})$ to binary branches and $\tanh(0.80\,m_{i,b})$ to graded branches. A fixed binary incidence matrix $C_{\text{trunk}} \in \{0,1\}^{24 \times 8}$ forms $n_{\text{tr}}=24$ oblique pairwise trunks (15 binary pairs plus 9 binary-graded or graded pairs), with activations $y_{\text{tr}} = \sigma(4.5(C_{\text{trunk}} m_{\text{clean}} - 1.35))$. Concatenating $[m_{\text{clean}}, y_{\text{tr}}]$ (32 features per unit) with one circular neighbor produces the 64-feature input vector $\phi$ per pyramidal unit. This feeds $d_2 = 320$ somatic units (20 per pyramidal unit) through a 50\% sparse mask $M_{W2}$ ($W_2 \sim \mathcal{N}(0, 2.20/\sqrt{32})\odot M_{W2}$, $b_2=b_{2,\text{init}}$ spaced linearly in $[-1.40, -0.30]$): $s_2 = \sigma(2.2(W_{2,h^\star}\phi + b_{2,h^\star}))$. Spike-frequency adaptation tracks $\bar{s}_2 \leftarrow (1 - 0.015\,\psi_h)\bar{s}_2 + 0.015\,\psi_h s_2$, and subtracting the mean across each unit's 20 somatic neurons yields $e_2$. Readout logits for $K$ discrete actions are $z_{\text{raw}} = W_{3,h^\star} e_2 + b_{3,h^\star}$ ($W_3 \sim \mathcal{N}(0, 0.25/\sqrt{d_2})$, $b_3=0$). During training, logits are soft-clipped to $z = \tau_{\text{clip}}\tanh(z_{\text{raw}}/\tau_{\text{clip}})$ (default $\tau_{\text{clip}}=1.50$) with probabilities $p = \mathrm{softmax}(z)$. Active forward parameters for $H=38, d_{\text{in}}=128$ are 1.06M (1.48M stored including sparse $B_{1,\text{fb}}, B_{2,\text{fb}}$); for $H=1, d_{\text{in}}=48$, forward parameters are 17.4K ($\approx 28$K stored).
+
+\subsection{Local Three-Factor Traces, Teaching Signals, and Sleep Alignment}
+
+During training, three $O(1)$-memory trace rows in $\mathbb{R}^{d_{\text{in}}}$ update per branch $(i,b)$ on $h^\star$. Letting $x_{\text{sh},i,b}^{(t)} = x_t / ((0.75 + e_t/24)(1 + 0.35\,(v_{i,b}^{(t)})^2))$ and $s_{\text{br},i,b}^{(t)} = (0.05 + 0.95\mathbb{I}[u_{i,b}^{(t)}>0])(1 - (d_{i,b}^{(t)})^2)$:
+\begin{align}
+  P_{W1,i,b}^{(t)} &= \rho_{i,b}^{(t)} P_{W1,i,b}^{(t-1)} + \omega_{P,i,b}^{(t)}\, s_{\text{br},i,b}^{(t)}\, x_{\text{sh},i,b}^{(t)\top}, \qquad
+  E_{\text{hebb},i,b}^{(t)} = \rho_{i,b}^{(t)} E_{\text{hebb},i,b}^{(t-1)} + \omega_{H,i,b}^{(t)}\,\tanh(v_{i,b}^{(t)})\, x_{\text{sh},i,b}^{(t)\top}, \\
+  E_{\text{hab},i,b}^{(t)} &= 0.992(1 - 0.85\,\zeta_{\text{rst}}^{(t)}) E_{\text{hab},i,b}^{(t-1)} + \psi_h^{(t)} v_{i,b}^{(t)} \gamma_{\text{hill}}^{(t)} \frac{x_t^\top}{\|x_t\|_2 + 1}.
+\end{align}
+For binary branches, $\rho = (1 - g)\lambda_{\text{eff}}$, $\omega_P = \max(g, g_{\text{probe}})\,\psi_h$ with $g_{\text{probe}} = 0.03(1 - m_{i,b})\mathbb{I}[v_{i,b} > 0.75\,\theta_{h^\star,i}]$, and $\omega_H = g\,\psi_h$. Graded branches use $\rho = \lambda_{\text{eff}}$, $\omega_P = 0.22(0.15 + 0.85\mathbb{I}[v_{i,b}>0.55])\psi_h$, and $\omega_H = 0.22\mathbb{I}[v_{i,b}>0.55]\psi_h$. Simultaneously, per-unit latch activity $c_{\text{ca}}$ (initialized at $c_{\text{target}}$) decays by $\gamma_{\text{ca}}=0.97$ when routed and increments by $\psi_h\sum_{b=1}^6 \mathbb{I}[g_{i,b}>0.30]$, sliding $\theta_{h^\star,i} \leftarrow \mathrm{clip}(\theta_{h^\star,i} + 2.5\times 10^{-4}\psi_h(c_{\text{ca}} - c_{\text{target}}), 0.35, 2.40)$ with $c_{\text{target}} = \frac{3(n_{\text{bin}}/B)}{16(1-\gamma_{\text{ca}})} = 4.6875$.
+
+At decision step $t_{\text{dec}}$, an action $a \sim p$ yields scalar reward $r \in \{-1, +1\}$. Column $h^\star$ updates running baseline $\bar{r}_{h^\star} \leftarrow 0.96\bar{r}_{h^\star} + 0.04 r$, scale $\sigma_{h^\star} \leftarrow 0.95\sigma_{h^\star} + 0.05\max(0.25, |r-\bar{r}_{h^\star}|)$, warmup $\kappa = \min(1, n_{\text{ep},h^\star}/15)$, signed modulator $\delta_{\text{pg}} = \kappa\,\mathrm{clip}((r-\bar{r}_{h^\star})/\sigma_{h^\star}, -1.5, 1.5)$, and habituation long-term depression (LTD) gate $\delta_{\text{ltd}} = \mathrm{ReLU}(-\delta_{\text{pg}})$. We compare two local teaching signals:
+\begin{align}
+  \text{Original LDH (PG + }e_{3,\text{rate}}\text{):} \quad & v_{a3} = \mathbf{e}_a - p, \quad u_{3,\text{td}} = e_{3,\text{rate}} + 2.8\,v_{a3}, \quad \delta_{\text{err}} = \delta_{\text{pg}}, \\
+  \texttt{LDH-likelihood}\text{:} \quad & v_{a3} = \begin{cases} \mathbf{e}_a - p & r = +1, \\ p_a\left(\frac{p_{\neg a}}{\sum_{j\neq a} p_j} - \mathbf{e}_a\right) & r = -1, \end{cases} \quad u_{3,\text{td}} = 2.8\,v_{a3}, \quad \delta_{\text{err}} = \eta_{\text{lik}}\,\kappa,
+\end{align}
+where $e_{3,\text{rate}} = 1.2 + \tanh(1.5 z)$, $\mathbf{e}_a$ is the one-hot vector for action $a$, and $p_{\neg a}$ zeroes entry $a$ of $p$. In \texttt{LDH-likelihood}, $v_{a3}$ is the negative logit gradient with respect to clipped $z$ of $-\log p_a$ on a hit and $-\log(1-p_a)$ on a miss, omitting the $\operatorname{sech}^2(z_{\text{raw}}/\tau_{\text{clip}})$ clip Jacobian. It is bounded in $[-1, 1]$ for all $K \ge 2$ and drops $e_{3,\text{rate}}$ because $\delta_{\text{err}} > 0$ ($\eta_{\text{lik}}=1.5$). For $K>2$, a miss shifts probability mass proportionally to existing $p_{\neg a}$, which can under-explore low-probability actions. All backpropagated policy-gradient (PG) baselines minimize $\mathcal{L}_{\text{PG}} = -\delta_{\text{pg}}^{\text{base}}\log p_a$ using the same running $\bar{r}_h, \sigma_h$ and $[-1.5, 1.5]$ clip, without $e_{3,\text{rate}}$ or $\kappa$.
+
+Learned feedback weights propagate $u_{3,\text{td}}$ without weight transport: $d_{e2} = (B_{2,\text{fb}} u_{3,\text{td}}) \odot s_2'$ and $v_{a1} = \mathrm{proj}_{\text{trunk}}(B_{1,\text{fb}} d_{e2})$, where $s_2' = 2.2\,s_2(1 - s_2)$ is the somatic slope and $\mathrm{proj}_{\text{trunk}}$ maps trunk-channel errors back to constituent branches via $C_{\text{trunk}}^\top$. All five weight and bias tensors on $h^\star$ then update locally (clipping and decays in Table~\ref{tab:hyperparams}):
+\begin{align}
+  \Delta W_1 &= 1.80\,\delta_{\text{err}}\,\mathrm{clip}(v_{a1} \odot P_{W1}, \pm 1.4) + 0.045\,\delta_{\text{pg}}\,\mathrm{clip}(E_{\text{hebb}}, \pm 1.2) - 0.24\,\delta_{\text{ltd}}\,\mathrm{clip}(E_{\text{hab}}, \pm 1.5), \\
+  \Delta W_2 &= 0.28\,\delta_{\text{err}}\,\mathrm{clip}(d_{e2}\phi^\top, \pm 1.0) \odot M_{W2}, \quad \Delta b_2 = 0.08\,\delta_{\text{err}}\,\mathrm{clip}(d_{e2}, \pm 1.0), \\
+  \Delta W_3 &= \eta_{W3}\,\delta_{\text{err}}\,\mathrm{clip}(v_{a3} e_2^\top, \pm 1.0), \quad \Delta b_3 = 0.008\,\delta_{\text{err}}\,\mathrm{clip}(v_{a3}, \pm 1.0),
+\end{align}
+with $\eta_{W3} = 0.022(320/d_2)$ and $W_1$ row norms relaxed 8\% toward $2.0$. To align feedback weights without weight transport, SWR sleep runs on $h^\star$ at initialization (10 ripples) and every 20 episodes (4 ripples of 128 bursts). Spontaneous activity $n_2 = \mathrm{ReLU}(\xi + 0.25)$ with $\xi \sim \mathcal{N}(0, I)$ drives $o_3 = W_3 n_2$ and updates $B_{2,\text{fb}}$ toward the root-mean-square (RMS) normalized empirical burst-mean-subtracted $\mathrm{Cov}(n_2, o_3)$ (step size $0.35$), and identically for masked $B_{1,\text{fb}}$ against $W_2$.
+
+\section{Tasks and Evaluation Protocol}
+\label{sec:protocol}
+
+\paragraph{Synthetic tasks and two-action disclosure.}
+The 48D 3-Event XOR, 100/300-shift continual XOR, and 128D 8-Rule tasks were developed alongside LDH to probe sparse delayed cue binding under loud distractors and one-bit reward. For 128D 8-Rule ($H=38$), a random orthonormal matrix $Q \in \mathbb{R}^{128 \times 128}$ splits into 8 orthogonal 16D rule blocks, each divided into four 4D subspaces ($U_{\text{ctx}}, U_1, U_2, U_{\text{dist}}$). Three cue vectors have norm $2.50$ (energy $6.25$) with small in-subspace jitter; four distractors have norm $5.30$ (energy $28.09$, a $4.5\times$ distractor-to-cue energy ratio). Each episode (mean $T=19$) presents three signed cues $c_1, c_2, c_3 \in \{-1, +1\}$ separated by gaps in $[3, 6]$, inserts distractors before $c_1$ and in each gap plus Gaussian background noise ($\sigma = 0.22\sqrt{12/d_{\text{in}}}$), and queries a decision at $t_{\text{dec}}$. Each rule maps $(c_1, c_2, c_3)$ to a binary action via 3-cue parity (alternating XOR/XNOR) or a random balanced map drawn uniformly from the 70 balanced 3-bit truth tables. With two actions, one-bit reward implies the exact label; we therefore also evaluate $K \in \{4, 8, 16\}$ actions in Section~\ref{sec:res_failures}, where a miss does not identify the answer. The base 8-Rule budget is 4,800 episodes (600 episodes per rule). Training samples actions stochastically ($a \sim p$), and frozen evaluation picks the greedy $\arg\max$ action over 800 episodes under an isolated random number generator (RNG).
+
+\paragraph{Continual shifts and revisit savings.}
+In 48D 100-Shift XOR ($H=32$), a random rule subspace runs for 450 episodes before shifting. Six monolithic GRU baselines receive 21,600 episodes per shift with minibatch size $N_{\text{batch}}=48$ ($\approx 450$ optimizer updates per shift) plus a 1,200-step Shift~0 warmup. Shifts 25--28 revisit shifts 0--3 (in-capacity), and later shifts revisit anchors post-capacity. Q1 averages the first 25 shifts and Q4 averages the last 25 shifts. Revisit savings is mean frozen accuracy at episode 50 of revisited shifts minus episode-50 accuracy on novel shifts. The 300-shift runs extend the same 100-shift schedules.
+
+\paragraph{External benchmarks.}
+Human EEG decoding uses PhysioNet EEG Motor Movement/Imagery \citep{goldberger2000physionet,schalk2004bci2000}: two 1.5s windows of 48D common-average-referenced mu/beta log-power at $t=2, 4$ of $T=10$, $t_{\text{dec}}=6$, classifying fists versus feet. From 59 subjects (\texttt{S051..S109}), the 6 corrupted or 128 Hz recordings (\{88, 89, 92, 100, 104, 106\}) were excluded. All 53 remaining subjects passed objective integrity filters (160 Hz, 64 channels including 24 motor, $\ge 30$ training trials in runs 5, 6, 9, 10 and $\ge 15$ test trials in runs 13, 14; zero accuracy filtering), giving $N=53$ people for stationary protocol P1 and 100-shift protocol P2, and the first $N=32$ valid subjects (\texttt{S051..S082}) for 100-shift revisit protocol P3. P2 truncates two random permutations of the 53 subjects to 100 shifts with alternating label inversion ($y \oplus (k \bmod 2)$ on shift $k$). Each shift streams 8 shuffled passes of that person's training trials to all methods: LDH and online logistic regression update per trial without an internal buffer; supervised GRUs use 8-trial batches; Proximal Policy Optimization GRU (PPO-GRU; \citealp{schulman2017ppo}) runs 4 updates per 16-trial rollout; ridge regression stores 60 or 240 vectors. Four GRU learning rates were tuned on subjects \texttt{S001..S010} over 10 shifts (seed \texttt{9191}), while L2-Init and LN+WD remained at defaults (Table~\ref{tab:hyperparams}). P3 cycles permutations of the 32 subjects over 100 shifts with zero-shot revisits. Poisson clicks \citep{brunton2013rats} and POPGym \citep{morad2023popgym} appear in Appendix~\ref{app:extra_bench}.
+
+\paragraph{Disclosures, tuning, and statistics.}
+LDH constants were hand-tuned during development and held fixed on all evaluation seeds. Baseline hyperparameters were tuned on dedicated tuning seeds never used in blind evaluation, with one exception: the linear EEG baselines (ridge, exponentially weighted ridge, and online logistic regression) were tuned on the test subjects using separate seeds (\texttt{9501..9503}), which favors those baselines. This EEG cohort had been evaluated before this final 53-subject run and stays separate from fresh synthetic seeds. Experimental protocols were locked in our supplementary archive rather than an external registry, and some seed blocks were specified only in self-contained scripts (Table~\ref{tab:protocol_index}). Confidence intervals (CIs) are exact two-sided Student-$t$ 95\% intervals (upper bounds above 100\% capped at $100.0^*$). Equivalence uses two one-sided tests at $\pm 2.0$ percentage points (equivalence holds only if the 90\% paired-$t$ CI lies inside $[-2, +2]$). Across-person EEG comparisons use two-sided paired-$t$ ($p_t$) and Wilcoxon signed-rank ($p_W$) tests. Multiple comparisons use Holm-Bonferroni correction ($p_{t,\text{holm}}, p_{W,\text{holm}}$).
+
+\section{Results}
+
+\subsection{LDH Learns Parity in 600 Episodes per Rule; Unfiltered Baselines Do Not}
+\label{sec:res_parity}
+
+Original LDH learns three-cue parity in 600 episodes per rule, whereas unfiltered backpropagated baselines in the same router stay near chance. Across 80 fresh seeds, original LDH averages 96.22\% accuracy with a standard deviation (SD) of 2.14\% (Figure~\ref{fig:parity_ingredients}a, Table~\ref{tab:fairness_main}). Parity is no harder for LDH than random balanced maps, scoring 95.99\% against 93.29\% on the paired block (replications in Appendix~\ref{app:secondary}). Inside the same input-subspace router, unfiltered backpropagated baselines tuned for 600 episodes per rule stay near 50\% even under reward-likelihood loss. Routed GRU scores 49.96--51.10\% (Table~\ref{tab:fairness_main}). Routed BRC scores 50.26--52.75\%. Pure Backprop-LDH, which trains LDH's architecture by BPTT and Adam without habituation LTD or homeostasis, scores 50.65--51.60\%. By contrast, unfiltered Routed GRU does learn random balanced maps at this budget, reaching 89.70\% with one pass and 91.35\% with four passes.
+
+At higher budgets, unfiltered 4-pass cross-entropy (CE) BRC catches LDH at 2,400 episodes per rule, reaching 97.75\% (Figure~\ref{fig:curves_shj}a). Unfiltered 4-pass PPO-GRU requires 28,800 episodes per rule to reach 97.92\%. At matched compute of 34.76 GFLOPs, 1-pass unfiltered BRC receives 2,668 episodes per rule and reaches 91.78\%, leaving the comparison inconclusive (Appendix~\ref{app:secondary}). Modularity and parameter count alone also fail at this budget. Wide single-column LDH scores 49.32\%, while Routed Linear scores 50.41\% on parity and 59.51\% on random maps. Without input filtering, standard recurrent baselines cannot solve sparse delayed parity in 600 episodes per rule even inside the same modular router.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.86\textwidth]{figures/fig2_parity_vs_random_and_ingredients.pdf}
+  \caption{Parity versus random maps and controlled ablations at 600 episodes per rule (95\% $t$-CIs). (a) Parity is no harder than random balanced maps for LDH and Matched-Clip Hybrid ($n=20$), whereas unfiltered 4-pass GRU and BRC ($n=10$; BRC evaluated on parity only) stay near chance on parity while GRU reaches 91.35\% on random maps. (b) Controlled ablations ($n=10$ gated/BRC, $n=20$ LDH/Hybrid) separating loudness filtering, bistable latching, $e_{3,\text{rate}}$, and reward-likelihood teaching.}
+  \label{fig:parity_ingredients}
+\end{figure}
+
+\input{tables/table_fairness_main}
+
+\subsection{The Loudness Filter Removes the Bottleneck for Backpropagated BRC Too}
+\label{sec:res_filter}
+
+Giving a backpropagated BRC the same online loudness filter used inside LDH removes its parity bottleneck and solves the task with less compute. Because LDH's router and habituation LTD separate distractors from cues by energy, we passed the router's online loudness gate to Routed BRC and Routed GRU (Figure~\ref{fig:parity_ingredients}b, Table~\ref{tab:fairness_main}). Gate~(a) multiplies each frame by $1 - \gamma_{\text{hill}}^{(t)}$, suppressing loud distractors while preserving cues and background noise. Gate~(b) zeroes all non-cue frames as an upper bound. Under Gate~(a) and reward-likelihood loss, 1-pass BRC jumps from 50.26\% to 99.97\% (Table~\ref{tab:fairness_main}). Under Gate~(b) it reaches 99.98\%, and 4-pass Gate~(a) BRC reaches 100.00\%. Conversely, removing habituation LTD and homeostasis from backpropagated LDH drops accuracy from 99.57\% to 51.60\%. Ablating habituation LTD in original LDH drops accuracy from 97.26\% to 57.71\%.
+
+One-pass Gate~(a) BRC uses 1.67 MFLOPs per episode against 7.24 MFLOPs per episode for LDH (Table~\ref{tab:fairness_main}). Over 4,800 episodes, filtered BRC uses 8.00 GFLOPs versus 34.76 GFLOPs for LDH. Fast parity learning therefore does not require dendritic updates. Online loudness filtering removes the bottleneck for a backpropagated bistable network at lower compute, so LDH's contribution is local learning rather than cheaper learning.
+
+\subsection{Bistable Memory Speeds Online Learning but Is Not Shown to Be Required}
+\label{sec:res_latch}
+
+Under the same loudness filter and likelihood loss, built-in bistability speeds single-pass online learning over a GRU, yet multi-pass replay allows the GRU to catch up. With Gate~(a) and single-pass reward-likelihood training at 600 episodes per rule, Routed GRU reaches 80.22\% (Table~\ref{tab:fairness_main}). Under the stricter Gate~(b) upper bound, single-pass GRU reaches 87.30\%. Replaying the same episodes for four passes lifts Gate~(a) GRU to 97.44\% and Gate~(b) GRU to 98.75\%. Higher learning rates degraded performance rather than improving it (Table~\ref{tab:hyperparams}). Inside original LDH, ablating plateau latching collapses parity accuracy to 48.85\%. Ablating pairwise trunks costs 10.1 points at 600 episodes per rule, dropping accuracy to 87.15\%. That penalty disappears by 1,200 episodes per rule, where accuracy reaches 99.80\%.
+
+Built-in bistable memory therefore accelerates single-pass online binding, but it is not proven necessary for parity learning. Multi-pass replay closes most of the gap for a GRU, and BRC and GRU also differ in gating structure beyond cellular bistability.
+
+\subsection{The Teaching Signal Matters: Policy Gradient Stalls, Likelihood Does Not}
+\label{sec:res_signal}
+
+Pure policy gradient stalls on parity even with loudness filtering, whereas a confidence-scaled reward-likelihood signal removes the stall in both backpropagated and local networks. Under pure policy gradient, Gate~(a) BRC stalls at 81.80\% in 600 episodes per rule. Even at 2,400 episodes per rule, it stays at 82.55\%. Under Gate~(b), policy-gradient BRC still stalls at 84.79\%. Gate~(a) GRU with policy gradient scores 54.34\%, and Hybrid Backprop-LDH stalls at 85.46\% (Table~\ref{tab:fairness_main}). Here Hybrid Backprop-LDH keeps LDH's forward pass, habituation LTD, homeostasis, and row renormalization, while replacing local feedback with BPTT and Adam (tuning and threshold-timing checks in Appendix~\ref{app:secondary}). Original LDH avoids part of this stall because its hidden layers also receive the tonic term $e_{3,\text{rate}}$, which stays large on confident mistakes. Ablating $e_{3,\text{rate}}$ drops original LDH from 95.99\% to 89.36\% on parity. On random maps, the same ablation drops accuracy from 93.29\% to 91.98\%.
+
+Replacing LDH's teaching signal with the local reward-likelihood gradient (\texttt{LDH-likelihood}) raises parity accuracy to 99.96\% at 600 episodes per rule, matching Gate~(a) BRC at 99.97\%. To compare cleanly against backpropagation without a clip-Jacobian mismatch, we built Matched-Clip Hybrid using a straight-through $1.50\tanh$ clip. On paired fresh seeds, \texttt{LDH-likelihood} leads Matched-Clip Hybrid early at 300 episodes per rule, scoring 93.18\% versus 83.77\% (Figure~\ref{fig:curves_shj}a). At 400 episodes per rule, it leads at 99.16\% versus 94.34\%. By 600 episodes per rule, the two models are equivalent within two percentage points on parity, scoring 99.96\% versus 98.94\% (Appendix~\ref{app:secondary}). They are also equivalent on random maps at 99.28\% versus 98.52\%. Against standard Hybrid without straight-through clipping on random maps at 2,400 episodes per rule, \texttt{LDH-likelihood} trails slightly at 99.03\% versus 99.99\%, a small gap that remains unexplained. Extended training of original LDH to 28,800 episodes per rule shows no degradation, holding at 99.89\% (Figure~\ref{fig:curves_shj}a). With oracle cue memory, a multilayer perceptron (MLP) trained by reward likelihood reaches 100.00\% on two actions and 99.79\% on eight actions (Appendix~\ref{app:secondary}). Once the teaching signal stays informative on confident errors, local three-factor updates match clip-matched backpropagation on this task.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.86\textwidth]{figures/fig3_learning_curves_and_shj.pdf}
+  \caption{Parity learning curves and \citet{shepard1961learning} category diagnosis (95\% $t$-CIs). (a) \texttt{LDH-likelihood} ($n=20$) leads Matched-Clip Hybrid at 300 and 400 episodes per rule; original LDH stays at 99.89\% through 28,800 episodes per rule ($n=10$); unfiltered 4-pass BRC catches up by 2,400 episodes per rule ($n=10$). (b) Across all six Shepard category types (80 rules per class, 2,400 episodes per rule), original LDH exceeds 99.9\% on five types but stalls at 88.36\% on Type~V (67 of 80 rules below 95\%), whereas \texttt{LDH-likelihood} reaches 99.11\% on Type~V while keeping the other five types at 99.92--100.0\%.}
+  \label{fig:curves_shj}
+\end{figure}
+
+\subsection{The Likelihood Signal Nearly Clears the Type V Exception Failures}
+\label{sec:res_shj}
+
+Switching from original LDH to \texttt{LDH-likelihood} nearly clears the exception-rule failures that caused original LDH to plateau near 96\% on random balanced maps. We sorted the 70 balanced three-cue maps into the six category types of \citet{shepard1961learning} (Figure~\ref{fig:curves_shj}b). We then evaluated 80 rules per type at 2,400 episodes per rule with 100 fixed test trials per cue pattern. Original LDH exceeds 99.9\% on Types I, II, III, IV, and VI, with zero of 400 rules below 95\%. On Type~V, which is a one-cue rule with two exceptions, original LDH drops to 88.59\%. On fresh seeds, it scores 88.36\%. Across those 80 rules, 67 fall below 95\%. In 55 of 80 Type~V rules, original LDH settled at seven of eight cue patterns correct, and in all 55 the missed pattern was one of the two exceptions.
+
+Because original LDH solved Type~VI parity completely, nonlinearity alone is not the problem. The stall is specific to isolated exceptions inside an otherwise regular rule, where policy gradient stops pushing once predictions become confident. Under \texttt{LDH-likelihood}, Type~V accuracy rises to 99.11\%, with five of 80 rules below 95\% (replication in Appendix~\ref{app:secondary}). The other five category types stay at 99.92--100.00\%. Across all 400 regular rules, only one falls below 95\%.
+
+\subsection{LDH Stays Accurate Over 100 Shifts but Forgets Older Unrevisited Rules}
+\label{sec:res_continual}
+
+Across 100 non-stationary rule shifts, modular LDH sustains high accuracy on incoming rules but forgets older unrevisited rules once shifts exceed column capacity. On 48D continual XOR at 450 episodes per shift, modular original LDH rises from 92.38\% in Q1 to 98.28\% in Q4 (Figure~\ref{fig:continual}a). Its in-capacity revisit savings are +44.94\%, or +44.63\% against nearby novel shifts. Extending the same runs to 300 shifts holds Q4 at 98.56\%. Single-column original LDH holds 93.98\% over 100 shifts. Over 300 shifts, it holds 93.87\%. Five of six monolithic GRUs trained at 21,600 episodes per shift decline across 100 shifts (Appendix~\ref{app:secondary}). Continual Backprop drops from 90.50\% to 75.12\%. The other four declining GRUs (L2-Init, PPO, Shrink and Perturb, and Plain GRU) end at 50.04--52.33\%. LayerNorm with weight decay rises from 56.40\% to 67.02\% yet stays below Shift~0.
+
+Inside the same 32-column router at 450 episodes per shift, loudness-filtered Gate~(a) BRC also avoids plasticity loss. Filtered BRC rises from 85.31\% on Shift~0 to 94.41\% in Q4, with +45.64\% revisit savings. On the same seeds, \texttt{LDH-likelihood} reaches 99.83\% in Q4 with 32 columns and 98.46\% with one column. Thirty-two-column \texttt{LDH-likelihood} beats filtered BRC by 5.42 points in Q4, while original LDH reaches 98.56\%. Note that filtered BRC used a smaller tuning grid and batch-4 updates, and the Shift~0 gap is not significant after Holm correction (Appendix~\ref{app:secondary}).
+
+High Q4 accuracy measures new-rule learning, not long-term memory. After shift 99, zero-shot retention stays at 95.5--97.9\% on recent rules. Retention is partial on revisited anchors at 73.3--78.6\%. On unrevisited mid-stream rules, however, retention drops to 64.6--68.2\% for both LDH and filtered BRC (Figure~\ref{fig:continual}b). Post-capacity revisit savings likewise drop from +44.6\% to +27.5\%. Sleep ablations show that initial alignment before training accounts for +19.8 of the +23.2-point sleep gain on 8-Rule (Figure~\ref{fig:continual}b). Specifically, accuracy rises from 74.40\% without sleep to 94.18\% with initial alignment alone at 600 episodes per rule. Periodic sleep adds +3.4 points at 600 episodes per rule and nothing by 1,200 episodes. Yet periodic sleep accounts for 30\% of LDH's total compute. Modular routing preserves plasticity across 100 shifts, yet fixed capacity still loses older unrevisited rules.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.86\textwidth]{figures/fig4_continual_shifts_and_retention.pdf}
+  \caption{Continual shifts, post-capacity retention, and sleep ablation ($n=10$, 95\% $t$-CIs). (a) Over 100 shifts at 450 episodes per shift, \texttt{LDH-likelihood} ($H=32$) and original LDH ($H=32$; extended to 300 shifts) sustain higher Q4 accuracy than loudness-filtered Gate~(a) BRC inside the same router, while five of six monolithic GRUs at 21,600 episodes per shift decline. (b) Left: zero-shot retention after 100 shifts ($H=32$) drops to 64.6\% on unrevisited mid-stream rules. Right: initial sleep alignment provides most of the sleep gain on 8-Rule at 600 episodes per rule.}
+  \label{fig:continual}
+\end{figure}
+
+\subsection{Where LDH Fails}
+\label{sec:res_failures}
+
+LDH fails under equal-energy distractors, $16\times$-delay training, four-cue 16-action rules, POPGym, shared-input EEG, and tuned ridge regression on EEG.
+
+\paragraph{Equal-energy and very loud distractors.}
+We swept distractor-to-cue energy ratios from $1.0\times$ up to $10.0\times$ on routed 8-Rule (Figure~\ref{fig:boundaries_eeg}a). Equal-energy distractors drop routed LDH to chance, scoring 49.91\% on parity and 51.76\% on random maps. Locked Routed GRUs also fall to 51.85--52.45\%. Equal-energy distractors pass as cues, overflowing the rank-3 router and turning off habituation LTD. Single-column LDH still reaches 99.96\% under equal-energy distractors, and intermediate ratios between $1.0\times$ and $4.5\times$ were not tested. Under $10.0\times$ distractors, original LDH parity drops to 65.0\% at 600 episodes per rule. Under $10.0\times$ distractors with more training, locked 4-pass GRU reaches 92.2--92.3\%. At that 2,400-episode budget, original LDH trails at 78.7\% on parity and 83.0\% on random maps.
+
+\begin{figure}[t]
+  \centering
+  \includegraphics[width=0.85\textwidth]{figures/fig5_boundaries_and_eeg.pdf}
+  \caption{Operating boundaries and real-data failures for original LDH (95\% $t$-CIs). (a) Routed 8-Rule distractor-energy sweep ($n=10$): equal-energy distractors ($1.0\times$) collapse routing to chance, and locked 4-pass GRU outperforms LDH under $10.0\times$ distractors at 2,400 episodes per rule. (b) Human EEG P3 ($N=32$): shared 48D inputs collapse routing purity from 98.7\% to 14.6\%, dropping 48-column LDH and Routed Linear below single-column LDH.}
+  \label{fig:boundaries_eeg}
+\end{figure}
+
+\paragraph{Multi-action and four-cue 16-action rules.}
+On three-cue tasks beyond two actions at default distractor energy, \texttt{LDH-likelihood} solves four actions at 100.00\% and eight actions at 99.42\% in 4,800 episodes per rule (Appendix~\ref{app:secondary}). Original LDH reaches 99.43\% on four actions and 99.13\% on eight actions. On three-cue 16-action rules, three binary cues produce only eight patterns, so at least eight actions are decoys that are never correct. Default clipping ($\tau_{\text{clip}}=1.50$) caps peak softmax probability at 57\%. At 4,800 episodes per rule, original LDH scores 45.93\% and \texttt{LDH-likelihood} scores 88.95\%. Relaxing the clip post hoc to $\tau_{\text{clip}}=3.50$ raises peak softmax to 98.7\%. That change lifts original LDH to 78.77\% and \texttt{LDH-likelihood} to 99.67\%. On four-cue 16-action rules, however, default 8-branch LDH fails across all variants. At 4,800 episodes per rule, all four LDH variants score 24--31\%. At that same budget, 4-pass PPO-GRU reaches 44.88\%. At 28,800 episodes per rule, PPO-GRU reaches 96.70\%. Original LDH peaks at 34.87\% after 2,400 episodes per rule. By 28,800 episodes per rule, original LDH drops to 16.10\%, an unexplained decline. On four-cue two-action XOR at 4,800 episodes per rule, 8-branch LDH stalls at 75.27\%. Expanding to $B=10$ branches and 40 trunks raises accuracy to 98.63\% with eight latches. Keeping only six latches with $B=10$ branches reaches 99.40\%. We did not test $B=10$ at 16 actions, and increasing $B$ changes both branch and trunk capacity together.
+
+\paragraph{Long-delay training, noisy clicks, POPGym, and runtime.}
+On single-column 48D XOR, original LDH transfers zero-shot to $16\times$ delay at 99.99\%. Training at $16\times$ delay from scratch or via a delay curriculum collapses to 49.30--51.05\% (Appendix~\ref{app:extra_bench}). On Poisson clicks, accuracy drops from 85.15\% without distractors to 68.93\% under $4.5\times$ distractors. On POPGym, original LDH fails all three tasks, scoring $-0.230$ against $+0.68$ for PPO-GRU on \texttt{RepeatFirstEasy} (Appendix~\ref{app:extra_bench}). In PyTorch, LDH runs at 17.6 ms per episode against 0.42--2.06 ms for GRU baselines. Reaching 0.86 ms per episode requires our C++ kernel. At $T=19$, fp32 LDH also uses more memory than \texttt{GRU-26K} (Appendix~\ref{app:extra_bench}).
+
+\paragraph{Real human EEG.}
+On non-stationary 100-shift EEG P2 (Table~\ref{tab:eeg_p2_across_person}), original LDH averages 68.34\% across 53 people. It trails tuned ridge regression at 71.88\% and tuned exponentially weighted ridge at 71.79\%. LDH shows no detectable difference from tuned online logistic regression at 68.44\%. LDH exceeds all six GRUs on P2, with the strongest GRU (CBP) at 66.85\%. However, two GRUs used untuned defaults, four were tuned on ten shifts of \texttt{S001..S010}, and supervised GRUs updated every eight trials rather than every trial. On stationary within-person EEG P1 (Table~\ref{tab:eeg_p1_supp}), LDH scores 68.14\% and trails all six GRUs. The six GRUs score 70.12--71.25\%, including reward-only PPO-GRU at 70.21\%. On 100-shift revisit EEG P3 (Figure~\ref{fig:boundaries_eeg}b), shared 48D inputs collapse routing purity from 98.68\% to 14.57\%. That collision drops multi-column LDH ($H=48$) to 56.57\%, compared with 68.93\% for single-column LDH. Routed Linear also drops to 54.26\%. Overall, LDH relies on loud distractors, distinct low-rank subspaces, and moderate training delays; outside those conditions, linear models, tuned recurrent networks, or backpropagation perform better.
+
+\input{tables/table_eeg_across_person}
+
+\section{Discussion and Limitations}
+\label{sec:discussion}
+
+Fast parity learning does not require dendrites: with the same online loudness filter, a 1-pass backpropagated BRC reaches 99.97\% with less compute than LDH. At the same time, backpropagation is not required on this task. Once equipped with a confidence-scaled reward-likelihood signal, local three-factor updates (\texttt{LDH-likelihood}) match clip-matched backpropagation at 600 episodes per rule, lead early at 300 and 400 episodes, nearly clear \citet{shepard1961learning} Type~V exceptions, solve three-cue four- and eight-action rules, and stay accurate over 100 shifts without automatic differentiation, weight transport, or replay buffers.
+
+Four open directions follow directly from these results. First, testing local latching models on external cognitive suites \citep{molanomazon2022neurogym,yang2019task} will probe generalization beyond synthetic streams built alongside the model. Second, shared-input streams such as human EEG need outcome-inferred routing rather than input-subspace routing alone, because different contexts can share input features. Third, pairing an online loudness filter with a minimal local BRC would clarify how much of LDH's dendritic microcircuit is actually needed. Fourth, extending local credit assignment across deeper multi-layer hierarchies remains open.
+
+\paragraph{Limitations.}
+LDH provides local learning rather than cheaper or faster learning. Loudness-filtered BRC uses less compute on single-task parity (1.67 vs.\ 7.24 MFLOPs/ep), and the matched-compute comparison against unfiltered BRC is inconclusive. In PyTorch, LDH runs slower than GRU baselines (17.6 vs.\ 0.42--2.06 ms/ep), needing our C++ kernel to reach 0.86 ms/ep, and fp32 LDH exceeds \texttt{GRU-26K} memory at $T=19$.
+
+The architecture also relies on priors matched to the synthetic benchmark. Equal-energy distractors ($1.0\times$) break routed tasks, ratios between $1.0\times$ and $4.5\times$ were untested, and locked 4-pass GRU outperforms LDH under $10.0\times$ distractors at 2,400 episodes per rule. Router rank $d_{\text{sub}}=3$ and homeostasis constants reflect the synthetic cue structure. Several components remain unablated, including graded branches, circular neighbors, spike-frequency adaptation, and the 50\% sparse $W_2$ mask. We also did not test a second local learning rule or a loudness-filtered lookup table.
+
+Clear scaling, retention, delay, external-data, and locality boundaries remain. After 100 shifts exceed 32 columns, zero-shot retention falls to 65--68\% on unrevisited rules for both LDH and filtered BRC. On random maps at 2,400 episodes per rule, \texttt{LDH-likelihood} trails standard Hybrid slightly (99.03\% vs.\ 99.99\%). Default 8-branch LDH fails four-cue binding and four-cue 16-action rules (dropping inexplicably to 16.10\% by 28,800 episodes), and training at $16\times$ delay fails (49--51\%). On external benchmarks, original LDH trails tuned ridge on EEG P2, trails all six GRUs on stationary EEG P1, collapses under shared-input EEG P3, degrades on noisy Poisson clicks, and fails POPGym. Finally, EEG and distractor sweeps tested original LDH only, and the model is module-local rather than strictly synapse-local: Modified Gram-Schmidt acts across basis rows, Top-1 routing competes across columns, somatic centering averages across 20 neurons, and sleep alignment subtracts layer-wide 128-burst means.
+
+\bibliography{references}
+\bibliographystyle{tmlr}
+
+\appendix
+
+\section{Exact Audited FLOP Counting Method}
+\label{app:flops}
+All compute counts in Table~\ref{tab:fairness_main} are analytical live-tensor operation counts for 128D 8-Rule ($H=38$, $T=19$).
+
+\paragraph{LDH ($H=38$, $n_{\text{tr}}=24$ trunks, 64 column features): 7,241,086 FLOPs/ep (7.241 MFLOPs/ep; 34.76 GFLOPs for 4,800 episodes).}
+Router cue detection, $H d_{\text{sub}} d_{\text{in}}$ projection over 3 cue steps, Oja update, and Gram-Schmidt cost 131,072 FLOPs/ep. Per-step forward operations ($W_1$: $2 \times 128 \times 128 = 32{,}768$; $C_{\text{trunk}}$: $2 \times 16 \times 24 \times 8 = 6{,}144$; $W_2$ counted dense conservatively matching the C++ loop: $2 \times 320 \times 64 = 40{,}960$; $W_3$: $1{,}280$; WTA, sAHP, and nonlinearities: $12{,}592$) plus three per-step traces ($9 \times 16{,}384 = 147{,}456$) across 19 steps cost 4,582,800 FLOPs/ep. Episode-end local credit ($B_{2,\text{fb}}, B_{1,\text{fb}}$) and weight updates with row renormalization cost 339,214 FLOPs/ep. Amortized unipolar SWR sleep (1/20 episodes, 4 ripples $\times$ 128 bursts) adds 2,188,000 FLOPs/ep.
+
+\paragraph{Routed BRC and Routed GRU ($H=38$, 1-layer BPTT + 2-layer head + amortized Adam).}
+Each arm pays the same 131,072 FLOPs/ep router cost (plus negligible $O(T)$ gating for Gate~(a)/(b)). Per-step GRU forward cost is $2 \cdot 3(d_{\text{in}} d_{\text{hid}} + d_{\text{hid}}^2) + 20 d_{\text{hid}}$ and backward cost is $2 \cdot 3(d_{\text{in}} d_{\text{hid}} + 2 d_{\text{hid}}^2) + 20 d_{\text{hid}}$ (omitting fixed-leaf input gradients). BRC replaces dense $d_{\text{hid}} \times d_{\text{hid}}$ recurrence with elementwise cellular updates ($6 d_{\text{in}} d_{\text{hid}} + 22 d_{\text{hid}}$ forward, $6 d_{\text{in}} d_{\text{hid}} + 30 d_{\text{hid}}$ backward). Both columns share a two-layer readout head ($d_{\text{hid}} \to d_{\text{hid}} \to K$: $2 d_{\text{hid}}^2 + 2 K d_{\text{hid}}$ forward, $4 d_{\text{hid}}^2 + 4 K d_{\text{hid}}$ backward; PPO adds a 65-parameter critic and 1 rollout pass before 4 update passes). Adam and gradient clipping add $14 P_{\text{col}} / N_{\text{batch}}$ per pass per episode, where $P_{\text{col}}$ is the per-column parameter count. This gives 1.89 MFLOPs/ep for $N_{\text{batch}}=1$ BRC ($d_{\text{hid}}=48$), 1.67 for $N_{\text{batch}}=4$ BRC, 1.63 for $N_{\text{batch}}=8$ BRC, 2.76 for $N_{\text{batch}}=1$ GRU ($d_{\text{hid}}=48$), 4.06 for $N_{\text{batch}}=1$ GRU ($d_{\text{hid}}=64$), and 14.85 for 4-pass PPO-GRU ($d_{\text{hid}}=64, N_{\text{batch}}=48$). Unloaded single-thread wall time (480 episodes, mean $T=18.93$) is 0.858 ms/ep for LDH C++ (17.60 ms/ep PyTorch) against 0.419--0.685 ms/ep for $d_{\text{hid}}=64$ PPO-GRU ($N_{\text{batch}}=48$) and 2.059 ms/ep for a $d_{\text{hid}}=32$, 1-pass CE GRU ($N_{\text{batch}}=16$).
+
+\section{Single-Task Invariances, Memory Crossover, Poisson Clicks, and POPGym}
+\label{app:extra_bench}
+
+\paragraph{Single-task invariances and T-Maze ($n=10$ seeds).}
+On 48D 3-Event XOR ($H=1$, trained for 9,600 episodes at default gaps 3--6), original LDH scores 100.00\% at default delay, 99.99\% zero-shot at $16\times$ delay (gaps 48--96), 99.91\% under cue permutation, 99.45\% under cue swap, and 71.66\% (CI $[68.11, 75.22]$) on 7-Click T-Maze (7 binary Left/Right sensory pulses spaced by 2 steps, a 6--10 step delay corridor, and a Go cue requiring the majority side, adapted from \citealp{bellec2020eprop}). Training from scratch at $16\times$ delay or via a $1\times \to 16\times$ delay curriculum collapses to 49.30--51.05\% ($n=5$).
+
+\paragraph{Memory crossover ($H=1, d_{\text{in}}=48$, single-sequence evaluation).}
+Profiled \texttt{GRU-26K} BPTT memory grows as $372.3 + 1.687\,T$ KiB. Original LDH holds constant state at 307.3 KiB with boolean masks (smaller than \texttt{GRU-26K} from $T=1$) or 427.3 KiB with fp32 masks (crossover $T \approx 33$; at $T=19$, fp32 LDH exceeds \texttt{GRU-26K}'s 404.4 KiB, and training fails at the long delays where constant memory would matter most).
+
+\paragraph{Poisson clicks and POPGym ($n=5$ seeds).}
+On Poisson clicks \citep{brunton2013rats}, original LDH scores 85.15\% (CI $[78.08, 92.22]$; $4\times$ delay 83.83\%) without distractors and 68.93\% ($4\times$ delay 59.65\%) at $4.5\times$ distractors. On POPGym \citep{morad2023popgym} (1,280 episodes), original LDH scores $-0.230$ (native reward) and $-0.310$ (1-bit reward) on \texttt{RepeatFirstEasy} (PPO-GRU: $+0.68$), $+0.120/+0.020$ on \texttt{HigherLowerEasy}, and $+0.090/+0.090$ on \texttt{PositionOnlyCartPoleEasy}.
+
+\clearpage
+\section{Ablation of Martinotti SST Inhibition and Stationary EEG P1}
+\label{app:v32}
+Adding Martinotti somatostatin (SST) apical cancellation hurt performance by 1.15--8.03 points across same-seed ablations (\texttt{10001..10010}) under decision-only apical credit: 8-Rule at 600 episodes/rule dropped from 95.76\% to 89.19\% (1,200 episodes/rule: 99.65\% to 98.50\%), and 100-shift Q4 dropped from 98.22\% to 90.37\% ($H=32$) and 93.84\% to 85.81\% ($H=1$). SST inhibition is therefore disabled in LDH. Table~\ref{tab:v32_supp} summarizes the SST comparison, and Table~\ref{tab:eeg_p1_supp} reports all eight Holm-corrected rivals on stationary EEG P1 ($N=53$). An evaluation on 49 EEG subjects (when four valid subjects were dropped by transient download failures) produced qualitatively consistent results: P2 LDH 69.21\% versus tuned ridge 72.26\% and CBP 67.05\%, and P3 shared-48D purity 14.3\% versus 98.3\%.
+\input{tables/table_v32_supp}
+\input{tables/table_eeg_p1_supp}
+
+\section{Seed Blocks and Hyperparameters}
+\label{app:hyperparams}
+All source code, locked protocol files, pinned dependency lists, sealed result logs, and verification commands are included at \url{https://github.com/SamCousinsGB/latching-dendritic-hypercolumns} (see \texttt{README.md} for filenames, C++ build steps, and reproduction commands). Table~\ref{tab:protocol_index} indexes all evaluation seed blocks and cohort protocols, and Table~\ref{tab:hyperparams} lists all frozen LDH constants and baseline tuning grids.
+\input{tables/table_protocol_index}
+\input{tables/table_hyperparams}
+
+\section{Secondary Statistical Tests and Replications}
+\label{app:secondary}
+Tables~\ref{tab:secondary_stats_a} and~\ref{tab:secondary_stats_b} collect the secondary p-values, 90\% equivalence CIs, replications across seed blocks, single-task crossover ablations, oracle-memory controls, and threshold-timing checks referenced in Section~5.
+
+\begin{table}[t]
+\centering
+\caption{Secondary statistical tests, replications, and control checks for parity, ablations, and Shepard category types (Sections~\ref{sec:res_parity}--\ref{sec:res_shj}).}
+\label{tab:secondary_stats_a}
+\scriptsize
+\renewcommand{\arraystretch}{0.94}
+\begin{tabular}{>{\raggedright\arraybackslash}p{4.6cm} >{\raggedright\arraybackslash}p{9.2cm}}
+\toprule
+Comparison / control & Reported outcome (exact log values) \\
+\midrule
+Original LDH parity across 80 fresh seeds & 96.22\% (SD 2.14\%, range 91.50--100.00\%) across \texttt{12001..16020}; adding \texttt{11001..11010} gives 96.34\% over 90 seeds. Paired 20-seed parity vs.\ random maps: 95.36\% vs.\ 95.66\% (\texttt{12001}), 96.73\% vs.\ 93.96\% (\texttt{15001}), 95.99\% vs.\ 93.29\% (\texttt{16001}). \\
+Unfiltered 600-ep baselines vs.\ LDH & Parity: all $p_{t,\text{holm}} \le 1.27\times 10^{-10}$ (LDH ahead). Random maps: 1-pass GRU 89.70\% vs.\ LDH 94.66\% ($p_{t,\text{holm}}=0.043$); 4-pass GRU 91.35\% ($p_{t,\text{holm}}=0.235$, inconclusive). \\
+Matched-compute unfiltered comparisons & BRC 1-pass CE on parity (2,668 eps/rule, 34.8 GFLOPs): 91.50--91.78\% vs.\ LDH (diff $+3.98\%$, 90\% CI $[0.55, 7.41]$, $p_{t,\text{holm}}=0.062$, inconclusive). GRU 1-pass CE on random maps (14,079 total episodes): 96.23\% vs.\ LDH 93.30\% ($p_{t,\text{holm}}=0.188$, inconclusive). \\
+Unfiltered BRC 4-pass CE trajectory & $n=10$ (\texttt{14001}): 52.44\% (600 eps), 65.99\% (1,200), 89.85\% (1,800), 97.75\% (2,400) vs.\ LDH 96.60\% (600). \\
+Gate~(a) loudness-filter tests ($n=10$) & Gate~(a) 1-pass BRC (99.97\%) vs.\ original LDH (95.76\%): diff $-4.21\%$, $p_{t,\text{holm}}=6.95\times 10^{-4}$ (BRC ahead). Gate~(a) PG BRC (81.80\%) and PG GRU (54.34\%) vs.\ LDH: both $p_{t,\text{holm}} \le 4.29\times 10^{-5}$. Gate~(a) 4-pass GRU replication: 97.24\% (\texttt{15001}) and 97.44\% (\texttt{16001}). \\
+Tonic $e_{3,\text{rate}}$ and $\theta_{h^\star,i}$ timing checks & Ablating $e_{3,\text{rate}}$ ($n=20$): parity $-6.63\%$ ($p=1.16\times 10^{-6}$); random maps $-1.31\%$ ($p=0.0055$). Hybrid PG across two blocks: 85.01\% (\texttt{12001}) and 85.46\% (\texttt{15001}); freezing $\theta_{h^\star,i}$ within each episode in PyTorch LDH changed accuracy by $+0.02\%$, whereas holding $\theta_{h^\star,i}$ across 4 or 8 episodes cost 7.5--16.8 points. \\
+\texttt{LDH-likelihood} vs.\ Matched-Clip Hybrid ($n=20$) & 300 eps/rule: $+9.41\%$, 90\% CI $[7.31, 11.50]$, $p_{t,\text{holm}}=7.89\times 10^{-7}$ (LDH ahead). 400 eps/rule: $+4.82\%$, 90\% CI $[3.91, 5.74]$, $p_{t,\text{holm}}=9.12\times 10^{-8}$ (LDH ahead). 600 eps parity: $+1.03\%$, 90\% CI $[0.62, 1.43]$ (equivalent within $\pm 2$). 600 eps random maps: $+0.75\%$, 90\% CI $[0.32, 1.18]$ (equivalent within $\pm 2$). Replication (\texttt{15001}): \texttt{LDH-likelihood} 99.98\% parity, 99.34\% vs.\ 99.94\% random maps (600 eps), 99.03\% vs.\ 99.99\% (2,400 eps, $-0.96\%$, $p_{t,\text{holm}}=0.0067$). \\
+Single-task ($H=1$) and 8-Rule ablations & 8-Rule ($n=10$): no habituation LTD 57.71\% ($p=3.56\times 10^{-7}$); no latch 48.85\% ($p=1.85\times 10^{-12}$). Single-task $H=1$ ($n=10$): removing habituation LTD hurts at $4.5\times$ distractors (67.07\% vs.\ 99.94\%, $p=3.5\times 10^{-7}$; $1.0\times$: 99.79\%), whereas removing traces hurts at $1.0\times$ (60.78\% vs.\ 99.96\%, $p=4.7\times 10^{-9}$) and costs 9.9 points at $4.5\times$ (90.05\%). \\
+Oracle cue memory ($n=10$, likelihood) & MLP: 100.00\% ($K=2$), 99.79\% ($K=8$). GRU: 80.54\% (1-pass) / 94.31\% (4-pass) at $K=2$, and 99.14\% / 98.60\% at $K=8$. \\
+Shepard Type~V replication ($n=10$) & \texttt{15001}: original LDH 88.36\% (67/80 below 95\%, 51/80 at 7-of-8) to \texttt{LDH-likelihood} 99.16\% (4/80 below 95\%, $p_t=1.9\times 10^{-8}$). \texttt{16001}: 99.11\% (5/80 below 95\%). \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Secondary statistical tests and details for continual shifts, distractor sweep, multi-action scaling, and EEG P3 (Sections~\ref{sec:res_continual}--\ref{sec:res_failures}).}
+\label{tab:secondary_stats_b}
+\scriptsize
+\renewcommand{\arraystretch}{0.94}
+\begin{tabular}{>{\raggedright\arraybackslash}p{4.6cm} >{\raggedright\arraybackslash}p{9.2cm}}
+\toprule
+Comparison / control & Reported outcome (exact log values) \\
+\midrule
+100-shift continual comparisons ($n=10$) & Original LDH $H=32$: 100-shift Q4 98.28\% (CI $[97.96, 98.61]$, Novel Q4 98.09\%); 300-shift Q4 98.56\% (CI $[98.12, 99.01]$, Novel Q4 98.45\%, $\text{Q4}-\text{Q1}=+6.18\%$). Monolithic GRUs (Shift~0 70.0--99.2\%, revisit savings $-0.57\%$ to $+1.94\%$): CBP Q4 75.12\% ($p=2.2\times 10^{-5}$), L2-Init 52.33\%, PPO 51.53\%, Shrink \& Perturb 50.12\%, Plain 50.04\%, LN+WD 67.02\%. Routed 21,600-ep 4-pass GRU ($n=5$): Q1 87.54\% to Q4 69.11\% (RL) / 69.46\% (CE; $p \le 8.8\times 10^{-4}$). Paired vs.\ Gate~(a) BRC ($H=32$, Q1 93.98\%, Q4 94.41\%): \texttt{LDH-likelihood} $H=32$ (Shift~0 99.69\%, Q1 99.74\%, Q4 99.83\%, $+49.35\%$ savings; Q4 $+5.42\%$, $p_{t,\text{holm}}=5.1\times 10^{-3}$; Shift~0 $+14.38\%$, $p_t=0.042$, $p_{t,\text{holm}}=0.127$), original LDH $H=32$ ($+4.15\%$, $p_{t,\text{holm}}=0.024$), \texttt{LDH-likelihood} $H=1$ (Shift~0 99.53\%, Q4 98.46\%, $+4.05\%$, $p_{t,\text{holm}}=0.024$). \\
+100-shift sleep, retention, and distractor sweep ($n=10$) & Post-capacity retention ($H=32$): recent rules 95.5--97.1\% (original LDH), 97.9\% (\texttt{LDH-likelihood}), 95.8\% (filtered BRC); unrevisited mid-stream 64.6--66.2\% (original LDH), 65.1\% (\texttt{LDH-likelihood}), 68.2\% (filtered BRC). 100-shift Q4 sleep ablation: no sleep 81.58\%, init-only 96.22\%, full 98.26\%; 8-Rule 1,200-ep sleep: init-only 99.99\%, full 99.97\%. Distractor sweep random maps at 600 eps ($4.5\times, 7.0\times, 10.0\times$): original LDH 94.3\%, 92.4\%, 81.5\% vs.\ locked 4-pass GRU 89.9\%, 84.7\%, 77.3\%. \\
+Multi-action ($K=4,8$) and EEG P3 details & 3-cue \texttt{LDH-likelihood} ($n=5$): $K=4$ scores 94.02\% (600), 99.95\% (2,400), 100.00\% (4,800); $K=8$ scores 76.68\%, 95.85\%, 99.42\%. EEG P3 ($N=32$): 128D per-session subspaces (6.25\% overlap) give $+14.82\%$ person / $+14.97\%$ seed revisit savings; shared 48D gives $-12.36\%$ vs.\ $H=1$ ($p_W=1.2\times 10^{-8}$) and $+0.59\%$ person / $+0.61\%$ seed savings. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\end{document}

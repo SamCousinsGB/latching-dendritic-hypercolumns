@@ -1,0 +1,563 @@
+{
+  "footprint": {
+    "grand_total_bytes": 573068,
+    "packed_bool_mask_total_bytes": 429708,
+    "mask_float32_overhead_bytes": 143360,
+    "summary_counts": {
+      "forward_active_expected": 17810,
+      "forward_dense_float32": 28610,
+      "aux_learning_active_expected": 16000,
+      "aux_learning_dense_float32": 26240,
+      "total_active_trainable_fwd_plus_aux": 33810,
+      "total_dense_trainable_fwd_plus_aux": 54850,
+      "frozen_buffers_and_masks_float32": 41785,
+      "total_weight_and_mask_float32_slots": 96635,
+      "replay_buffer_bytes": 0
+    },
+    "groups": {
+      "forward_trainable": {
+        "total_numel": 28610,
+        "total_nonzero_at_init": 17292,
+        "total_bytes": 114440,
+        "tensors": {
+          "W1": {
+            "shape": [
+              1,
+              16,
+              8,
+              48
+            ],
+            "numel": 6144,
+            "nonzero_at_init": 6144,
+            "bytes": 24576,
+            "dtype": "torch.float32"
+          },
+          "W2": {
+            "shape": [
+              1,
+              16,
+              20,
+              64
+            ],
+            "numel": 20480,
+            "nonzero_at_init": 10188,
+            "bytes": 81920,
+            "dtype": "torch.float32"
+          },
+          "b2": {
+            "shape": [
+              1,
+              320
+            ],
+            "numel": 320,
+            "nonzero_at_init": 320,
+            "bytes": 1280,
+            "dtype": "torch.float32"
+          },
+          "W3": {
+            "shape": [
+              1,
+              2,
+              320
+            ],
+            "numel": 640,
+            "nonzero_at_init": 640,
+            "bytes": 2560,
+            "dtype": "torch.float32"
+          },
+          "b3": {
+            "shape": [
+              1,
+              2
+            ],
+            "numel": 2,
+            "nonzero_at_init": 0,
+            "bytes": 8,
+            "dtype": "torch.float32"
+          },
+          "L_lat": {
+            "shape": [
+              1,
+              16,
+              8,
+              8
+            ],
+            "numel": 1024,
+            "nonzero_at_init": 0,
+            "bytes": 4096,
+            "dtype": "torch.float32"
+          }
+        }
+      },
+      "aux_trainable_learning_circuit": {
+        "total_numel": 26240,
+        "total_nonzero_at_init": 15948,
+        "total_bytes": 104960,
+        "tensors": {
+          "B1_fb": {
+            "shape": [
+              1,
+              16,
+              64,
+              20
+            ],
+            "numel": 20480,
+            "nonzero_at_init": 10188,
+            "bytes": 81920,
+            "dtype": "torch.float32"
+          },
+          "B2_fb": {
+            "shape": [
+              1,
+              320,
+              2
+            ],
+            "numel": 640,
+            "nonzero_at_init": 640,
+            "bytes": 2560,
+            "dtype": "torch.float32"
+          },
+          "Q2": {
+            "shape": [
+              1,
+              320,
+              16
+            ],
+            "numel": 5120,
+            "nonzero_at_init": 5120,
+            "bytes": 20480,
+            "dtype": "torch.float32"
+          }
+        }
+      },
+      "frozen_structural_masks_and_buffers": {
+        "total_numel": 41785,
+        "total_nonzero_at_init": 20877,
+        "total_bytes": 167140,
+        "tensors": {
+          "W2_mask": {
+            "shape": [
+              1,
+              16,
+              20,
+              64
+            ],
+            "numel": 20480,
+            "nonzero_at_init": 10188,
+            "bytes": 81920,
+            "dtype": "torch.float32"
+          },
+          "B1_mask": {
+            "shape": [
+              1,
+              16,
+              64,
+              20
+            ],
+            "numel": 20480,
+            "nonzero_at_init": 10188,
+            "bytes": 81920,
+            "dtype": "torch.float32"
+          },
+          "b2_init": {
+            "shape": [
+              1,
+              320
+            ],
+            "numel": 320,
+            "nonzero_at_init": 320,
+            "bytes": 1280,
+            "dtype": "torch.float32"
+          },
+          "M2_sst": {
+            "shape": [
+              1,
+              16,
+              2
+            ],
+            "numel": 32,
+            "nonzero_at_init": 32,
+            "bytes": 128,
+            "dtype": "torch.float32"
+          },
+          "b_sst": {
+            "shape": [
+              1,
+              16
+            ],
+            "numel": 16,
+            "nonzero_at_init": 16,
+            "bytes": 64,
+            "dtype": "torch.float32"
+          },
+          "C_trunk": {
+            "shape": [
+              24,
+              8
+            ],
+            "numel": 192,
+            "nonzero_at_init": 48,
+            "bytes": 768,
+            "dtype": "torch.float32"
+          },
+          "C_trunk_T": {
+            "shape": [
+              8,
+              24
+            ],
+            "numel": 192,
+            "nonzero_at_init": 48,
+            "bytes": 768,
+            "dtype": "torch.float32"
+          },
+          "tril_mask": {
+            "shape": [
+              1,
+              1,
+              8,
+              8
+            ],
+            "numel": 64,
+            "nonzero_at_init": 28,
+            "bytes": 256,
+            "dtype": "torch.float32"
+          },
+          "cable_offset": {
+            "shape": [
+              1,
+              1,
+              8
+            ],
+            "numel": 8,
+            "nonzero_at_init": 8,
+            "bytes": 32,
+            "dtype": "torch.float32"
+          },
+          "B1_active_count": {
+            "shape": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "numel": 1,
+            "nonzero_at_init": 1,
+            "bytes": 4,
+            "dtype": "torch.float32"
+          }
+        }
+      },
+      "dynamic_neural_state": {
+        "total_numel": 613,
+        "total_nonzero_at_init": 482,
+        "total_bytes": 2456,
+        "tensors": {
+          "m1": {
+            "shape": [
+              1,
+              16,
+              8
+            ],
+            "numel": 128,
+            "nonzero_at_init": 0,
+            "bytes": 512,
+            "dtype": "torch.float32"
+          },
+          "a_wta": {
+            "shape": [
+              1,
+              16,
+              8
+            ],
+            "numel": 128,
+            "nonzero_at_init": 128,
+            "bytes": 512,
+            "dtype": "torch.float32"
+          },
+          "c_sahp": {
+            "shape": [
+              1,
+              1,
+              1
+            ],
+            "numel": 1,
+            "nonzero_at_init": 0,
+            "bytes": 4,
+            "dtype": "torch.float32"
+          },
+          "e2_ema": {
+            "shape": [
+              1,
+              320
+            ],
+            "numel": 320,
+            "nonzero_at_init": 320,
+            "bytes": 1280,
+            "dtype": "torch.float32"
+          },
+          "latch_ca": {
+            "shape": [
+              1,
+              16,
+              1
+            ],
+            "numel": 16,
+            "nonzero_at_init": 16,
+            "bytes": 64,
+            "dtype": "torch.float32"
+          },
+          "theta_v": {
+            "shape": [
+              1,
+              16,
+              1
+            ],
+            "numel": 16,
+            "nonzero_at_init": 16,
+            "bytes": 64,
+            "dtype": "torch.float32"
+          },
+          "ema_x_energy": {
+            "shape": [
+              1,
+              1,
+              1,
+              1
+            ],
+            "numel": 1,
+            "nonzero_at_init": 1,
+            "bytes": 4,
+            "dtype": "torch.float32"
+          },
+          "r_bar": {
+            "shape": [
+              1
+            ],
+            "numel": 1,
+            "nonzero_at_init": 0,
+            "bytes": 4,
+            "dtype": "torch.float32"
+          },
+          "dop_scale": {
+            "shape": [
+              1
+            ],
+            "numel": 1,
+            "nonzero_at_init": 1,
+            "bytes": 4,
+            "dtype": "torch.float32"
+          },
+          "last_act": {
+            "shape": [
+              1
+            ],
+            "numel": 1,
+            "nonzero_at_init": 0,
+            "bytes": 8,
+            "dtype": "torch.int64"
+          }
+        }
+      },
+      "eligibility_traces": {
+        "total_numel": 46018,
+        "total_nonzero_at_init": 0,
+        "total_bytes": 184072,
+        "tensors": {
+          "P_W1": {
+            "shape": [
+              1,
+              16,
+              8,
+              48
+            ],
+            "numel": 6144,
+            "nonzero_at_init": 0,
+            "bytes": 24576,
+            "dtype": "torch.float32"
+          },
+          "E_W1": {
+            "shape": [
+              1,
+              16,
+              8,
+              48
+            ],
+            "numel": 6144,
+            "nonzero_at_init": 0,
+            "bytes": 24576,
+            "dtype": "torch.float32"
+          },
+          "E_hebb_W1": {
+            "shape": [
+              1,
+              16,
+              8,
+              48
+            ],
+            "numel": 6144,
+            "nonzero_at_init": 0,
+            "bytes": 24576,
+            "dtype": "torch.float32"
+          },
+          "E_hab_W1": {
+            "shape": [
+              1,
+              16,
+              8,
+              48
+            ],
+            "numel": 6144,
+            "nonzero_at_init": 0,
+            "bytes": 24576,
+            "dtype": "torch.float32"
+          },
+          "E_W2": {
+            "shape": [
+              1,
+              16,
+              20,
+              64
+            ],
+            "numel": 20480,
+            "nonzero_at_init": 0,
+            "bytes": 81920,
+            "dtype": "torch.float32"
+          },
+          "E_b2": {
+            "shape": [
+              1,
+              320
+            ],
+            "numel": 320,
+            "nonzero_at_init": 0,
+            "bytes": 1280,
+            "dtype": "torch.float32"
+          },
+          "E_W3": {
+            "shape": [
+              1,
+              2,
+              320
+            ],
+            "numel": 640,
+            "nonzero_at_init": 0,
+            "bytes": 2560,
+            "dtype": "torch.float32"
+          },
+          "E_b3": {
+            "shape": [
+              1,
+              2
+            ],
+            "numel": 2,
+            "nonzero_at_init": 0,
+            "bytes": 8,
+            "dtype": "torch.float32"
+          }
+        }
+      }
+    }
+  },
+  "swr_zero_buffer_audit": {
+    "zero_trajectory_history_verified": true,
+    "self_attrs_accessed": [
+      "B",
+      "B1_active_count",
+      "B1_fb",
+      "B1_mask",
+      "B2_fb",
+      "M",
+      "M2_sst",
+      "Q2",
+      "W2",
+      "W3",
+      "b3",
+      "b_sst",
+      "col_feat_dim",
+      "d2",
+      "d3",
+      "d_pyr",
+      "device",
+      "hp",
+      "mode",
+      "n_tree_feats",
+      "w2_density"
+    ],
+    "self_attrs_written": [],
+    "forbidden_state_attrs_touched": [],
+    "noise_source": "fresh local torch.randn -> F.relu (non-negative spontaneous bursts)",
+    "one_sentence_definition": "SWR sleep alignment uses strictly fresh local spontaneous non-negative noise (ReLU(N(0.25, 1))) passed through local forward weights (W2, W3) to estimate local covariance updates for B1_fb, B2_fb, and Q2, storing and replaying zero sensory inputs, actions, rewards, or episode trajectories."
+  },
+  "empirical_xor_mi": {
+    "n_samples": 200000,
+    "I_ctx_y_bits": 1e-06,
+    "I_eva_y_bits": -0.0,
+    "I_evb_y_bits": 0.0,
+    "I_ctx_eva_y_bits": 2e-06,
+    "I_ctx_evb_y_bits": 3e-06,
+    "I_eva_evb_y_bits": 4e-06,
+    "I_all3_y_bits": 0.999997
+  },
+  "reconciled_mechanisms": [
+    {
+      "id": 1,
+      "group": "Dendritic Plateau Memory",
+      "component": "Unipolar NMDA Plateau Latch + Grossberg Shunting WTA",
+      "ablation_mode": "no_latch"
+    },
+    {
+      "id": 2,
+      "group": "Dendritic Coincidence Morphology",
+      "component": "Oblique Ca2+ Coincidence Trunks (C_trunk)",
+      "ablation_mode": "no_trunk"
+    },
+    {
+      "id": 3,
+      "group": "Top-Down Apical Credit",
+      "component": "Continuous-Time Martinotti SST Tonic Cancellation (Q2)",
+      "ablation_mode": "no_sst"
+    },
+    {
+      "id": 4,
+      "group": "Top-Down Apical Credit",
+      "component": "Zero-Buffer Unipolar SWR Sleep Alignment (B1_fb, B2_fb)",
+      "ablation_mode": "no_sleep"
+    },
+    {
+      "id": 5,
+      "group": "Endogenous Working-Memory Reset",
+      "component": "Calmodulin-SK (n=4 Hill) Post-Action sAHP Reset",
+      "ablation_mode": "no_sahp"
+    },
+    {
+      "id": 6,
+      "group": "Homeostatic & Gain Stability",
+      "component": "Tree-Level Adaptive Threshold Homeostasis (theta_v / latch_ca)",
+      "ablation_mode": "no_theta_homeo"
+    },
+    {
+      "id": 7,
+      "group": "Homeostatic & Gain Stability",
+      "component": "Dendritic Reversal-Potential Self-Shunt (1 + alpha*v^2)",
+      "ablation_mode": "no_self_shunt"
+    },
+    {
+      "id": 8,
+      "group": "Homeostatic & Gain Stability",
+      "component": "L4 PV Divisive Normalization (0.75 + E/24)",
+      "ablation_mode": "no_pv_norm"
+    },
+    {
+      "id": 9,
+      "group": "Distractor Rejection",
+      "component": "Volley-Gated Hill Habituation-LTD (E_hab_W1, dop < 0)",
+      "ablation_mode": "no_hab_ltd"
+    },
+    {
+      "id": 10,
+      "group": "Lateral Decorrelation (Redundant Candidate)",
+      "component": "Lower-Triangular Lateral Inhibition (L_lat)",
+      "ablation_mode": "no_lat_comp"
+    }
+  ]
+}

@@ -1,0 +1,390 @@
+{
+  "version": "v3.1",
+  "blind_seeds": [
+    7001,
+    7002,
+    7003
+  ],
+  "v31_1000days": [
+    {
+      "seed": 7001,
+      "n_days": 1000,
+      "H": 32,
+      "M": 2,
+      "params": 560121,
+      "write_sparsity_pct": 96.88,
+      "unrouted_episodes": 24,
+      "q1_end_acc": 93.47,
+      "q4_end_acc": 94.84,
+      "novel_q4_end_acc": 94.65,
+      "revisit_g50": 65.99,
+      "novel_g50": 55.17,
+      "revisit_g50_savings": 10.82,
+      "day_bins_end_acc": [
+        90.92,
+        95.15,
+        95.3,
+        95.3,
+        94.8,
+        94.12,
+        95.17,
+        95.53,
+        94.58,
+        94.7
+      ],
+      "elapsed_s": 1709.3
+    },
+    {
+      "seed": 7002,
+      "n_days": 1000,
+      "H": 32,
+      "M": 2,
+      "params": 560504,
+      "write_sparsity_pct": 96.88,
+      "unrouted_episodes": 46,
+      "q1_end_acc": 93.19,
+      "q4_end_acc": 94.74,
+      "novel_q4_end_acc": 94.59,
+      "revisit_g50": 64.61,
+      "novel_g50": 54.18,
+      "revisit_g50_savings": 10.42,
+      "day_bins_end_acc": [
+        92.42,
+        93.08,
+        94.22,
+        95.05,
+        95.8,
+        94.33,
+        94.6,
+        94.58,
+        95.17,
+        94.58
+      ],
+      "elapsed_s": 1704.3
+    },
+    {
+      "seed": 7003,
+      "n_days": 1000,
+      "H": 32,
+      "M": 2,
+      "params": 560412,
+      "write_sparsity_pct": 96.88,
+      "unrouted_episodes": 51,
+      "q1_end_acc": 93.37,
+      "q4_end_acc": 94.32,
+      "novel_q4_end_acc": 94.64,
+      "revisit_g50": 63.29,
+      "novel_g50": 54.08,
+      "revisit_g50_savings": 9.2,
+      "day_bins_end_acc": [
+        93.0,
+        93.3,
+        95.22,
+        95.3,
+        94.17,
+        95.08,
+        95.58,
+        96.0,
+        93.22,
+        93.97
+      ],
+      "elapsed_s": 1704.0
+    }
+  ],
+  "baselines_100days": {
+    "frozen_enc_gru_sp_ce": {
+      "q1": {
+        "n": 3,
+        "mean": 64.99,
+        "std": 5.42,
+        "t_ci95": [
+          51.51,
+          78.46
+        ],
+        "median": 63.79,
+        "per_seed": [
+          63.79,
+          60.26,
+          70.91
+        ]
+      },
+      "q4": {
+        "n": 3,
+        "mean": 50.31,
+        "std": 0.3,
+        "t_ci95": [
+          49.57,
+          51.05
+        ],
+        "median": 50.16,
+        "per_seed": [
+          50.11,
+          50.16,
+          50.65
+        ]
+      },
+      "raw": [
+        {
+          "seed": 7001,
+          "mode": "sp",
+          "n_days": 100,
+          "q1_end_acc": 63.79,
+          "q4_end_acc": 50.11,
+          "elapsed_s": 464.2
+        },
+        {
+          "seed": 7002,
+          "mode": "sp",
+          "n_days": 100,
+          "q1_end_acc": 60.26,
+          "q4_end_acc": 50.16,
+          "elapsed_s": 458.8
+        },
+        {
+          "seed": 7003,
+          "mode": "sp",
+          "n_days": 100,
+          "q1_end_acc": 70.91,
+          "q4_end_acc": 50.65,
+          "elapsed_s": 464.1
+        }
+      ]
+    },
+    "frozen_enc_gru_plain_ce": {
+      "q1": {
+        "n": 3,
+        "mean": 65.74,
+        "std": 7.9,
+        "t_ci95": [
+          46.11,
+          85.36
+        ],
+        "median": 68.99,
+        "per_seed": [
+          68.99,
+          71.49,
+          56.73
+        ]
+      },
+      "q4": {
+        "n": 3,
+        "mean": 49.94,
+        "std": 0.03,
+        "t_ci95": [
+          49.87,
+          50.01
+        ],
+        "median": 49.95,
+        "per_seed": [
+          49.91,
+          49.95,
+          49.96
+        ]
+      },
+      "raw": [
+        {
+          "seed": 7001,
+          "mode": "plain",
+          "n_days": 100,
+          "q1_end_acc": 68.99,
+          "q4_end_acc": 49.91,
+          "elapsed_s": 467.7
+        },
+        {
+          "seed": 7002,
+          "mode": "plain",
+          "n_days": 100,
+          "q1_end_acc": 71.49,
+          "q4_end_acc": 49.95,
+          "elapsed_s": 467.0
+        },
+        {
+          "seed": 7003,
+          "mode": "plain",
+          "n_days": 100,
+          "q1_end_acc": 56.73,
+          "q4_end_acc": 49.96,
+          "elapsed_s": 457.9
+        }
+      ]
+    },
+    "frozen_enc_gru_cbp_ce": {
+      "q1": {
+        "n": 3,
+        "mean": 85.28,
+        "std": 4.45,
+        "t_ci95": [
+          74.21,
+          96.34
+        ],
+        "median": 83.89,
+        "per_seed": [
+          90.26,
+          81.68,
+          83.89
+        ]
+      },
+      "q4": {
+        "n": 3,
+        "mean": 75.36,
+        "std": 8.39,
+        "t_ci95": [
+          54.52,
+          96.21
+        ],
+        "median": 76.36,
+        "per_seed": [
+          76.36,
+          83.21,
+          66.52
+        ]
+      },
+      "raw": [
+        {
+          "seed": 7001,
+          "mode": "cbp",
+          "n_days": 100,
+          "q1_end_acc": 90.26,
+          "q4_end_acc": 76.36,
+          "elapsed_s": 474.4
+        },
+        {
+          "seed": 7002,
+          "mode": "cbp",
+          "n_days": 100,
+          "q1_end_acc": 81.68,
+          "q4_end_acc": 83.21,
+          "elapsed_s": 474.7
+        },
+        {
+          "seed": 7003,
+          "mode": "cbp",
+          "n_days": 100,
+          "q1_end_acc": 83.89,
+          "q4_end_acc": 66.52,
+          "elapsed_s": 484.9
+        }
+      ]
+    },
+    "frozen_enc_ppo_gru_rl": {
+      "q1": {
+        "n": 3,
+        "mean": 76.33,
+        "std": 22.84,
+        "t_ci95": [
+          19.6,
+          133.07
+        ],
+        "median": 88.49,
+        "per_seed": [
+          90.52,
+          88.49,
+          49.99
+        ]
+      },
+      "q4": {
+        "n": 3,
+        "mean": 56.86,
+        "std": 8.06,
+        "t_ci95": [
+          36.84,
+          76.88
+        ],
+        "median": 54.84,
+        "per_seed": [
+          65.74,
+          54.84,
+          50.01
+        ]
+      },
+      "raw": [
+        {
+          "seed": 7001,
+          "mode": "ppo",
+          "n_days": 100,
+          "q1_end_acc": 90.52,
+          "q4_end_acc": 65.74,
+          "elapsed_s": 1558.2
+        },
+        {
+          "seed": 7002,
+          "mode": "ppo",
+          "n_days": 100,
+          "q1_end_acc": 88.49,
+          "q4_end_acc": 54.84,
+          "elapsed_s": 1561.4
+        },
+        {
+          "seed": 7003,
+          "mode": "ppo",
+          "n_days": 100,
+          "q1_end_acc": 49.99,
+          "q4_end_acc": 50.01,
+          "elapsed_s": 1561.9
+        }
+      ]
+    }
+  },
+  "v31_1000days_summary": {
+    "q1_end_acc": {
+      "n": 3,
+      "mean": 93.34,
+      "std": 0.14,
+      "t_ci95": [
+        92.99,
+        93.7
+      ],
+      "median": 93.37,
+      "per_seed": [
+        93.47,
+        93.19,
+        93.37
+      ]
+    },
+    "q4_end_acc": {
+      "n": 3,
+      "mean": 94.63,
+      "std": 0.28,
+      "t_ci95": [
+        93.95,
+        95.32
+      ],
+      "median": 94.74,
+      "per_seed": [
+        94.84,
+        94.74,
+        94.32
+      ]
+    },
+    "novel_q4_end_acc": {
+      "n": 3,
+      "mean": 94.63,
+      "std": 0.03,
+      "t_ci95": [
+        94.55,
+        94.71
+      ],
+      "median": 94.64,
+      "per_seed": [
+        94.65,
+        94.59,
+        94.64
+      ]
+    },
+    "revisit_g50_savings": {
+      "n": 3,
+      "mean": 10.15,
+      "std": 0.84,
+      "t_ci95": [
+        8.05,
+        12.24
+      ],
+      "median": 10.42,
+      "per_seed": [
+        10.82,
+        10.42,
+        9.2
+      ]
+    }
+  }
+}

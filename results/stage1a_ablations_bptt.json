@@ -1,0 +1,282 @@
+{
+  "converged_bptt_xor": [
+    {
+      "label": "BPTT-GRU (5k, Sup-CE, lr=2e-3)",
+      "train_acc": 100.0,
+      "horizons": {
+        "1x": 100.0,
+        "3x": 89.99999988079071,
+        "8x": 69.12499991059303,
+        "16x": 67.56249985098839
+      },
+      "swap_train": 50.062500059604645,
+      "swap_greedy": 49.41666650772095,
+      "elapsed_s": 26.899686574935913
+    },
+    {
+      "label": "BPTT-GRU (5k, RL, lr=2e-3)",
+      "train_acc": 48.97916662693024,
+      "horizons": {
+        "1x": 49.45833322405815,
+        "3x": 50.27083331346511,
+        "8x": 49.66666656732559,
+        "16x": 50.54166662693024
+      },
+      "swap_train": 50.64583337306976,
+      "swap_greedy": 50.89583322405815,
+      "elapsed_s": 31.16417360305786
+    },
+    {
+      "label": "BPTT-Transformer (5k, Sup-CE, lr=1.5e-3)",
+      "train_acc": 51.4166664481163,
+      "horizons": {
+        "1x": 48.77083331346512,
+        "3x": 50.87499991059303,
+        "8x": 49.62499988079071,
+        "16x": 49.37499991059303
+      },
+      "swap_train": 51.08333310484886,
+      "swap_greedy": 48.85416668653488,
+      "elapsed_s": 33.00546097755432
+    },
+    {
+      "label": "BPTT-Transformer (5k, RL, lr=1.5e-3)",
+      "train_acc": 50.58333319425583,
+      "horizons": {
+        "1x": 50.87499985098839,
+        "3x": 49.99999991059303,
+        "8x": 49.54166683554649,
+        "16x": 49.708333149552345
+      },
+      "swap_train": 50.395833283662796,
+      "swap_greedy": 50.208333134651184,
+      "elapsed_s": 35.55466341972351
+    }
+  ],
+  "converged_bptt_kv": [
+    {
+      "label": "BPTT-GRU (3k, Sup-CE, lr=2e-3)",
+      "train_acc": 99.97916668653488,
+      "horizons": {
+        "1x": 100.0,
+        "3x": 63.02083346247673,
+        "8x": 53.041666507720954,
+        "16x": 51.083333134651184
+      },
+      "elapsed_s": 16.52995491027832
+    },
+    {
+      "label": "BPTT-GRU (3k, RL, lr=2e-3)",
+      "train_acc": 88.33333325386047,
+      "horizons": {
+        "1x": 87.29166668653488,
+        "3x": 69.9791668355465,
+        "8x": 52.20833307504654,
+        "16x": 50.72916656732559
+      },
+      "elapsed_s": 17.844167470932007
+    },
+    {
+      "label": "BPTT-Transformer (3k, Sup-CE, lr=1.5e-3)",
+      "train_acc": 100.0,
+      "horizons": {
+        "1x": 100.0,
+        "3x": 94.89583337306976,
+        "8x": 73.33333331346512,
+        "16x": 51.33333316445351
+      },
+      "elapsed_s": 18.136107683181763
+    },
+    {
+      "label": "BPTT-Transformer (3k, RL, lr=1.5e-3)",
+      "train_acc": 87.22916674613953,
+      "horizons": {
+        "1x": 87.45833343267441,
+        "3x": 82.91666674613953,
+        "8x": 51.04166659712791,
+        "16x": 50.20833331346511
+      },
+      "elapsed_s": 17.344364166259766
+    }
+  ],
+  "ablations_4.5x": [
+    {
+      "mode": "full",
+      "distractor_amp": 2.65,
+      "train_acc": 92.14583325386047,
+      "greedy_1x": 98.83333396911621,
+      "greedy_16x": 98.43750059604645,
+      "task_energy": 71.84739926933513,
+      "dist_energy": 4.774694630463326,
+      "elapsed_s": 92.37489533424377,
+      "desc": "Full v2 Unified Dendritic"
+    },
+    {
+      "mode": "no_self_shunt",
+      "distractor_amp": 2.65,
+      "train_acc": 90.93750011920929,
+      "greedy_1x": 97.83333361148834,
+      "greedy_16x": 96.93750059604645,
+      "task_energy": 83.36171202651914,
+      "dist_energy": 4.231179261239996,
+      "elapsed_s": 81.76540875434875,
+      "desc": "Abl: No Dendritic Self-Shunt (1+0.35v^2)"
+    },
+    {
+      "mode": "no_pv_norm",
+      "distractor_amp": 2.65,
+      "train_acc": 91.18749982118607,
+      "greedy_1x": 98.3750005364418,
+      "greedy_16x": 97.29166692495346,
+      "task_energy": 68.59388540898311,
+      "dist_energy": 6.250064153995296,
+      "elapsed_s": 84.0023262500763,
+      "desc": "Abl: No L4 PV Divisive Norm"
+    },
+    {
+      "mode": "no_sahp",
+      "distractor_amp": 2.65,
+      "train_acc": 51.58333304524422,
+      "greedy_1x": 49.83333307504654,
+      "greedy_16x": 50.87499964237213,
+      "task_energy": 38.634686383007626,
+      "dist_energy": 7.858031255861396,
+      "elapsed_s": 93.58354949951172,
+      "desc": "Abl: No Endogenous SK sAHP Reset"
+    },
+    {
+      "mode": "no_sst",
+      "distractor_amp": 2.65,
+      "train_acc": 71.58333343267441,
+      "greedy_1x": 84.37500023841858,
+      "greedy_16x": 83.12500005960464,
+      "task_energy": 65.16670227906859,
+      "dist_energy": 8.015808305778107,
+      "elapsed_s": 96.42927765846252,
+      "desc": "Abl: No Martinotti SST Cancellation"
+    },
+    {
+      "mode": "no_latch",
+      "distractor_amp": 2.65,
+      "train_acc": 51.97916656732559,
+      "greedy_1x": 50.104166477918625,
+      "greedy_16x": 49.81249979138374,
+      "task_energy": 34.11481651171635,
+      "dist_energy": 13.324520857429444,
+      "elapsed_s": 62.14586567878723,
+      "desc": "Abl: No NMDA Plateau Write-Protection"
+    },
+    {
+      "mode": "no_trunk",
+      "distractor_amp": 2.65,
+      "train_acc": 87.62500005960464,
+      "greedy_1x": 97.20833343267441,
+      "greedy_16x": 96.20833349227905,
+      "task_energy": 69.9709430989164,
+      "dist_energy": 4.5380306200405505,
+      "elapsed_s": 111.9131166934967,
+      "desc": "Abl: No Oblique Ca2+ Coincidence Trunks"
+    },
+    {
+      "mode": "no_sleep",
+      "distractor_amp": 2.65,
+      "train_acc": 87.91666668653488,
+      "greedy_1x": 94.99999994039536,
+      "greedy_16x": 90.10416680574417,
+      "task_energy": 58.81129652024403,
+      "dist_energy": 5.7583062371026195,
+      "elapsed_s": 62.89663887023926,
+      "desc": "Abl: No Unipolar SWR Sleep Alignment"
+    },
+    {
+      "mode": "no_hab_ltd",
+      "distractor_amp": 2.65,
+      "train_acc": 59.24999988079071,
+      "greedy_1x": 64.5,
+      "greedy_16x": 61.33333346247673,
+      "task_energy": 30.255397098592038,
+      "dist_energy": 25.227637911166383,
+      "elapsed_s": 65.32561683654785,
+      "desc": "Abl: No Volley Hab-LTD"
+    },
+    {
+      "mode": "no_lat_comp",
+      "distractor_amp": 2.65,
+      "train_acc": 92.29166668653488,
+      "greedy_1x": 98.7916671037674,
+      "greedy_16x": 97.43750041723251,
+      "task_energy": 73.14493210430537,
+      "dist_energy": 4.696048649555637,
+      "elapsed_s": 61.025195598602295,
+      "desc": "Abl: No Lateral Dendritic Competition"
+    },
+    {
+      "mode": "no_theta_homeo",
+      "distractor_amp": 2.65,
+      "train_acc": 77.89583295583725,
+      "greedy_1x": 87.22916680574417,
+      "greedy_16x": 69.75000023841858,
+      "task_energy": 59.0819836827998,
+      "dist_energy": 9.931460156901508,
+      "elapsed_s": 63.343137979507446,
+      "desc": "Abl: No Adaptive Threshold Homeostasis"
+    }
+  ],
+  "ablations_1.0x": [
+    {
+      "mode": "full",
+      "distractor_amp": 1.25,
+      "train_acc": 83.6666664481163,
+      "greedy_1x": 94.83333313465118,
+      "greedy_16x": 92.04166674613953,
+      "task_energy": 44.074182944104024,
+      "dist_energy": 31.103831997427214,
+      "elapsed_s": 71.29153943061829,
+      "desc": "Full v2 Unified (1.0x Iso-Energetic)"
+    },
+    {
+      "mode": "no_self_shunt",
+      "distractor_amp": 1.25,
+      "train_acc": 80.12500005960464,
+      "greedy_1x": 91.37499982118607,
+      "greedy_16x": 88.29166668653488,
+      "task_energy": 49.82130569862568,
+      "dist_energy": 36.916874203304545,
+      "elapsed_s": 87.67124080657959,
+      "desc": "Abl: No Dendritic Self-Shunt (1.0x)"
+    },
+    {
+      "mode": "no_sahp",
+      "distractor_amp": 1.25,
+      "train_acc": 51.5624997317791,
+      "greedy_1x": 49.83333307504654,
+      "greedy_16x": 50.87499964237213,
+      "task_energy": 23.529307782088985,
+      "dist_energy": 25.569880831664047,
+      "elapsed_s": 98.10575294494629,
+      "desc": "Abl: No Endogenous SK sAHP (1.0x)"
+    },
+    {
+      "mode": "no_sst",
+      "distractor_amp": 1.25,
+      "train_acc": 53.83333337306976,
+      "greedy_1x": 57.29166668653488,
+      "greedy_16x": 54.770833283662796,
+      "task_energy": 35.19090525273555,
+      "dist_energy": 41.65032067196912,
+      "elapsed_s": 93.81656742095947,
+      "desc": "Abl: No Martinotti SST (1.0x)"
+    },
+    {
+      "mode": "no_lat_comp",
+      "distractor_amp": 1.25,
+      "train_acc": 85.10416668653488,
+      "greedy_1x": 95.83333343267441,
+      "greedy_16x": 93.45833319425583,
+      "task_energy": 44.462591575167245,
+      "dist_energy": 31.318687774563625,
+      "elapsed_s": 67.12423825263977,
+      "desc": "Abl: No Lateral Competition (1.0x)"
+    }
+  ]
+}

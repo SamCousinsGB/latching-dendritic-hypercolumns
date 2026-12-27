@@ -1,0 +1,31 @@
+{
+  "protocol_version": "stage2_v3_p4a_preregistered",
+  "created_utc": "2026-12-22T06:30:00Z",
+  "seed_partition": {
+    "stage2_tuning_seeds": [5001, 5002, 5003, 5004, 5005],
+    "stage2_blind_eval_seeds": [
+      6001, 6002, 6003, 6004, 6005,
+      6006, 6007, 6008, 6009, 6010,
+      6011, 6012, 6013, 6014, 6015,
+      6016, 6017, 6018, 6019, 6020
+    ],
+    "rule": "Completely disjoint from all Stage 1 seeds (2026..2030, 3001..3020, 4001..4020). All P4a scaling probes and P4b design iterations run strictly on 5001..5005; 6001..6020 remain untouched until v3 is frozen."
+  },
+  "p4a_preregistered_probe": {
+    "scales_active_forward_params": [
+      {"label": "S1_18K", "d_in_48": {"d_pyr": 16, "u": 20}, "d_in_128": {"d_pyr": 12, "u": 16}},
+      {"label": "S2_100K", "d_in_48": {"d_pyr": 64, "u": 36}, "d_in_128": {"d_pyr": 64, "u": 20}},
+      {"label": "S3_1M", "d_in_48": {"d_pyr": 256, "u": 112}, "d_in_128": {"d_pyr": 256, "u": 88}}
+    ],
+    "tasks": {
+      "task1_standard_48d_xor3_4.5x": "Measures pure sample-efficiency slowdown (episodes to 80% greedy acc) and synaptic update SNR |E[dW]|/Std[dW] as parameter count grows 50x.",
+      "task2_capacity_128d_multirule_8x": "High-dimensional (d_in=128) simultaneous 8-subspace interleaved delayed XOR binding (one of 8 orthogonal rule subspaces randomly selected per episode, no rule reset) where 18K saturates below ceiling so 100K and 1M have headroom to demonstrate genuine capacity scaling."
+    },
+    "pass_criteria": {
+      "criterion_a_sample_efficiency": "Episodes-to-80% on Task 1 grows strictly less than 3.0x per 10x parameters from S1_18K to S3_1M.",
+      "criterion_b_capacity_gain": "On Task 2 (128D 8-rule simultaneous binding), S2_100K or S3_1M exceeds S1_18K final accuracy by at least +3.0 percentage points without collapse.",
+      "criterion_c_update_snr": "Normalized update SNR does not collapse by more than 10x per 10x parameters."
+    },
+    "branch_on_fail": "If 1-bit scalar reward fails Criterion A, B, or C at 100K-1M, test richer local feedback (e.g., per-column local error / vector reward or layer-local predictive targets) on 5001..5005. If neither passes, log the scaling boundary honestly and exit /goal."
+  }
+}

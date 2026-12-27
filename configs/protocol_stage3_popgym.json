@@ -1,0 +1,39 @@
+{
+  "stage": "3E-1_POPGym_External_Baseline",
+  "model_under_test": "Frozen Stage 2 v3.1 (CorticalHypercolumnNetworkV3, H=1, 1-step WTA, Stage 1 hyperparams, zero architectural edits)",
+  "tasks": [
+    {
+      "name": "RepeatFirstEasy",
+      "popgym_env": "popgym-RepeatFirstEasy-v0",
+      "mechanism_tested": "Hold initial cue across episode (suits NMDA plateau latch)",
+      "expected_pattern": "Strong fit for v3.1 latches"
+    },
+    {
+      "name": "HigherLowerEasy",
+      "popgym_env": "popgym-HigherLowerEasy-v0",
+      "mechanism_tested": "Compare successive card values (moderate discrete memory)",
+      "expected_pattern": "Moderate fit"
+    },
+    {
+      "name": "PositionOnlyCartPoleEasy",
+      "popgym_env": "popgym.envs.PositionOnlyCartPoleEasy",
+      "mechanism_tested": "Continuous velocity integration from position history every step",
+      "expected_pattern": "Continuous integration weakness (matches Stage 1 T-maze finding)"
+    }
+  ],
+  "interface_specification": {
+    "observation_mapping": "Fixed, untrainable random orthogonal/semi-orthogonal projection W_obs [d_obs_enc -> 48] (one-hot for Discrete obs, standardized vector for Box obs) scaled to target cue norm tuned only on seeds 8001..8005. Never trained.",
+    "action_readout": "Native discrete action count d3 = env.action_space.n (d3=4 for RepeatFirstEasy, d3=2 for HigherLowerEasy and StatelessCartPoleEasy). Zero edits to dendritic microcircuit.",
+    "reward_modes": [
+      "native_step_reward: Per-step scalar reward r_t from POPGym fed directly into v3.1 RPE (dop = r_t - r_bar) at each rewarded step, updating eligibility traces continuously.",
+      "collapsed_1bit_episodic: Episode return collapsed to a single terminal binary bit (+1 if return > threshold else -1) delivered once at episode end, explicitly disclosed."
+    ],
+    "scoring_metric": "POPGym standard normalized episodic return in [-1, 1] (MMER: Mean Max Episodic Return and final evaluation mean episodic return), reported separately per task (never averaged into one composite score).",
+    "tuning_scope": "Only observation gain scale and readout learning rate tuned on seeds 8001..8005. Zero architectural modifications during 3E-1.",
+    "baseline_calibration": "Tuned PPO-GRU baseline evaluated on identical POPGym environments and compared against published Morad et al. (ICLR 2023) POPGym tables."
+  },
+  "seed_partition": {
+    "tuning_seeds": [8001, 8002, 8003, 8004, 8005],
+    "blind_eval_seeds": [8006, 8007, 8008, 8009, 8010, 8011, 8012, 8013, 8014, 8015]
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "version": "v3.1",
+  "status": "FROZEN_PRE_BLIND_EVAL",
+  "audit_fixes_applied": [
+    "Bug 1: Unrouted write guard (routed & h_home==h_a) + unrouted_episodes counter in both PyTorch and C++",
+    "Bug 2: Scale-agnostic warm start for ema_bg_energy (bg_seeded) and ema_log_event (running mean over first 100 events)",
+    "Bug 3: _home_column virgin-recruitment cancellation + r_filled novel-residual 1-shot imprinting & Oja refinement",
+    "Bug 4: Strictly per-replica independent SWR sleep alignment (m_idx masking, no batch-wide .any() coupling)",
+    "Hyperparameter parity: sahp_decay=0.62, sahp_k=0.025, sst_decay=0.0005 pulled directly from Stage 1 sample_hyperparams()"
+  ],
+  "frozen_architecture": {
+    "model": "CorticalHypercolumnNetworkV3 (v3.1)",
+    "use_1step_wta": true,
+    "n_bin": 6,
+    "n_graded": 2,
+    "d_pyr_per_h": 16,
+    "units_per_col": 20,
+    "r_rank": 3,
+    "b_route_virgin": 0.20,
+    "L_lat_pruned": true,
+    "sahp_decay": 0.62,
+    "sahp_k": 0.025,
+    "sst_decay": 0.0005
+  },
+  "seed_partition": {
+    "stage1_v21_frozen_blind": [4001, 4002, 4003, 4004, 4005, 4006, 4007, 4008, 4009, 4010, 4011, 4012, 4013, 4014, 4015, 4016, 4017, 4018, 4019, 4020],
+    "stage2_v30_tuning_and_p4b": [5001, 5002, 5003, 5004, 5005],
+    "stage2_v30_pre_audit_blind": [6001, 6002, 6003, 6004, 6005, 6006, 6007, 6008, 6009, 6010, 6011, 6012, 6013, 6014, 6015, 6016, 6017, 6018, 6019, 6020],
+    "stage2_v31_clean_blind": [7001, 7002, 7003, 7004, 7005, 7006, 7007, 7008, 7009, 7010, 7011, 7012, 7013, 7014, 7015, 7016, 7017, 7018, 7019, 7020],
+    "stage3_popgym_tuning": [8001, 8002, 8003, 8004, 8005],
+    "stage3_popgym_blind": [8006, 8007, 8008, 8009, 8010, 8011, 8012, 8013, 8014, 8015]
+  },
+  "calibrated_claims": [
+    "No autograd, no BPTT, no symmetric weight transport (B1_mask shares forward structural wiring topology; B1_fb and B2_fb weights are learned locally via zero-buffer spontaneous SWR sleep).",
+    "Synaptic plasticity rules are compartment/synapse-local; the hypercolumn router uses column-local Gram-Schmidt orthonormalization across r_rank=3 basis vectors.",
+    "Routing is Top-1 winner-take-all hypercolumn selection.",
+    "With 2 discrete actions, binary reward plus chosen action reveals the target bit; multi-action (>2) evaluation is deferred to Stage 3E-1 POPGym."
+  ]
+}

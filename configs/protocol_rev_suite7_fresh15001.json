@@ -1,0 +1,59 @@
+{
+  "protocol_id": "rev_suite7_final_4checks_fresh15001_v1",
+  "committed_before_fresh_seeds": true,
+  "fresh_seed_block": "15001..15020",
+  "tuning_seed_block": "9501..9506 (Stage 1: 9501..9503; Stage 2 top-3: 9504..9506)",
+  "check2_used_seed_block": "11001..11010 (PyTorch LDH standard vs PyTorch LDH intra-episode frozen theta_v)",
+  "equivalence_margin_pct": 2.0,
+  "equivalence_rule": "Matches iff 90% CI of paired difference (A - B) lies strictly inside [-2.0, +2.0]; ahead/behind if 90% CI lies strictly outside; otherwise inconclusive.",
+  "decision_table": {
+    "row_1": {
+      "condition": "Gate (a) baselines stay near chance AND LDH-likelihood matches Hybrid-likelihood (90% CI inside [-2, +2])",
+      "paper_conclusion": "A fully local learner keeps up with backprop, and habituation and homeostasis make it possible."
+    },
+    "row_2": {
+      "condition": "Gate (a) baselines stay near chance AND LDH-likelihood trails Hybrid-likelihood",
+      "paper_conclusion": "Habituation and homeostasis are the source; the local rule gets close without backprop."
+    },
+    "row_3": {
+      "condition": "Gate (a) baselines match LDH",
+      "paper_conclusion": "Filtering by loudness is what matters, and LDH is one local way to do it."
+    },
+    "partial_rescue_rule": "If Gate (a) baselines land between chance and LDH, report the exact fraction of the gap closed by loudness gating and claim only the remainder."
+  },
+  "checks": {
+    "check3_energy_gated_baselines": {
+      "priority": 1,
+      "gates": {
+        "gate_a_fair": "x_t * (1 - hill_gain), online from router ema_bg_energy and ema_log_event (mirrors Hab-LTD loud-distractor suppression)",
+        "gate_b_upper_bound": "x_t * is_cue, online from router ema_bg_energy and ema_log_event (zeroes both distractors and background noise; treated as upper bound)"
+      },
+      "models": ["brc", "gru"],
+      "signals": ["ldh_pg", "reward_likelihood"],
+      "n_blind": 10,
+      "seeds_blind": "15001..15010"
+    },
+    "check4_ldh_reward_likelihood": {
+      "priority": 2,
+      "formula": "Exact local 1-bit reward-likelihood logit error: +(oh_act - probs) if r=1; p_act * (p_other_norm - oh_act) if r=0 (equals oh(1-a) - probs at K=2), feeding W3/b3, W2/b2 via B2_fb, and W1 via B1_fb + P_W1.",
+      "lr_scale_grid": [0.25, 0.50, 1.0, 1.5, 2.0, 3.0],
+      "auto_extend_low": [0.10, 0.15],
+      "auto_extend_high": [4.5, 6.0],
+      "rivals_on_same_seeds": ["ldh_pg_orig", "hybrid_bp_ldh_reward_likelihood_1p"],
+      "tasks": ["K2_xor_1x_n20", "K2_randmap_1x_4x_n20", "and_flip_80rules_4x_n10"],
+      "seeds_blind": "15001..15020"
+    },
+    "check1_lower_lr_boundary": {
+      "priority": 3,
+      "lr_grid": [0.0003, 0.001, 0.003],
+      "models": ["hybrid_bp_ldh_ldh_pg_1p (n=20)", "brc_reward_likelihood_1x_1p_4p (n=10)", "brc_ce_1p_matched_compute_34p76GF (n=10)"],
+      "seeds_blind": "15001..15020"
+    },
+    "check2_pytorch_thetav_intra_ep_freeze": {
+      "priority": 4,
+      "comparison": "PyTorch CorticalHypercolumnNetworkV3 standard step-wise theta_v vs PyTorch CorticalHypercolumnNetworkV3 with theta_v frozen within each episode (updated once at episode end)",
+      "n_seeds": 10,
+      "seeds": "11001..11010"
+    }
+  }
+}

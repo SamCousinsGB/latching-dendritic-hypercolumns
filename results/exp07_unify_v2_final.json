@@ -1,0 +1,62 @@
+[
+  {
+    "label": "1.0x | pv_volley",
+    "regime": "1.0x",
+    "hab_type": "pv_volley",
+    "train_acc": 51.75,
+    "greedy_acc": 52.020833134651184,
+    "task_energy": 28.507322458997827,
+    "dist_energy": 35.75018149797747,
+    "elapsed_s": 81.86821126937866
+  },
+  {
+    "label": "4.5x | pv_volley",
+    "regime": "4.5x",
+    "hab_type": "pv_volley",
+    "train_acc": 90.70833349227905,
+    "greedy_acc": 97.75000029802322,
+    "task_energy": 85.16182921323662,
+    "dist_energy": 3.314583958562296,
+    "elapsed_s": 78.69062566757202
+  },
+  {
+    "label": "mix  | pv_volley",
+    "regime": "mixed",
+    "hab_type": "pv_volley",
+    "train_acc": 91.41666662693024,
+    "greedy_acc": 99.2916671037674,
+    "task_energy": 84.96833010810062,
+    "dist_energy": 4.1455699162674495,
+    "elapsed_s": 70.17587327957153
+  },
+  {
+    "label": "1.0x | s_pool>0.25",
+    "regime": "1.0x",
+    "hab_type": "s_pool",
+    "train_acc": 54.37499985098839,
+    "greedy_acc": 56.6458335518837,
+    "task_energy": 34.124730208159065,
+    "dist_energy": 28.278310213389037,
+    "elapsed_s": 82.8702404499054
+  },
+  {
+    "label": "4.5x | s_pool>0.25",
+    "regime": "4.5x",
+    "hab_type": "s_pool",
+    "train_acc": 52.77083334326744,
+    "greedy_acc": 53.39583316445351,
+    "task_energy": 36.615542527068584,
+    "dist_energy": 18.507836412352333,
+    "elapsed_s": 81.73281383514404
+  },
+  {
+    "label": "mix  | s_pool>0.25",
+    "regime": "mixed",
+    "hab_type": "s_pool",
+    "train_acc": 51.979166597127914,
+    "greedy_acc": 54.249999701976776,
+    "task_energy": 34.826171874103245,
+    "dist_energy": 23.561381599478228,
+    "elapsed_s": 78.66845965385437
+  }
+]

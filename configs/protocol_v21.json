@@ -1,0 +1,30 @@
+{
+  "protocol_version": "stage1_v21_locked",
+  "locked_date": "2026-12-21",
+  "locked_v21_n_graded": 2,
+  "locked_v21_split_label": "6+2 (6 binary NMDA slots + 2 graded proximal integrators + active-event geometric-mean Hab-LTD)",
+  "tuning_selection_source": "results/s1_tune_branch_split_5seeds.json (strictly seeds 2026..2030)",
+  "seed_partition": {
+    "tuning_seeds": [2026, 2027, 2028, 2029, 2030],
+    "dev_failure_analysis_seeds": [
+      3001, 3002, 3003, 3004, 3005,
+      3006, 3007, 3008, 3009, 3010,
+      3011, 3012, 3013, 3014, 3015,
+      3016, 3017, 3018, 3019, 3020
+    ],
+    "final_blind_eval_seeds": [
+      4001, 4002, 4003, 4004, 4005,
+      4006, 4007, 4008, 4009, 4010,
+      4011, 4012, 4013, 4014, 4015,
+      4016, 4017, 4018, 4019, 4020
+    ],
+    "rule": "Seeds 2026..2030 are strictly for architecture/branch-split/hyperparameter tuning. Seeds 3001..3020 are recorded transparently as development/failure-analysis seeds that revealed same-channel collapse and silent-background Hab-LTD contamination in v2. Seeds 4001..4020 are strictly untouched until v2.1 is frozen and all models/tasks are run fresh on them."
+  },
+  "cpp_accelerator_contract": {
+    "order": "Freeze PyTorch v2.1 reference first; port strictly as an exact accelerator. Any bug found during porting is fixed in PyTorch reference first, then re-frozen.",
+    "openmp_determinism": "Fixed thread count, static scheduling strictly across independent agents m=0..M-1, sequential fixed-order inner reductions; automated test verifies 0.0 bit difference on repeated runs of seed 4007.",
+    "whole_run_parity": "Verify across 3 complete end-to-end seeds (1,500 eps + 16x + Swap) in both PyTorch and C++ that learning curves and final accuracies are statistically indistinguishable.",
+    "fair_compute_reporting": "Never compare C++ wall-clock time against PyTorch baselines; report FLOPs/step and same-accounting online training memory (KiB)."
+  },
+  "central_abstract_claim": "v2.1 is the only O(1)-memory, 1-bit scalar-reward learner tested that solves 3-way nonlinear delayed binding across both 0x and 4.5x distractors (Rungs 3-4) and generalizes zero-shot to 16x delays via its time-agnostic plateau inductive bias, while remaining above chance but behind SnAp-1 and supervised GRU on 7-click counting (Rung 1) and behind GRU on 1x KV-Recall."
+}

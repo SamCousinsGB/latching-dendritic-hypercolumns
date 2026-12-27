@@ -1,0 +1,50 @@
+{
+  "protocol_name": "rev_suite4_fresh12001_prereg",
+  "version": "amendment_2_final_2026-12-23",
+  "status": "FINAL LOCKED PRE-REGISTRATION BEFORE EXECUTION (NO FURTHER AMENDMENTS)",
+  "amendments_over_v1": [
+    "Added exact gate_h masking (0 before first cue, 1 from first cue onward) to HybridBackpropLDHColumn and verified forward-pass equivalence against CorticalHypercolumnNetworkV3 to < 1e-5 max abs logit error with identical weights and inputs.",
+    "Explicitly disclosed optimizer difference: Hybrid Backprop-LDH uses Adam (tuned over lr and B) whereas LDH uses fixed local step sizes (1.80, 0.28, 0.022) with no Adam moments.",
+    "Made the four-way TOST outcome rule strictly mutually exclusive: equivalent iff 90% CI inside [-2.0, +2.0]; ldh_ahead iff lo90 > +2.0; rival_ahead iff hi90 < -2.0; inconclusive otherwise.",
+    "Explicitly stated K=2 primary uses 3-cue XOR parity, and added K=2 Random Balanced Maps (LDH vs Hybrid Backprop-LDH, n=20 fresh seeds 12001..12020, ldh_pg and reward_likelihood) as the first secondary comparison."
+  ],
+  "seeds": {
+    "tuning_stage1_seeds": [9501, 9502, 9503],
+    "tuning_stage2_top3_seeds": [9504, 9505, 9506],
+    "primary_fresh_blind_seeds_n20": [12001, 12002, 12003, 12004, 12005, 12006, 12007, 12008, 12009, 12010, 12011, 12012, 12013, 12014, 12015, 12016, 12017, 12018, 12019, 12020],
+    "secondary_fresh_blind_seeds_n10": [12001, 12002, 12003, 12004, 12005, 12006, 12007, 12008, 12009, 12010],
+    "n_eval_trials": 800,
+    "eval_rng_isolated": true,
+    "generator": "Exact 8-Rule 128D generator (4.5x cue energy = 2.12x cue norm) for K=2 XOR, K=2 Random Balanced Maps, and K=8."
+  },
+  "primary_comparison": {
+    "id": "K2_xor_1x_LDH_vs_HybridBPLDH_ldh_pg",
+    "rule_type": "3-cue XOR parity (8 rules in 128D)",
+    "n_seeds": 20,
+    "equivalence_margin_pct": 2.0,
+    "ci_level_for_tost_pct": 90
+  },
+  "first_secondary_comparison": {
+    "id": "K2_randmap_1x_LDH_vs_HybridBPLDH_ldh_pg_and_rlik",
+    "rule_type": "3-cue Random Balanced Maps (8 rules in 128D, exact 8-Rule generator)",
+    "n_seeds": 20
+  },
+  "optimizer_disclosure": "Hybrid Backprop-LDH and all backprop baselines use Adam (tuned over lr and B), whereas LDH uses fixed local step sizes (1.80, 0.28, 0.022) without Adam moments; this second difference favors backprop via adaptive per-parameter step scaling and is disclosed explicitly.",
+  "forward_pass_verification": "Unit test asserts max_abs(logits_LDH - logits_HybridBPLDH) < 1e-5 for identical weights, buffers, and episode inputs (exact smooth 1-step WTA latch gate, exact gate_h masking, exact K=24 C_trunk, exact 50% W2 mask, exact SFA).",
+  "signals_tested": {
+    "ldh_pg": "Exact policy-gradient counterpart of LDH's (one_hot(a) - p) * (r - r_bar) with identical per-column EMA baseline (0.96 / 0.04) and dop_scale normalization.",
+    "reward_likelihood": "General K-action 1-bit reward likelihood loss: L = -log p(a) if r=+1 else -log(1 - p(a)). At K=2 identical to implied-label CE; at K=8 rules out the tried wrong action using only (a, r)."
+  },
+  "four_way_outcome_rule_mutually_exclusive": {
+    "difference_definition": "diff = LDH - rival (positive means LDH higher; negative means rival higher).",
+    "equivalent": "lo90 >= -2.0 AND hi90 <= +2.0 (90% t-CI of LDH - rival lies strictly within +/-2.0 percentage points).",
+    "ldh_ahead": "lo90 > +2.0 (90% t-CI lies strictly above +2.0 percentage points).",
+    "rival_ahead": "hi90 < -2.0 (90% t-CI lies strictly below -2.0 percentage points).",
+    "inconclusive": "Otherwise (90% t-CI straddles -2.0 or +2.0)."
+  },
+  "analysis_only_note_2026-12-23": {
+    "status": "Added prior to any fresh-seed run; primary decision rule remains frozen at 0f05550.",
+    "ceiling_note": "Because LDH scores ~97.3-97.6% at 1x, rival_ahead (hi90 < -2.0) is difficult to reach even for a near-100% rival. Therefore, any 'inconclusive' result whose entire 90% CI lies below zero (hi90 < 0.0) will be reported explicitly as 'rival ahead, by less than the +/-2.0 margin can confirm'.",
+    "sub_ceiling_secondary_checkpoints": "For K2_xor primary arms (LDH and Hybrid BP-LDH, n=20), isolated-RNG evaluation checkpoints are also recorded at 300 eps/rule (2,400 total) and 400 eps/rule (3,200 total), where LDH sits well below ceiling (~72-86%), without perturbing training."
+  }
+}

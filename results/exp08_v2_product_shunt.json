@@ -1,0 +1,29 @@
+[
+  {
+    "label": "1.0x Iso-Energetic",
+    "regime": "1.0x",
+    "train_acc": 83.6666664481163,
+    "greedy_acc": 94.83333313465118,
+    "task_energy": 44.074182944104024,
+    "dist_energy": 31.103831997427214,
+    "elapsed_s": 85.97243285179138
+  },
+  {
+    "label": "4.5x Massive",
+    "regime": "4.5x",
+    "train_acc": 92.14583325386047,
+    "greedy_acc": 98.83333396911621,
+    "task_energy": 71.84739926933513,
+    "dist_energy": 4.774694630463326,
+    "elapsed_s": 63.51323223114014
+  },
+  {
+    "label": "Mixed 0.7x..4.5x",
+    "regime": "mixed",
+    "train_acc": 92.10416668653488,
+    "greedy_acc": 99.16666722297668,
+    "task_energy": 72.71158613875608,
+    "dist_energy": 5.312032895144346,
+    "elapsed_s": 87.2601990699768
+  }
+]

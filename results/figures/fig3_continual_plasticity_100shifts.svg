@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="420" viewBox="0 0 860 420" font-family="Segoe UI, Arial, sans-serif">
+<rect width="860" height="420" fill="#ffffff"/>
+<text x="70" y="28" font-size="16" font-weight="700" fill="#111827">Figure 3. Multi-Seed 100-Shift Unbroken Continual Plasticity (Fresh Blind Seeds)</text>
+<text x="70" y="48" font-size="11.5" fill="#4b5563">Mean end-of-shift greedy accuracy (+/- 1 SD) across 20-shift bins. 84% of shifts are brand-new orthogonal Haar subspaces.</text>
+<line x1="70" y1="336.3" x2="640" y2="336.3" stroke-dasharray="4,4" stroke="#ef4444" stroke-width="1"/>
+<text x="60" y="340.3" font-size="11" text-anchor="end" fill="#374151">50%</text>
+<line x1="70" y1="284.9" x2="640" y2="284.9" stroke="#e5e7eb" stroke-width="1"/>
+<text x="60" y="288.9" font-size="11" text-anchor="end" fill="#374151">60%</text>
+<line x1="70" y1="233.6" x2="640" y2="233.6" stroke="#e5e7eb" stroke-width="1"/>
+<text x="60" y="237.6" font-size="11" text-anchor="end" fill="#374151">70%</text>
+<line x1="70" y1="182.2" x2="640" y2="182.2" stroke="#e5e7eb" stroke-width="1"/>
+<text x="60" y="186.2" font-size="11" text-anchor="end" fill="#374151">80%</text>
+<line x1="70" y1="130.8" x2="640" y2="130.8" stroke="#e5e7eb" stroke-width="1"/>
+<text x="60" y="134.8" font-size="11" text-anchor="end" fill="#374151">90%</text>
+<line x1="70" y1="79.4" x2="640" y2="79.4" stroke="#e5e7eb" stroke-width="1"/>
+<text x="60" y="83.4" font-size="11" text-anchor="end" fill="#374151">100%</text>
+<line x1="70.0" y1="64" x2="70.0" y2="362" stroke="#f3f4f6" stroke-width="1"/>
+<text x="70.0" y="382.0" font-size="11" text-anchor="middle" fill="#374151">Shifts 1-20</text>
+<line x1="212.5" y1="64" x2="212.5" y2="362" stroke="#f3f4f6" stroke-width="1"/>
+<text x="212.5" y="382.0" font-size="11" text-anchor="middle" fill="#374151">Shifts 21-40</text>
+<line x1="355.0" y1="64" x2="355.0" y2="362" stroke="#f3f4f6" stroke-width="1"/>
+<text x="355.0" y="382.0" font-size="11" text-anchor="middle" fill="#374151">Shifts 41-60</text>
+<line x1="497.5" y1="64" x2="497.5" y2="362" stroke="#f3f4f6" stroke-width="1"/>
+<text x="497.5" y="382.0" font-size="11" text-anchor="middle" fill="#374151">Shifts 61-80</text>
+<line x1="640.0" y1="64" x2="640.0" y2="362" stroke="#f3f4f6" stroke-width="1"/>
+<text x="640.0" y="382.0" font-size="11" text-anchor="middle" fill="#374151">Shifts 81-100</text>
+<line x1="70" y1="64" x2="70" y2="362" stroke="#111827" stroke-width="1.2"/>
+<line x1="70" y1="362" x2="640" y2="362" stroke="#111827" stroke-width="1.2"/>
+<line x1="70.0" y1="123.1" x2="70.0" y2="130.9" stroke="#2563eb" stroke-opacity="0.5" stroke-width="2"/>
+<line x1="212.5" y1="119.2" x2="212.5" y2="125.8" stroke="#2563eb" stroke-opacity="0.5" stroke-width="2"/>
+<line x1="355.0" y1="115.6" x2="355.0" y2="124.6" stroke="#2563eb" stroke-opacity="0.5" stroke-width="2"/>
+<line x1="497.5" y1="116.4" x2="497.5" y2="129.2" stroke="#2563eb" stroke-opacity="0.5" stroke-width="2"/>
+<line x1="640.0" y1="114.6" x2="640.0" y2="127.6" stroke="#2563eb" stroke-opacity="0.5" stroke-width="2"/>
+<polyline fill="none" stroke="#2563eb" stroke-width="2.5" points="70.0,127.0 212.5,122.5 355.0,120.1 497.5,122.8 640.0,121.1"/>
+<circle cx="70.0" cy="127.0" r="4" fill="#2563eb" stroke="#ffffff" stroke-width="1"/>
+<circle cx="212.5" cy="122.5" r="4" fill="#2563eb" stroke="#ffffff" stroke-width="1"/>
+<circle cx="355.0" cy="120.1" r="4" fill="#2563eb" stroke="#ffffff" stroke-width="1"/>
+<circle cx="497.5" cy="122.8" r="4" fill="#2563eb" stroke="#ffffff" stroke-width="1"/>
+<circle cx="640.0" cy="121.1" r="4" fill="#2563eb" stroke="#ffffff" stroke-width="1"/>
+<line x1="658" y1="80" x2="676" y2="80" stroke="#2563eb" stroke-width="2.6"/>
+<text x="682" y="84" font-size="10.5" fill="#111827">v2.1 Dendritic (1-bit RL, n=10)</text>
+<line x1="70.0" y1="251.8" x2="70.0" y2="320.1" stroke="#059669" stroke-opacity="0.5" stroke-width="2"/>
+<line x1="212.5" y1="308.1" x2="212.5" y2="338.7" stroke="#059669" stroke-opacity="0.5" stroke-width="2"/>
+<line x1="355.0" y1="297.8" x2="355.0" y2="343.3" stroke="#059669" stroke-opacity="0.5" stroke-width="2"/>
+<line x1="497.5" y1="300.5" x2="497.5" y2="350.9" stroke="#059669" stroke-opacity="0.5" stroke-width="2"/>
+<line x1="640.0" y1="312.0" x2="640.0" y2="344.9" stroke="#059669" stroke-opacity="0.5" stroke-width="2"/>
+<polyline fill="none" stroke="#059669" stroke-width="2.5" points="70.0,286.0 212.5,323.4 355.0,320.6 497.5,325.7 640.0,328.4"/>
+<circle cx="70.0" cy="286.0" r="4" fill="#059669" stroke="#ffffff" stroke-width="1"/>
+<circle cx="212.5" cy="323.4" r="4" fill="#059669" stroke="#ffffff" stroke-width="1"/>
+<circle cx="355.0" cy="320.6" r="4" fill="#059669" stroke="#ffffff" stroke-width="1"/>
+<circle cx="497.5" cy="325.7" r="4" fill="#059669" stroke="#ffffff" stroke-width="1"/>
+<circle cx="640.0" cy="328.4" r="4" fill="#059669" stroke="#ffffff" stroke-width="1"/>
+<line x1="658" y1="104" x2="676" y2="104" stroke="#059669" stroke-width="2.6"/>
+<text x="682" y="108" font-size="10.5" fill="#111827">GRU + Shrink &amp; Perturb (CE, n=5)</text>
+<line x1="70.0" y1="142.9" x2="70.0" y2="256.7" stroke="#d97706" stroke-opacity="0.5" stroke-width="2"/>
+<line x1="212.5" y1="172.3" x2="212.5" y2="281.5" stroke="#d97706" stroke-opacity="0.5" stroke-width="2"/>
+<line x1="355.0" y1="177.2" x2="355.0" y2="304.4" stroke="#d97706" stroke-opacity="0.5" stroke-width="2"/>
+<line x1="497.5" y1="194.1" x2="497.5" y2="307.0" stroke="#d97706" stroke-opacity="0.5" stroke-width="2"/>
+<line x1="640.0" y1="253.1" x2="640.0" y2="276.3" stroke="#d97706" stroke-opacity="0.5" stroke-width="2"/>
+<polyline fill="none" stroke="#d97706" stroke-width="2.5" points="70.0,199.8 212.5,226.9 355.0,240.8 497.5,250.6 640.0,264.7"/>
+<circle cx="70.0" cy="199.8" r="4" fill="#d97706" stroke="#ffffff" stroke-width="1"/>
+<circle cx="212.5" cy="226.9" r="4" fill="#d97706" stroke="#ffffff" stroke-width="1"/>
+<circle cx="355.0" cy="240.8" r="4" fill="#d97706" stroke="#ffffff" stroke-width="1"/>
+<circle cx="497.5" cy="250.6" r="4" fill="#d97706" stroke="#ffffff" stroke-width="1"/>
+<circle cx="640.0" cy="264.7" r="4" fill="#d97706" stroke="#ffffff" stroke-width="1"/>
+<line x1="658" y1="128" x2="676" y2="128" stroke="#d97706" stroke-width="2.6"/>
+<text x="682" y="132" font-size="10.5" fill="#111827">GRU + Continual BP (CE, n=5)</text>
+<line x1="70.0" y1="240.7" x2="70.0" y2="337.1" stroke="#6b7280" stroke-opacity="0.5" stroke-width="2"/>
+<line x1="212.5" y1="286.9" x2="212.5" y2="352.7" stroke="#6b7280" stroke-opacity="0.5" stroke-width="2"/>
+<line x1="355.0" y1="333.2" x2="355.0" y2="338.6" stroke="#6b7280" stroke-opacity="0.5" stroke-width="2"/>
+<line x1="497.5" y1="333.9" x2="497.5" y2="339.0" stroke="#6b7280" stroke-opacity="0.5" stroke-width="2"/>
+<line x1="640.0" y1="334.3" x2="640.0" y2="336.9" stroke="#6b7280" stroke-opacity="0.5" stroke-width="2"/>
+<polyline fill="none" stroke="#6b7280" stroke-width="2.5" points="70.0,288.9 212.5,319.8 355.0,335.9 497.5,336.4 640.0,335.6"/>
+<circle cx="70.0" cy="288.9" r="4" fill="#6b7280" stroke="#ffffff" stroke-width="1"/>
+<circle cx="212.5" cy="319.8" r="4" fill="#6b7280" stroke="#ffffff" stroke-width="1"/>
+<circle cx="355.0" cy="335.9" r="4" fill="#6b7280" stroke="#ffffff" stroke-width="1"/>
+<circle cx="497.5" cy="336.4" r="4" fill="#6b7280" stroke="#ffffff" stroke-width="1"/>
+<circle cx="640.0" cy="335.6" r="4" fill="#6b7280" stroke="#ffffff" stroke-width="1"/>
+<line x1="658" y1="152" x2="676" y2="152" stroke="#6b7280" stroke-width="2.6"/>
+<text x="682" y="156" font-size="10.5" fill="#111827">GRU Full-BPTT Tuned (CE, n=5)</text>
+<line x1="70.0" y1="119.7" x2="70.0" y2="184.2" stroke="#dc2626" stroke-opacity="0.5" stroke-width="2"/>
+<line x1="212.5" y1="148.0" x2="212.5" y2="267.2" stroke="#dc2626" stroke-opacity="0.5" stroke-width="2"/>
+<line x1="355.0" y1="205.9" x2="355.0" y2="286.5" stroke="#dc2626" stroke-opacity="0.5" stroke-width="2"/>
+<line x1="497.5" y1="229.5" x2="497.5" y2="334.3" stroke="#dc2626" stroke-opacity="0.5" stroke-width="2"/>
+<line x1="640.0" y1="266.2" x2="640.0" y2="345.8" stroke="#dc2626" stroke-opacity="0.5" stroke-width="2"/>
+<polyline fill="none" stroke="#dc2626" stroke-width="2.5" points="70.0,152.0 212.5,207.6 355.0,246.2 497.5,281.9 640.0,306.0"/>
+<circle cx="70.0" cy="152.0" r="4" fill="#dc2626" stroke="#ffffff" stroke-width="1"/>
+<circle cx="212.5" cy="207.6" r="4" fill="#dc2626" stroke="#ffffff" stroke-width="1"/>
+<circle cx="355.0" cy="246.2" r="4" fill="#dc2626" stroke="#ffffff" stroke-width="1"/>
+<circle cx="497.5" cy="281.9" r="4" fill="#dc2626" stroke="#ffffff" stroke-width="1"/>
+<circle cx="640.0" cy="306.0" r="4" fill="#dc2626" stroke="#ffffff" stroke-width="1"/>
+<line x1="658" y1="176" x2="676" y2="176" stroke="#dc2626" stroke-width="2.6"/>
+<text x="682" y="180" font-size="10.5" fill="#111827">PPO-GRU Continuous (1-bit RL, n=5)</text>
+<text x="20" y="215" font-size="12" font-weight="600" fill="#111827" transform="rotate(-90 20 215)" text-anchor="middle">End-of-Shift Greedy Accuracy (%)</text>
+</svg>

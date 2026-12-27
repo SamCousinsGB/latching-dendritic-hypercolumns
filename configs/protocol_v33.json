@@ -1,0 +1,31 @@
+{
+  "model_version": "v3.3",
+  "status": "FROZEN_FOR_PAPER_FRESH_BLIND_11001",
+  "lineage": "v3.3 = v3.2 minus Martinotti SST cancellation (use_sst=False); nothing else changed.",
+  "removal_rationale": "Ablations on blind 10001..10010 showed removing SST improved single-task 1.0x (+4.89%), 8-Rule 1x (+6.57%), and 100-shift XOR (+7.85% H=32 / +8.04% H=1). Diagnostic on tuning seeds 9501..9503 confirmed SST worked as designed (full 90.08% matched perfect tonic cancellation pure_error_only 90.92% on 8-Rule 1x; 94.17% vs 94.67% on 1.0x), while removing SST reached 97.75% / 99.00% because v3.2 applies apical credit only at t_dec.",
+  "architecture": {
+    "class": "CorticalHypercolumnNetworkV3",
+    "d_pyr_per_h": 16,
+    "units_per_col": 20,
+    "B": 8,
+    "n_bin": 6,
+    "n_graded": 2,
+    "w2_density": 0.50,
+    "r_rank": 3,
+    "use_1step_wta": true,
+    "graded_readout_gain": 0.80,
+    "event_timed_homeo": false,
+    "use_sst": false,
+    "sahp_decay": 0.62,
+    "sahp_k": 0.025,
+    "L_lat_pruned": true
+  },
+  "seed_partition": {
+    "v32_prior_blind_supplementary": [10001, 10002, 10003, 10004, 10005, 10006, 10007, 10008, 10009, 10010],
+    "v33_fresh_blind_headline_10": [11001, 11002, 11003, 11004, 11005, 11006, 11007, 11008, 11009, 11010],
+    "v33_fresh_blind_tests_A_B1_5": [11001, 11002, 11003, 11004, 11005],
+    "eeg_fresh_cohort": "PhysioNet EEGBCI S051..S109 (N=49 valid people, pre-registered configs/protocol_eeg_s51_s109_prereg.json)",
+    "eeg_fresh_blind_seeds": [11001, 11002, 11003, 11004, 11005, 11006, 11007, 11008, 11009, 11010]
+  },
+  "disclosure": "SST was removed after ablations on seeds 10001..10010 showed it hurt on every task and a 3-seed tuning diagnosis confirmed it worked as designed yet added nothing under decision-only apical credit. All v3.3 headline results are evaluated strictly on fresh blind seeds 11001..11010; prior v3.2 results (10001..10010) are retained as a supplementary table."
+}

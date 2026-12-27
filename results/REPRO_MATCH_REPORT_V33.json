@@ -1,0 +1,154 @@
+{
+  "passed": true,
+  "summary_deterministic_exact_match": true,
+  "summary_exact_match_vs_pre_edit_backup": false,
+  "max_abs_diff": 0.02,
+  "timings_s": {
+    "Unit test: v3.3 SST removal & Py/C++ parity": 1.8,
+    "Step 1: v3.3 Core, Double Dissociation, 100/300-Shift & 6 GRU Baselines": 1465.7,
+    "Step 2: v3.3 8-Rule Curve, Eff Ablations, Size Controls & Paired GRU Sweep": 890.0,
+    "Step 3: v3.3 EEG Cohort S051..S109 (N=49 people)": 1070.3,
+    "Step 3b: Fairly Tuned Simple Linear EEG Rivals": 59.0,
+    "Step 3c: EEG Across-Person Stats (N=49 / N=32 people, Holm + Wilcoxon)": 1019.6,
+    "Test A: Multi-Action 1-Bit Reward (K=2,4,8,16)": 1251.7,
+    "Test A Diagnostic: K=16 Decomposition & K=2 Plateau": 562.6,
+    "Test B1: gru_cols + Frozen v3.3 Latch": 385.5,
+    "Test B1b: gru_cols + Oracle Cue Memory": 297.1,
+    "Limitations & Audited FLOPs on v3.3 (solo unloaded wall-time)": 289.5,
+    "Parallel Tail: Same-Script v3.2 vs v3.3 (4c) + Paired 48x Second-Task GRU (8c)": 1597.6,
+    "Generate Programmatic Evidence Summary & Causal Ladder Figure": 0.3
+  },
+  "total_elapsed_s": 8890.8,
+  "comparisons": {
+    "8rule_gru_ce_r4_48x": {
+      "sealed": 87.61,
+      "clean_env": 87.61,
+      "abs_diff": 0.0
+    },
+    "8rule_gru_rl_no_48x": {
+      "sealed": 87.19,
+      "clean_env": 87.19,
+      "abs_diff": 0.0
+    },
+    "8rule_gru_rl_r4_48x": {
+      "sealed": 97.92,
+      "clean_env": 97.92,
+      "abs_diff": 0.0
+    },
+    "8rule_v33_1x": {
+      "sealed": 97.26,
+      "clean_env": 97.26,
+      "abs_diff": 0.0
+    },
+    "8rule_v33_2x": {
+      "sealed": 99.7,
+      "clean_env": 99.7,
+      "abs_diff": 0.0
+    },
+    "core_16x": {
+      "sealed": 99.99,
+      "clean_env": 99.99,
+      "abs_diff": 0.0
+    },
+    "core_1x": {
+      "sealed": 100.0,
+      "clean_env": 100.0,
+      "abs_diff": 0.0
+    },
+    "core_tmaze": {
+      "sealed": 71.66,
+      "clean_env": 71.66,
+      "abs_diff": 0.0
+    },
+    "eeg_p2_ridge_tuned_q4": {
+      "sealed": 72.68,
+      "clean_env": 72.68,
+      "abs_diff": 0.0
+    },
+    "eeg_p2_v33_q4": {
+      "sealed": 70.07,
+      "clean_env": 70.07,
+      "abs_diff": 0.0
+    },
+    "eeg_p3_persess_zs_sav": {
+      "sealed": 16.51,
+      "clean_env": 16.51,
+      "abs_diff": 0.0
+    },
+    "eeg_p3_shared_H1_q4": {
+      "sealed": 71.35,
+      "clean_env": 71.35,
+      "abs_diff": 0.0
+    },
+    "testA_K8_v33_med85": {
+      "sealed": 900.0,
+      "clean_env": 900.0,
+      "abs_diff": 0.0
+    },
+    "testA_K8_v33_med95": {
+      "sealed": 2400.0,
+      "clean_env": 2400.0,
+      "abs_diff": 0.0
+    },
+    "testB1_rl_no_1x": {
+      "sealed": 48.45,
+      "clean_env": 48.45,
+      "abs_diff": 0.0
+    },
+    "testB1b_ce_r4_1x": {
+      "sealed": 94.42,
+      "clean_env": 94.42,
+      "abs_diff": 0.0
+    },
+    "testB1b_rl_no_1x": {
+      "sealed": 65.0,
+      "clean_env": 65.0,
+      "abs_diff": 0.0
+    },
+    "testB1b_rl_r4_1x": {
+      "sealed": 80.0,
+      "clean_env": 80.0,
+      "abs_diff": 0.0
+    },
+    "v33_flops_per_ep": {
+      "sealed": 5132236,
+      "clean_env": 5132236,
+      "abs_diff": 0.0
+    },
+    "v33_poisson_0x": {
+      "sealed": 85.15,
+      "clean_env": 85.15,
+      "abs_diff": 0.0
+    },
+    "xor100_cbp_q4": {
+      "sealed": 75.12,
+      "clean_env": 75.12,
+      "abs_diff": 0.0
+    },
+    "xor100_gru_ce_r4_48x_q4": {
+      "sealed": 69.46,
+      "clean_env": 69.46,
+      "abs_diff": 0.0
+    },
+    "xor100_gru_rl_r4_48x_q4": {
+      "sealed": 69.11,
+      "clean_env": 69.11,
+      "abs_diff": 0.0
+    },
+    "xor100_v33H32_q4": {
+      "sealed": 98.26,
+      "clean_env": 98.28,
+      "abs_diff": 0.02
+    },
+    "xor100_v33H32_revic": {
+      "sealed": 44.94,
+      "clean_env": 44.94,
+      "abs_diff": 0.0
+    },
+    "xor300_v33H32_q4": {
+      "sealed": 98.56,
+      "clean_env": 98.56,
+      "abs_diff": 0.0
+    }
+  }
+}

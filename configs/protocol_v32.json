@@ -1,0 +1,37 @@
+{
+  "model_version": "v3.2",
+  "frozen_date": "2026-12-22",
+  "description": "Single unified frozen paper model: v3.1 cortical hypercolumns + Stage 3B graded branch readout fix (tanh(0.80 * m_gr) on n_graded=2 graded integrators, tanh(2.5 * m_bin) on n_bin=6 NMDA plateau latches).",
+  "architecture": {
+    "B": 8,
+    "n_bin": 6,
+    "n_graded": 2,
+    "d_pyr_per_h": 16,
+    "units_per_col": 20,
+    "w2_density": 0.5,
+    "r_rank": 3,
+    "use_1step_wta": true,
+    "graded_readout_gain": 0.80,
+    "binary_readout_gain": 2.50,
+    "event_timed_homeo": false,
+    "feedback_signal": "1bit_rl",
+    "sahp_decay": 0.62,
+    "sahp_k": 0.025,
+    "sst_decay": 0.0005,
+    "sleep_interval": 20
+  },
+  "size_control_H1_wide": {
+    "d_in": 128,
+    "n_hyper": 1,
+    "d_pyr_per_h": 128,
+    "units_per_col": 220,
+    "target_match": "H=38 (~1.06M active forward parameters)"
+  },
+  "seed_partitions": {
+    "baseline_tuning_full_horizon": [9501, 9502, 9503, 9504, 9505],
+    "simple_baselines_diagnostic": [9601, 9602, 9603, 9604, 9605, 9606, 9607, 9608, 9609, 9610],
+    "paper_blind_v32_n10": [10001, 10002, 10003, 10004, 10005, 10006, 10007, 10008, 10009, 10010],
+    "paper_blind_v32_n20": [10001, 10002, 10003, 10004, 10005, 10006, 10007, 10008, 10009, 10010, 10011, 10012, 10013, 10014, 10015, 10016, 10017, 10018, 10019, 10020],
+    "eeg_preregistered_fresh_s51_s109": [10101, 10102, 10103, 10104, 10105, 10106, 10107, 10108, 10109, 10110]
+  }
+}

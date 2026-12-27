@@ -1,0 +1,40 @@
+{
+  "pre_registration_timestamp": "2026-12-22T20:29:00Z",
+  "status": "LOCKED_BEFORE_EXECUTION",
+  "model": "v3.2 (single frozen model, graded_readout_gain=0.80, 1-step WTA)",
+  "test_a_multi_action": {
+    "description": "8-Rule 128D simultaneous temporal binding with K in {2, 4, 8, 16} actions and 1-bit scalar reward only (correct=+1, wrong=-1).",
+    "K_values": [2, 4, 8, 16],
+    "chance_accuracy_pct": {"2": 50.0, "4": 25.0, "8": 12.5, "16": 6.25},
+    "cue_mapping": "For K in {2, 4, 8}: 3 binary cues (8 combinations) mapped evenly onto K actions per rule (r_rank=3). For K=16: 4 binary cues (16 combinations) mapped 1-to-1 onto 16 actions per rule (r_rank=4), identical for v3.2 and gru_cols.",
+    "targets_pct": [85.0, 95.0],
+    "eval_trials_per_seed": 800,
+    "budgets_eps_per_rule": [600, 1200, 2400, 4800, 9600, 19200, 28800],
+    "max_budget_multiplier": "48x (28,800 eps/rule)",
+    "arms": [
+      "v3.2_H38_1bit_local",
+      "gru_cols_H38_1bit_rl_noreplay",
+      "gru_cols_H38_1bit_rl_replay4"
+    ],
+    "tune_seeds": [9501, 9502, 9503],
+    "blind_seeds": [10001, 10002, 10003, 10004, 10005],
+    "metric": "Episodes per rule to first reach >=85% and >=95% on 800-trial eval (or 'not reached by 48x'), plus final accuracy at each budget and SVG plot of episodes-to-target vs K."
+  },
+  "test_b1_gru_plus_latch": {
+    "description": "Give each routed GRU column a fixed, non-learned v3.2 m1 dendritic latch memory (frozen random W1, frozen theta_v, exact 1-step WTA + sAHP reset, zero W1 plasticity) concatenated with x_t as input [x_t, m_clean_t] (256D).",
+    "task": "128D 8-Rule Simultaneous Binding (H=38, 4.5x distractors, identical router & write protection)",
+    "budgets_multipliers": [1, 4, 16, 48],
+    "budgets_eps_per_rule": [600, 2400, 9600, 28800],
+    "signals": ["1bit_rl", "ce"],
+    "arms": ["noreplay", "replay4"],
+    "eval_trials_per_seed": 800,
+    "tune_seeds": [9501, 9502, 9503],
+    "blind_seeds": [10001, 10002, 10003, 10004, 10005],
+    "v32_reference_1x_pct": 87.74,
+    "decision_rules": {
+      "threshold_pts": 3.0,
+      "if_within_3pts_at_1x": "If gru_cols + latch reaches >= 84.74% (within 3 pts of v3.2 87.74%) at 1x (600 eps/rule), reframe headline around: built-in event memory removes credit assignment through time.",
+      "if_v32_clearly_ahead": "If v3.2 remains > 3 pts ahead at 1x, conclude that the local dendritic learning rule itself (Hab-LTD + apical traces + sleep alignment) adds substantial sample efficiency; keep current headline."
+    }
+  }
+}

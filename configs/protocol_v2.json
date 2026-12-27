@@ -1,0 +1,29 @@
+{
+  "protocol_version": "stage1_v2_locked",
+  "locked_date": "2026-12-21",
+  "seed_split": {
+    "tuning_seeds": [2026, 2027, 2028, 2029, 2030],
+    "heldout_eval_seeds": [
+      3001, 3002, 3003, 3004, 3005,
+      3006, 3007, 3008, 3009, 3010,
+      3011, 3012, 3013, 3014, 3015,
+      3016, 3017, 3018, 3019, 3020
+    ],
+    "rule": "All baseline hyperparameter tuning and ablation LR/gain selection use tuning_seeds exclusively. Final reported tables and distributions use heldout_eval_seeds exclusively."
+  },
+  "parameter_match_targets": {
+    "v2_forward_active": 17810,
+    "v2_forward_dense_float32": 28610,
+    "v2_total_active_trainable_incl_learning_circuit": 33810,
+    "v2_total_dense_trainable_incl_learning_circuit": 54850,
+    "v2_total_weight_and_mask_float32_slots": 96635,
+    "dense_baseline_tiers": [18000, 34000, 96000]
+  },
+  "reward_channel": {
+    "bits_per_episode": 1,
+    "values": [-1.0, 1.0],
+    "delivery_step": "t_dec",
+    "shaping": false,
+    "class_label_vectors": false
+  }
+}

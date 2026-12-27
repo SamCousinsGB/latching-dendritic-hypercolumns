@@ -1,0 +1,72 @@
+{
+  "frozen_eval_max_diff": 0.0,
+  "v32_same_script": [
+    {
+      "model": "v3.2_sst_on",
+      "n_shifts": 300,
+      "seed": 11001,
+      "shift0": 79.69,
+      "q1": 84.31,
+      "q4": 91.5,
+      "novel_q4": 90.25,
+      "sav_g50_ic": 43.84,
+      "wall_s": 512.7
+    },
+    {
+      "model": "v3.2_sst_on",
+      "n_shifts": 300,
+      "seed": 11002,
+      "shift0": 92.19,
+      "q1": 84.5,
+      "q4": 92.12,
+      "novel_q4": 91.89,
+      "sav_g50_ic": 37.68,
+      "wall_s": 507.4
+    },
+    {
+      "model": "v3.2_sst_on",
+      "n_shifts": 300,
+      "seed": 11003,
+      "shift0": 78.12,
+      "q1": 84.06,
+      "q4": 91.62,
+      "novel_q4": 91.15,
+      "sav_g50_ic": 35.0,
+      "wall_s": 509.3
+    },
+    {
+      "model": "v3.2_sst_on",
+      "n_shifts": 100,
+      "seed": 11001,
+      "shift0": 79.69,
+      "q1": 84.31,
+      "q4": 89.88,
+      "novel_q4": 88.69,
+      "sav_g50_ic": 43.84,
+      "wall_s": 164.4
+    },
+    {
+      "model": "v3.2_sst_on",
+      "n_shifts": 100,
+      "seed": 11002,
+      "shift0": 92.19,
+      "q1": 84.5,
+      "q4": 92.5,
+      "novel_q4": 92.04,
+      "sav_g50_ic": 37.68,
+      "wall_s": 166.3
+    },
+    {
+      "model": "v3.2_sst_on",
+      "n_shifts": 100,
+      "seed": 11003,
+      "shift0": 78.12,
+      "q1": 84.06,
+      "q4": 89.69,
+      "novel_q4": 88.24,
+      "sav_g50_ic": 35.0,
+      "wall_s": 165.7
+    }
+  ],
+  "elapsed_s": 515.4
+}

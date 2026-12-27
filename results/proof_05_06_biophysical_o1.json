@@ -1,0 +1,66 @@
+{
+  "baseline_mem": {
+    "neural_state_bytes": 2456,
+    "synaptic_weight_bytes": 386536,
+    "eligibility_trace_bytes": 184072,
+    "total_persistent_bytes": 573064,
+    "replay_buffer_bytes": 0
+  },
+  "o1_scaling": [
+    {
+      "T": 16,
+      "dendritic_persistent_bytes": 573064,
+      "dendritic_neural_state_bytes": 2456,
+      "dendritic_trace_bytes": 184072,
+      "dendritic_replay_bytes": 0,
+      "bptt_gru_train_bytes": 16384,
+      "flash_tf_bptt_train_bytes": 65536,
+      "elapsed_s": 0.0355379581451416,
+      "ms_per_step": 2.22112238407135
+    },
+    {
+      "T": 100,
+      "dendritic_persistent_bytes": 573064,
+      "dendritic_neural_state_bytes": 2456,
+      "dendritic_trace_bytes": 184072,
+      "dendritic_replay_bytes": 0,
+      "bptt_gru_train_bytes": 102400,
+      "flash_tf_bptt_train_bytes": 409600,
+      "elapsed_s": 0.12865924835205078,
+      "ms_per_step": 1.2865924835205078
+    },
+    {
+      "T": 1000,
+      "dendritic_persistent_bytes": 573064,
+      "dendritic_neural_state_bytes": 2456,
+      "dendritic_trace_bytes": 184072,
+      "dendritic_replay_bytes": 0,
+      "bptt_gru_train_bytes": 1024000,
+      "flash_tf_bptt_train_bytes": 4096000,
+      "elapsed_s": 0.8324546813964844,
+      "ms_per_step": 0.8324546813964844
+    },
+    {
+      "T": 10000,
+      "dendritic_persistent_bytes": 573064,
+      "dendritic_neural_state_bytes": 2456,
+      "dendritic_trace_bytes": 184072,
+      "dendritic_replay_bytes": 0,
+      "bptt_gru_train_bytes": 10240000,
+      "flash_tf_bptt_train_bytes": 40960000,
+      "elapsed_s": 8.415025472640991,
+      "ms_per_step": 0.8415025472640991
+    },
+    {
+      "T": 100000,
+      "dendritic_persistent_bytes": 573064,
+      "dendritic_neural_state_bytes": 2456,
+      "dendritic_trace_bytes": 184072,
+      "dendritic_replay_bytes": 0,
+      "bptt_gru_train_bytes": 102400000,
+      "flash_tf_bptt_train_bytes": 409600000,
+      "elapsed_s": 80.15079689025879,
+      "ms_per_step": 0.8015079689025879
+    }
+  ]
+}

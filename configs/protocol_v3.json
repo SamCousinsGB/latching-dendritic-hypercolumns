@@ -1,0 +1,22 @@
+{
+  "protocol_version": "stage2_v3_locked",
+  "locked_utc": "2026-12-22T09:16:00Z",
+  "architecture": {
+    "name": "CorticalHypercolumnNetworkV3 (1-step closed-form WTA + Oja-PCA fast-imprint hypercolumn routing)",
+    "branch_split": "6 binary NMDA slots + 2 graded proximal integrators (inherited from locked v2.1)",
+    "wta_gate": "1-step closed-form competitive shunting softmax (T=12.0, gain=1.05), verified statistically matched to 7-step Grossberg ODE on tuning seeds 5001..5005",
+    "routing": "Sign-invariant Oja-PCA r_rank=3 local subspace router per hypercolumn with virgin 1-shot imprinting + Grossberg ART homeostatic vigilance (+0.20 virgin bonus, 0.0 recruited) and 100% write-protected idle hypercolumns",
+    "pruned_from_v21": "L_lat lateral branch competition provisionally removed (formally retested on n=5 seeds 5001..5005)"
+  },
+  "gate2_p4a_source": "results/s2_p4a_v3_hypercol_tune5001.json (strictly tuning seeds 5001..5005; ALL 3 pre-registered criteria PASSED)",
+  "seed_partition": {
+    "stage2_tuning_seeds": [5001, 5002, 5003, 5004, 5005],
+    "stage2_blind_eval_seeds": [
+      6001, 6002, 6003, 6004, 6005,
+      6006, 6007, 6008, 6009, 6010,
+      6011, 6012, 6013, 6014, 6015,
+      6016, 6017, 6018, 6019, 6020
+    ],
+    "rule": "Frozen strictly before any evaluation on Stage 2 blind seeds 6001..6020."
+  }
+}

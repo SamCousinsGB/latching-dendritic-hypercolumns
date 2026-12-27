@@ -1,0 +1,117 @@
+{
+  "step1_ceilings": {
+    "n_samples": 200000,
+    "all_7_majority_pct": 100.0,
+    "first_3_majority_pct": 75.06,
+    "first_1_click_pct": 65.6,
+    "presence_only_anyR_anyL_pct": 50.81
+  },
+  "step2": {
+    "label": "Step2: Untouched v2 on 7-click T-Maze",
+    "n_cues": 7,
+    "target_latches": 3.0,
+    "v2_eval_acc_pct": 49.73,
+    "train_curve": {
+      "250": 49.69,
+      "500": 51.88,
+      "1000": 49.06,
+      "1500": 49.06
+    },
+    "r_bar_mean": -0.0419,
+    "theta_v_mean": 0.361,
+    "active_latches_at_go_per_tree": 1.494,
+    "new_latches_per_tree_by_click_order": {
+      "1st_R": 0.387,
+      "2nd_R": 0.17,
+      "3rd+_R": 0.012,
+      "1st_L": 0.302,
+      "2nd_L": 0.0,
+      "3rd+_L": 0.0
+    },
+    "linear_probe_from_frozen_m1": {
+      "majority_acc_pct": 59.33,
+      "first3_majority_acc_pct": 51.33,
+      "count_R_ridge": {
+        "r2": 0.3592,
+        "mae": 0.885
+      },
+      "count_L_ridge": {
+        "r2": 0.3592,
+        "mae": 0.885
+      }
+    },
+    "elapsed_s": 118.5
+  },
+  "step3a_3click": {
+    "label": "Step3A: Untouched v2 on 3-click T-Maze",
+    "n_cues": 3,
+    "target_latches": 3.0,
+    "v2_eval_acc_pct": 76.3,
+    "train_curve": {
+      "250": 82.19,
+      "500": 81.56,
+      "1000": 70.0,
+      "1500": 77.19
+    },
+    "r_bar_mean": 0.5336,
+    "theta_v_mean": 0.488,
+    "active_latches_at_go_per_tree": 1.046,
+    "new_latches_per_tree_by_click_order": {
+      "1st_R": 0.243,
+      "2nd_R": 0.07,
+      "3rd+_R": 0.072,
+      "1st_L": 0.262,
+      "2nd_L": 0.1,
+      "3rd+_L": 0.016
+    },
+    "linear_probe_from_frozen_m1": {
+      "majority_acc_pct": 100.0,
+      "first3_majority_acc_pct": 100.0,
+      "count_R_ridge": {
+        "r2": 0.9803,
+        "mae": 0.084
+      },
+      "count_L_ridge": {
+        "r2": 0.9803,
+        "mae": 0.084
+      }
+    },
+    "elapsed_s": 83.8
+  },
+  "step3b_budget7": {
+    "label": "Step3B: v2 budget=7.0 on 7-click T-Maze",
+    "n_cues": 7,
+    "target_latches": 7.0,
+    "v2_eval_acc_pct": 49.52,
+    "train_curve": {
+      "250": 48.75,
+      "500": 53.12,
+      "1000": 45.62,
+      "1500": 45.94
+    },
+    "r_bar_mean": -0.0954,
+    "theta_v_mean": 0.35,
+    "active_latches_at_go_per_tree": 1.767,
+    "new_latches_per_tree_by_click_order": {
+      "1st_R": 0.857,
+      "2nd_R": 0.062,
+      "3rd+_R": 0.002,
+      "1st_L": 0.188,
+      "2nd_L": 0.001,
+      "3rd+_L": 0.0
+    },
+    "linear_probe_from_frozen_m1": {
+      "majority_acc_pct": 46.0,
+      "first3_majority_acc_pct": 46.67,
+      "count_R_ridge": {
+        "r2": 0.0846,
+        "mae": 1.091
+      },
+      "count_L_ridge": {
+        "r2": 0.0846,
+        "mae": 1.091
+      }
+    },
+    "elapsed_s": 95.4
+  }
+}

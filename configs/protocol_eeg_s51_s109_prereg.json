@@ -1,0 +1,31 @@
+{
+  "protocol_name": "Pre-Registered Held-Out Fresh-Cohort PhysioNet EEG Evaluation (S051..S109)",
+  "preregistered_at_utc": "2026-12-22T15:32:00Z",
+  "status": "LOCKED_BEFORE_DOWNLOAD",
+  "dataset": {
+    "name": "PhysioNet EEG Motor Movement/Imagery Dataset (eegmmidb v1.0.0)",
+    "citations": [
+      "Schalk, G., McFarland, D. J., Hinterberger, T., Birbaumer, N., & Wolpaw, J. R. (2004). BCI2000: a general-purpose brain-computer interface (BCI) system. IEEE Transactions on Biomedical Engineering, 51(6), 1034-1043.",
+      "Goldberger, A. L., et al. (2000). PhysioBank, PhysioToolkit, and PhysioNet: Components of a new research resource for complex physiologic signals. Circulation, 101(23), e215-e220."
+    ],
+    "candidate_participants": "S051..S109 (59 participants)",
+    "pre_registered_exclusions": {
+      "S088": "128 Hz sampling rate (non-standard vs 160 Hz cohort)",
+      "S089": "Corrupted/mislabeled event annotations (standard literature exclusion)",
+      "S092": "128 Hz sampling rate",
+      "S100": "128 Hz sampling rate",
+      "S104": "Incomplete runs / trial anomalies (standard literature exclusion)",
+      "S106": "Incomplete runs / marker length anomalies (standard literature exclusion)"
+    },
+    "additional_objective_data_integrity_filter": "Exclude any remaining participant with sfreq != 160 Hz, <64 EEG channels, <30 train trials, or <15 held-out test trials; ZERO accuracy-based exclusions allowed.",
+    "expected_clean_cohort_size": 53
+  },
+  "design_history_disclosure": "The task selection (Fists vs Feet, runs 5,6,9,10 train -> runs 13,14 held-out test), 100% unsupervised Common Average Reference (CAR), and 2 physiological ERD/ERS windows (0.5-2.0s Prep, 2.0-3.5s Exec) were chosen on S001..S050 after an earlier weaker 10-participant Left-vs-Right pilot (S001..S010, raw bandpower Ridge ceiling 58.0%). S051..S109 is completely untouched and will be evaluated ONCE under this frozen protocol.",
+  "model": "v3.2 (configs/protocol_v32.json)",
+  "seeds": [10101, 10102, 10103, 10104, 10105, 10106, 10107, 10108, 10109, 10110],
+  "protocols": {
+    "P1_within_person": "All valid S051..S109 participants, held-out chronological runs 13 & 14, statistical tests across participants (exact Student-t CI + paired sign-flip & paired t-test with Holm-Bonferroni correction).",
+    "P2_100shift_pure_48d": "100 unbroken shifts cycling across valid S051..S109 participants with alternating brain-to-effector polarity, pure unmodified 48D CAR features, n=10 seeds (10101..10110). Models: v3.2 (H=1), ridge_last60, online_logreg, Plain GRU, GRU+CBP, GRU+S&P, GRU+L2-Init, GRU+LN+WD, PPO-GRU.",
+    "P3_revisit_per_session_128d_and_shared_48d": "32 valid S051..S109 participants revisited over 100 unbroken shifts, n=10 seeds (10101..10110), tested under BOTH (a) per-session orthonormal 8->128 projections (explicitly disclosed as distinct input subspaces) and (b) one shared 48D projection (no per-session subspace). Models: v3.2 (H=48), linear_cols (H=48), ridge_last60, online_logreg, Plain GRU, GRU+CBP, GRU+S&P, GRU+L2-Init, GRU+LN+WD, PPO-GRU."
+  }
+}

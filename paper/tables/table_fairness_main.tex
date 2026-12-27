@@ -1,0 +1,39 @@
+\begin{table*}[t]
+\centering
+\caption{Controlled comparison and resource accounting on 128D 8-Rule ($H=38$, 3-cue parity, 800-trial frozen evaluation). All routed baselines share LDH's input-subspace router and Top-1 write protection. Compute counts are exact analytical million/billion floating-point operations (MFLOPs/ep, total GFLOPs) at each method's selected minibatch size $N_{\text{batch}}$ ($T=19$, including 2-layer head and amortized Adam; LDH counts $W_2$ dense conservatively, Appendix~\ref{app:flops}). Forward parameters include the shared router (14.6K) and exclude feedback or optimizer state (LDH stores 1.48M parameters including sparse $B_{1,\text{fb}}, B_{2,\text{fb}}$; PPO adds a 65-parameter critic per column).}
+\label{tab:fairness_main}
+\scriptsize
+\setlength{\tabcolsep}{2.2pt}
+\resizebox{\textwidth}{!}{%
+\begin{tabular}{l c c c c c c c c}
+\toprule
+Method (signal / gate, $N_{\text{batch}}$) & $d_{\text{hid}}$ & Fwd Params & Eps/Rule & Passes & MFLOPs/ep & Total GFLOPs & Wall ms/ep & Acc. (95\% $t$-CI, seeds) \\
+\midrule
+Original LDH (PG + $e_{3,\text{rate}}$, local) & 16$\times$8 & 1.06M & 600 & 1 & 7.24 & 34.76 & 0.86 (C++) / 17.6 (PyTorch) & 95.99\% [94.96, 97.02] ($n=20$) \\
+LDH pure PG (no $e_{3,\text{rate}}$, local) & 16$\times$8 & 1.06M & 600 & 1 & 7.24 & 34.76 & 0.86 (C++) / 17.6 (PyTorch) & 89.36\% [87.37, 91.34] ($n=20$) \\
+\texttt{LDH-likelihood} (local) & 16$\times$8 & 1.06M & 600 & 1 & 7.24 & 34.76 & 0.86 (C++) / 17.6 (PyTorch) & 99.96\% [99.92, 100.0$^*$] ($n=20$) \\
+\midrule
+\multicolumn{9}{l}{\textit{Unfiltered backpropagated columns at 600 episodes/rule (tuned on dedicated tuning seeds)}} \\
+Pure Backprop-LDH (likelihood, $N_{\text{batch}}=16$) & 16$\times$8 & 1.06M & 600 & 1 & 10.6 & 50.9 & -- & 51.60\% [50.46, 52.75] ($n=10$) \\
+Routed GRU (likelihood, 4-pass, $N_{\text{batch}}=16$) & 48 & 1.08M & 600 & 4 & 9.19 & 44.1 & -- & 51.10\% [50.07, 52.13] ($n=10$) \\
+Routed BRC (likelihood, 1-pass, $N_{\text{batch}}=1$) & 48 & 0.82M & 600 & 1 & 1.89 & 9.07 & -- & 50.26\% [49.18, 51.34] ($n=10$) \\
+Routed BRC (likelihood, 4-pass, $N_{\text{batch}}=8$) & 64 & 1.12M & 600 & 4 & 8.16 & 39.2 & -- & 52.75\% [50.97, 54.53] ($n=10$) \\
+\midrule
+\multicolumn{9}{l}{\textit{Unfiltered backpropagated columns at higher budgets (matched compute or matched accuracy)}} \\
+Routed BRC (1-pass CE, matched compute, $N_{\text{batch}}=8$) & 48 & 0.82M & 2,668 & 1 & 1.63 & 34.8 & -- & 91.78\% [87.92, 95.65] ($n=10$) \\
+Routed BRC (4-pass CE, $N_{\text{batch}}=16$) & 64 & 1.12M & 2,400 & 4 & 8.06 & 154.7 & -- & 97.75\% [95.88, 99.62] ($n=10$) \\
+Routed GRU (4-pass PPO, $N_{\text{batch}}=48$) & 64 & 1.60M & 28,800 & 4 & 14.85 & 3,421 & 0.69 (PyTorch) & 97.92\% [96.70, 99.14] ($n=10$) \\
+\midrule
+\multicolumn{9}{l}{\textit{Controlled loudness-filtered and hybrid backpropagated columns at 600 episodes/rule}} \\
+Hybrid Backprop-LDH (PG, 1-pass, $N_{\text{batch}}=1$) & 16$\times$8 & 1.06M & 600 & 1 & 10.6 & 50.9 & -- & 85.46\% [83.91, 87.01] ($n=20$) \\
+Matched-Clip Hybrid (likelihood, 1-pass, $N_{\text{batch}}=4$) & 16$\times$8 & 1.06M & 600 & 1 & 10.6 & 50.9 & -- & 98.94\% [98.46, 99.41] ($n=20$) \\
+Gate (a) GRU (PG, 1-pass, $N_{\text{batch}}=1$) & 64 & 1.59M & 600 & 1 & 4.06 & 19.5 & -- & 54.34\% [52.69, 55.99] ($n=10$) \\
+Gate (a) GRU (likelihood, 1-pass, $N_{\text{batch}}=1$) & 48 & 1.08M & 600 & 1 & 2.76 & 13.3 & -- & 80.22\% [76.79, 83.66] ($n=10$) \\
+Gate (a) GRU (likelihood, 4-pass, $N_{\text{batch}}=16$) & 48 & 1.08M & 600 & 4 & 9.19 & 44.1 & -- & 97.44\% [95.67, 99.20] ($n=10$) \\
+Gate (a) BRC (PG, 1-pass, $N_{\text{batch}}=1$) & 48 & 0.82M & 600 & 1 & 1.89 & 9.07 & -- & 81.80\% [78.60, 85.01] ($n=10$) \\
+Gate (a) BRC (likelihood, 1-pass, $N_{\text{batch}}=4$) & 48 & 0.82M & 600 & 1 & 1.67 & 8.00 & -- & 99.97\% [99.92, 100.0$^*$] ($n=10$) \\
+\bottomrule
+\end{tabular}}
+\vspace{2pt}
+\raggedright\scriptsize Across all 80 fresh blind seeds, original LDH averages 96.22\% (SD 2.14\%) at 600 episodes/rule. Baseline tuning grids and seed blocks appear in Appendix~\ref{app:hyperparams}.
+\end{table*}

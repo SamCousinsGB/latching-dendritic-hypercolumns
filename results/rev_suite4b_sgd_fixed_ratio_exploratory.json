@@ -1,0 +1,170 @@
+{
+  "note": "Exploratory optimizer control (plain SGD with LDH exact step-size ratios W1:1.80 W2:0.28 b2:0.08 W3:0.022 b3:0.008 * alpha).",
+  "seeds_n20": [
+    12001,
+    12002,
+    12003,
+    12004,
+    12005,
+    12006,
+    12007,
+    12008,
+    12009,
+    12010,
+    12011,
+    12012,
+    12013,
+    12014,
+    12015,
+    12016,
+    12017,
+    12018,
+    12019,
+    12020
+  ],
+  "selected": {
+    "ldh_pg": "sgd_ldh_pg_a1.0_B1",
+    "reward_likelihood": "sgd_reward_likelihood_a1.0_B4"
+  },
+  "full_tuning_grid": {
+    "ldh_pg": {
+      "sgd_ldh_pg_a0.005_B1": 52.42,
+      "sgd_ldh_pg_a0.005_B4": 51.58,
+      "sgd_ldh_pg_a0.02_B1": 55.67,
+      "sgd_ldh_pg_a0.02_B4": 52.25,
+      "sgd_ldh_pg_a0.05_B1": 56.92,
+      "sgd_ldh_pg_a0.05_B4": 54.17,
+      "sgd_ldh_pg_a0.15_B1": 63.0,
+      "sgd_ldh_pg_a0.15_B4": 57.83,
+      "sgd_ldh_pg_a0.5_B1": 64.17,
+      "sgd_ldh_pg_a0.5_B4": 59.42,
+      "sgd_ldh_pg_a1.0_B1": 70.25,
+      "sgd_ldh_pg_a1.0_B4": 63.58
+    },
+    "reward_likelihood": {
+      "sgd_reward_likelihood_a0.005_B1": 52.42,
+      "sgd_reward_likelihood_a0.005_B4": 51.5,
+      "sgd_reward_likelihood_a0.02_B1": 55.25,
+      "sgd_reward_likelihood_a0.02_B4": 52.08,
+      "sgd_reward_likelihood_a0.05_B1": 56.25,
+      "sgd_reward_likelihood_a0.05_B4": 54.08,
+      "sgd_reward_likelihood_a0.15_B1": 62.08,
+      "sgd_reward_likelihood_a0.15_B4": 57.83,
+      "sgd_reward_likelihood_a0.5_B1": 66.25,
+      "sgd_reward_likelihood_a0.5_B4": 66.25,
+      "sgd_reward_likelihood_a1.0_B1": 71.67,
+      "sgd_reward_likelihood_a1.0_B4": 72.17
+    }
+  },
+  "blind_n20": {
+    "ldh_pg": {
+      "n": 20,
+      "mean": 69.79,
+      "std": 3.72,
+      "se": 0.83,
+      "median": 69.25,
+      "t_crit_95": 2.093,
+      "t_ci95": [
+        68.05,
+        71.53
+      ],
+      "min": 62.88,
+      "max": 76.0,
+      "per_unit": [
+        71.62,
+        68.62,
+        68.25,
+        64.0,
+        73.0,
+        72.75,
+        67.0,
+        72.62,
+        69.75,
+        68.75,
+        76.0,
+        72.0,
+        67.25,
+        66.88,
+        67.62,
+        70.5,
+        74.38,
+        76.0,
+        62.88,
+        65.88
+      ]
+    },
+    "reward_likelihood": {
+      "n": 20,
+      "mean": 74.17,
+      "std": 3.7,
+      "se": 0.83,
+      "median": 74.12,
+      "t_crit_95": 2.093,
+      "t_ci95": [
+        72.44,
+        75.9
+      ],
+      "min": 66.88,
+      "max": 81.88,
+      "per_unit": [
+        76.12,
+        76.75,
+        72.62,
+        77.38,
+        71.38,
+        69.12,
+        70.5,
+        75.12,
+        81.62,
+        66.88,
+        72.25,
+        72.25,
+        74.88,
+        71.75,
+        74.5,
+        73.5,
+        73.75,
+        74.62,
+        81.88,
+        76.62
+      ]
+    }
+  },
+  "paired_vs_ldh_n20": {
+    "ldh_pg": {
+      "n": 20,
+      "mean_diff": 25.58,
+      "diff_t_ci95": [
+        23.06,
+        28.09
+      ],
+      "p_paired_t": 1.02222e-14,
+      "p_signflip": 9.9999e-06,
+      "diff_t_ci90": [
+        23.5,
+        27.65
+      ],
+      "tost_outcome_2pct": "ldh_ahead",
+      "p_t_holm": 1.96109e-14,
+      "p_sf_holm": 1.99998e-05
+    },
+    "reward_likelihood": {
+      "n": 20,
+      "mean_diff": 21.19,
+      "diff_t_ci95": [
+        19.11,
+        23.27
+      ],
+      "p_paired_t": 9.80543e-15,
+      "p_signflip": 9.9999e-06,
+      "diff_t_ci90": [
+        19.47,
+        22.91
+      ],
+      "tost_outcome_2pct": "ldh_ahead",
+      "p_t_holm": 1.96109e-14,
+      "p_sf_holm": 1.99998e-05
+    }
+  },
+  "elapsed_s": 460.3
+}

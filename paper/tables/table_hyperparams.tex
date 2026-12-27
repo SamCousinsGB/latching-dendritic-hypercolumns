@@ -1,0 +1,26 @@
+\begin{table}[t]
+\centering
+\caption{Frozen LDH hyperparameters and baseline tuning grids.}
+\label{tab:hyperparams}
+\scriptsize
+\begin{tabular}{>{\raggedright\arraybackslash}p{2.7cm} >{\raggedright\arraybackslash}p{3.4cm} >{\raggedright\arraybackslash}p{8.3cm}}
+\toprule
+Component & Parameter & Value / tuning summary \\
+\midrule
+LDH column & $d_{\text{pyr}}, B, n_{\text{bin}}, n_{\text{grad}}, n_{\text{tr}}$ & 16 pyramidal units, $B=8$ branches (6 binary latch + 2 graded), $n_{\text{tr}}=24$ oblique pairwise trunks ($C_{\text{trunk}}$), 64 column features $\phi$ (with one circular neighbor), $d_2=320$ somatic units (20 per pyramidal unit) with 50\% sparse mask $M_{W2}$. \\
+LDH learning rates & $\eta_{W1}, \eta_{\text{hebb}}, \eta_{\text{hab}}$, $\eta_{W2}, \eta_{b2}, \eta_{W3}, \eta_{b3}$ & $1.80, 0.045, 0.24, 0.28, 0.08, 0.022\,(320/d_2), 0.008$; weight decays $W_2$: $0.9995$, $b_2$: $0.999$ toward $b_{2,\text{init}}$, $W_3$: $0.9985$, $b_3$: $0.997$; $W_1$ row norm relaxed 8\% toward $2.0$. \\
+\texttt{LDH-likelihood} & Global scale $\eta_{\text{lik}}$ & Single scale $\eta_{\text{lik}}=1.5$ tuned on \texttt{9501..9506} over $\{0.25, 0.5, 1.0, 1.5, 2.0, 3.0\}$ (all $\eta_{\text{lik}} \in \{1.5, 2.0, 3.0\}$ hit 100.0\% on tuning seeds); tonic offset $e_{3,\text{rate}}$ removed ($u_{3,\text{td}} = 2.8\,v_{a3}$). \\
+LDH readout & Branch gains, $\tau_{\text{clip}}$ & Binary gain $2.5$, graded gain $0.80$, training logit clip $\tau_{\text{clip}}\tanh(z_{\text{raw}}/\tau_{\text{clip}})$ with default $\tau_{\text{clip}}=1.50$. \\
+LDH router & $d_{\text{sub}}, b_{\text{route}}, H$ & Rank $d_{\text{sub}}=3$, virgin bonus $b_{\text{route}}=0.20$ ($H>1$), $H \in \{1, 32, 38, 48\}$ by task; Top-1 write protection; background rate $\alpha_{\text{bg}} \in \{0.05, 0.005\}$, event threshold $2.2\,\bar{e}_{\text{bg}}$, cue upper bound $1.35\,\exp(\bar{\ell}_{\text{ev}})$. \\
+LDH homeostasis & $\theta_0, \gamma_{\text{ca}}, c_{\text{target}}, \eta_{\theta}$ & Initial threshold $\theta_0=0.64 \in [0.35, 2.40]$, $\gamma_{\text{ca}}=0.97$, $c_{\text{target}} = \frac{3(n_{\text{bin}}/B)}{16(1-\gamma_{\text{ca}})} = 4.6875$ ($c_{\text{ca},0}=c_{\text{target}}$), $\eta_\theta=2.5\times 10^{-4}$; slow afterhyperpolarization decay $0.62$, half-saturation $0.025$. \\
+LDH initial weights & $W_1, W_2, b_2, W_3, b_3$ & $W_1$ row norm $2.0$; $W_2 \sim \mathcal{N}(0, 2.20/\sqrt{32}) \odot M_{W2}$; $b_2 = b_{2,\text{init}} \in [-1.40, -0.30]$ linear over 20 units per pyramidal unit; $W_3 \sim \mathcal{N}(0, 0.25/\sqrt{320})$; $b_3=0$. \\
+LDH sleep & Schedule, rate & 10 ripples at initialization + 4 ripples $\times$ 128 bursts every 20 episodes (step size $0.35$, root-mean-square normalized unipolar ReLU covariance). \\
+Unfiltered 600 eps/rule & GRU, BRC, Hybrid, Pure Backprop & Two-stage tuning (\texttt{9501..9503}, top 3 on \texttt{9504..9506}): $d_{\text{hid}} \in \{48, 64\}$, $\text{lr} \in \{3\times 10^{-3}, 10^{-2}, 3\times 10^{-2}, 6\times 10^{-2}, 10^{-1}\}$, $N_{\text{batch}} \in \{1, 4, 8, 16\}$. Lower-rate check ($\text{lr} \in \{3\times 10^{-4}, 10^{-3}, 3\times 10^{-3}\}$) selected $\text{lr}=3\times 10^{-3}$ for Hybrid PG ($N_{\text{batch}} \in \{1,4\}$), BRC 600 eps ($N_{\text{batch}} \in \{1,8\}$), and matched-compute BRC ($N_{\text{batch}}=8$). \\
+Loudness-gated 600 eps/rule & Gate (a)/(b) GRU and BRC & Two-stage tuning (\texttt{9501..9506}): $d_{\text{hid}} \in \{48, 64\}$, $\text{lr} \in \{3\times 10^{-4}, 10^{-3}, 3\times 10^{-3}, 10^{-2}, 3\times 10^{-2}, 6\times 10^{-2}, 10^{-1}\}$, $N_{\text{batch}} \in \{1, 4, 16\}$ (1-pass) / $\{4, 8, 16\}$ (4-pass). 4-pass Gate (a) GRU peaked at $\text{lr}=0.03, N_{\text{batch}}=16$ (98.0\% tuning / 97.44\% blind; $0.06 \to 87.6\%$, $0.10 \to 57.3\%$); 1-pass peaked at $\text{lr}=0.01$ (80.22\% vs. $0.03$'s 76.09\%). \\
+Matched-clip and 100-shift & Matched-Clip Hybrid, Gate (a) BRC & Matched-Clip Hybrid tuned on \texttt{9501..9506} over $\text{lr} \in \{10^{-3}, 3\times 10^{-3}, 10^{-2}, 3\times 10^{-2}\} \times N_{\text{batch}} \in \{1, 4\}$ (selected $\text{lr}=0.01, N_{\text{batch}}=4$, 99.46\% tuning). Gate (a) BRC 100-shift tuned over $\text{lr} \in \{3\times 10^{-3}, 10^{-2}, 3\times 10^{-2}\} \times N_{\text{batch}} \in \{1, 4\}$ over 12 shifts (selected $\text{lr}=0.01, N_{\text{batch}}=4$, 95.97\%). \\
+100-Shift GRUs & 6 monolithic GRUs & Tuned on \texttt{9501..9505}; 21,600 episodes/shift ($N_{\text{batch}}=48$) plus 1,200-step Shift 0 warmup. \\
+EEG recurrent rivals & 6 GRUs ($d_{\text{hid}}=64$) & Locked prior to \texttt{S051..S109} ($N_{\text{batch}}=8$; PPO $N_{\text{batch}}=16$, 4 updates). Tuned on \texttt{S001..S010} (10 shifts, seed \texttt{9191}): Plain and CBP $\text{lr}=3\times 10^{-3}$, Shrink \& Perturb $\text{lr}=10^{-2}$ ($0.995/0.005$), PPO $\text{lr}=10^{-3}$. Untuned defaults: L2-Init $\text{lr}=3\times 10^{-3}$ ($\lambda_{\text{reg}}=10^{-4}$), LN+WD $\text{lr}=2\times 10^{-3}$ (weight decay $10^{-3}$). \\
+EEG linear rivals & Ridge / Exp.\ Ridge / Online Logistic & Tuned on test cohort \texttt{S051..S109} ($N=53$, seeds \texttt{9501..9503}; favors linear rivals): Ridge ($\text{window}=240, \lambda_{\text{reg}}=1$), Exp.\ Ridge ($\text{decay}=0.99, \lambda_{\text{reg}}=1$), Online Logistic ($\text{lr}=0.6$, weight decay $0.002$). \\
+\bottomrule
+\end{tabular}
+\end{table}

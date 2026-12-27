@@ -1,0 +1,23 @@
+\begin{table}[h!]
+\centering
+\caption{Experimental protocol index, seed blocks, repository pre-registration commits (recorded prior to execution), and sealed JSON logs in \texttt{results/}. Tuning used seeds \texttt{9501..9506}, except EEG GRUs (seed \texttt{9191}, subjects \texttt{S001..S010} over 10 shifts; Table~\ref{tab:hyperparams}). Standalone protocol JSONs cover \texttt{11001}, \texttt{12001}, \texttt{15001}, and EEG; blocks \texttt{13001}, \texttt{14001}, and \texttt{16001} are specified in self-contained scripts.}
+\label{tab:protocol_index}
+\scriptsize
+\renewcommand{\arraystretch}{0.94}
+\setlength{\tabcolsep}{2.8pt}
+\begin{tabular}{>{\raggedright\arraybackslash}p{3.2cm} >{\centering\arraybackslash}p{2.2cm} >{\raggedright\arraybackslash}p{2.0cm} >{\raggedright\arraybackslash}p{6.1cm}}
+\toprule
+Experiment block & Seeds / Cohort & Repo commit / tag & Sealed JSON log \\
+\midrule
+Core LDH, 100/300-shift, 48$\times$ GRU, single-task ablations & \texttt{11001..11010} ($n=10/5$) & tag \texttt{v3.3-paper} & \path{v33_core_and_ablations_blind11001.json}, \path{v33_limitations_and_flops_blind11001.json}, \path{v33_8rule_and_gru_sweep_blind11001.json}, \path{v33_xor100_gru_budget_sweep_blind11001.json}, \path{v33_test_a_multi_action_blind11001.json}, \path{verify_v32_vs_v33_same_script.json} \\
+Extended $48\times$ LDH, sleep, retention, SHJ, random maps, oracle/latch & \texttt{11001..11010} ($n=10/5$) & \texttt{b5b82f9} & \path{rev_suite2_ldh48x_sleep_retention_blind11001.json}, \path{rev_suite3_randmap_bpldh_brc_blind11001.json}, \path{rev_diag_boolean6_and_thetav_used11001.json}, \path{v33_diag_test_a_k16_and_plateau_blind11001.json}, \path{v33_test_b1_gru_plus_latch_blind11001.json}, \path{v33_test_b1b_gru_oracle_memory_blind11001.json} \\
+Oracle controls, unfiltered $1\times$ GRU/BRC/Pure BP-LDH & \texttt{12001..12020} ($n=10/20$) & \texttt{b5b82f9} / \texttt{0f05550} & \path{rev_suite4_fresh12001_prereg.json}, \path{rev_suite4b_sgd_fixed_ratio_exploratory.json} \\
+Distractor sweep ($1\times$--$10\times$), $4.5\times$ scaling, 4-cue control & \texttt{13001..13010} ($n=10/5$) & \texttt{4288bd8} / \texttt{6e90606} & \path{rev_suite5_distractor_and_4p5x_fresh13001.json} \\
+Unfiltered BRC $1\times$--$4\times$ \& matched compute & \texttt{14001..14010} ($n=10$) & \texttt{2cc1e99} / \texttt{6e90606} & \path{rev_suite6_brc_and_matched_compute_fresh14001.json} \\
+Loudness Gate (a)/(b), lower-LR check, \texttt{LDH-likelihood} & \texttt{15001..15020} ($n=10/20$) & \texttt{6e90606} / \texttt{6614fb5} & \path{rev_suite7_final_4checks_fresh15001.json} \\
+Tonic $e_{3,\text{rate}}$ ablation, matched-clip Hybrid, all 6 SHJ, $K{=}4/8/16$ + clip 3.50, 100-shift \texttt{LDH-likelihood} \& Gate~(a) BRC, GRU upper-LR grid & \texttt{16001..16020} ($n=5/10/20$) & \texttt{b167636} / \texttt{2fbed4b} & \path{suite8_mechanistic_and_scaling_fresh16001.json} \\
+Real human EEG P1/P2/P3 (full 53-subject rerun + prior 49-subject logs) & \texttt{S051..S109} ($N=53/32$, $n=10$) & \texttt{072f066} & \path{v33_eeg_full53_blind11001.json}; prior 49-subject logs: \path{v33_fresh_eeg_s51_s109_blind11001.json}, \path{v33_eeg_tuned_simple_rivals_blind11001.json}, \path{v33_eeg_per_person_stats_blind11001.json} \\
+Prior \texttt{v3.2} SST-on vs. SST-off ablations \& POPGym & \texttt{10001..10010} / \texttt{8006..8010} & pre-\texttt{v3.3} & \path{cleanup_v32_core_10seed_blind10001.json}, \path{cleanup_step4b_800eval_replay_blind10001.json}, \path{cleanup_step6_fresh_eeg_s51_s109_blind10101.json}, \path{final_fix3_v32_eff_and_1x_ablations_blind10001.json}, \path{final_fix3b_no_sst_check_blind10001.json}, \path{s3_popgym_3e1_blind8006.json} \\
+\bottomrule
+\end{tabular}
+\end{table}

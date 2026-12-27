@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dendritic-learning"
+version = "0.1.0"
+description = "Biologically plausible hierarchical unipolar dendritic circuits for continuous-stream credit assignment"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "torch>=2.2.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]

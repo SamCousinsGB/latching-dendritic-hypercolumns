@@ -1,0 +1,38 @@
+{
+  "blind_seeds": [
+    6001,
+    6002,
+    6003
+  ],
+  "v3_1000days": [
+    {
+      "seed": 6001,
+      "n_days": 1000,
+      "H": 32,
+      "params": 560159,
+      "write_sparsity_pct": 96.88,
+      "q1_end_acc": 90.92,
+      "q4_end_acc": 91.93,
+      "novel_q4_end_acc": 91.8,
+      "revisit_g50": 60.73,
+      "novel_g50": 54.08,
+      "revisit_g50_savings": 6.65,
+      "elapsed_s": 3960.1
+    },
+    {
+      "seed": 6002,
+      "n_days": 1000,
+      "H": 32,
+      "params": 560045,
+      "write_sparsity_pct": 96.88,
+      "q1_end_acc": 90.92,
+      "q4_end_acc": 91.18,
+      "novel_q4_end_acc": 91.19,
+      "revisit_g50": 62.73,
+      "novel_g50": 54.33,
+      "revisit_g50_savings": 8.4,
+      "elapsed_s": 3927.7
+    }
+  ],
+  "baselines_100days": {}
+}

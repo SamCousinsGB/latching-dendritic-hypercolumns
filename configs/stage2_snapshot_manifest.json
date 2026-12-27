@@ -1,0 +1,102 @@
+{
+  "tag": "stage2-v3.1-frozen-2026-12-22",
+  "python_freeze_file": "configs/stage1_stage2_requirements_freeze.txt",
+  "files": {
+    "configs/protocol_v31.json": {
+      "bytes": 2331,
+      "sha256": "c289618c5206e3f4135a0441ac9c1d43faaca534dba4d5919bb84b92636d61b4"
+    },
+    "configs/stage1_stage2_requirements_freeze.txt": {
+      "bytes": 165,
+      "sha256": "7f8dc36b2eb114b099e51d8c99db6a22b8299c2fece67ba0124e2f481f1b9454"
+    },
+    "src/dendritic_learning/models/cortical_hypercolumns_v3.py": {
+      "bytes": 30734,
+      "sha256": "7403eb5578372d6023e310692b07e58c2b51bab2c978e20980ef9434abf0429c"
+    },
+    "src/dendritic_learning/models/fast_v3_cpp.py": {
+      "bytes": 4392,
+      "sha256": "d5ef189afeb3e6adf7d812a7676d0f3de620c172d8a84d798c426e886dc85934"
+    },
+    "csrc/dendritic_v3_kernel.cpp": {
+      "bytes": 34848,
+      "sha256": "99a48340301611192efd07fb5e0b20727b38e8720bec5b0d25888f037d65380c"
+    },
+    "csrc/dendritic_v3_opencl.cl": {
+      "bytes": 22425,
+      "sha256": "d6622f25212f101b02db6139fc290af23f04a8ae0a4f915b40ffd98a6b0e00e3"
+    },
+    "scripts/s2_p4b_deep_stack_and_freeze.py": {
+      "bytes": 25813,
+      "sha256": "45807e6d1515cb9ac656ad6b0a56f1e44f1822dfffb994735929340c375983bd"
+    },
+    "scripts/s2_p4b_probe_and_shuffle.py": {
+      "bytes": 8149,
+      "sha256": "1f7a8d4802a7d7778efe18d3d0ab37be6bbaec6c902489903543d292dfa9bc06"
+    },
+    "scripts/s2_p5_rx7900xtx_gpu_bench.py": {
+      "bytes": 11560,
+      "sha256": "9dd4ba6f18cf8baa1064653135e1ec9404e3db3ffb5f5e37a79bb55eb9e072bb"
+    },
+    "scripts/s2_p5_rx7900xtx_gpu_learn_verify.py": {
+      "bytes": 16572,
+      "sha256": "0ae15c66eb7369c5edc1cf398ce48eedcffd336860eb04b76bf83ca9edb9776e"
+    },
+    "scripts/s2_v31_blind7000_suite.py": {
+      "bytes": 12473,
+      "sha256": "428f1f392edd3ec543e52517e0cae78708a7f489033abca67dc7eebd8db3c300"
+    },
+    "scripts/s2_p6_v31_bci_drift_blind7001.py": {
+      "bytes": 9794,
+      "sha256": "126f38d5fce3b698ddd76de7a25b037ac12809079227048a977152de988b4107"
+    },
+    "scripts/generate_paper_figures.py": {
+      "bytes": 20084,
+      "sha256": "17f4748d6fe83161354c22560039930990de300d4a31692b099e70e6f44b897c"
+    },
+    "results/s2_p4a_v3_hypercol_tune5001.json": {
+      "bytes": 52242,
+      "sha256": "a0a03a6828945c3385b41256d38e9e4c739715dc63727660a4eb1df7c198d198"
+    },
+    "results/s2_p4b_deep_stack_tune5001.json": {
+      "bytes": 9866,
+      "sha256": "1645a69f6987577beef177e88c010858b96381c1e8d82992a3555fd63f9df222"
+    },
+    "results/s2_p4b_probe_and_shuffle_tune5001.json": {
+      "bytes": 3518,
+      "sha256": "0932c82eb4fbab33b9861003618c3af860a568dd1c7c2132b6597b4a2ff99b8c"
+    },
+    "results/s2_p5_rx7900xtx_gpu_bench.json": {
+      "bytes": 1252,
+      "sha256": "dcd6cf412ea9c2e11487084982b181a4c4d7b73f52f1dc9c8d4c03dd1d4c0e88"
+    },
+    "results/s2_p5_rx7900xtx_gpu_learn_verify.json": {
+      "bytes": 1118,
+      "sha256": "1e010ab2eab6550add82928194b4162cf86a29b16a4bec80903a7115bf301eba"
+    },
+    "results/s2_blind6000_v3_final.json": {
+      "bytes": 8444,
+      "sha256": "4625598d1cbd2e2d6f7f61522cd0c8e625e5ffd43def8272a07cf4ca54e8f2eb"
+    },
+    "results/s2_v31_blind7000_final.json": {
+      "bytes": 10504,
+      "sha256": "0f615cbd643dba497c5ff5b8c8554da30cbca2be1c8f95848fc756ac615a0cd9"
+    },
+    "results/s2_p6_v31_bci_drift_blind7001.json": {
+      "bytes": 7676,
+      "sha256": "0b50372fab742e8662f8ceed047c53b9162dda7801b4bcca56e85f431d5b1fb7"
+    },
+    "results/figures/fig4_stage2_v31_scaling_gpu_bci.svg": {
+      "bytes": 10829,
+      "sha256": "5280db86e68a9d489abdae5f2a50d8046ad49813778b872a19c5b97c3c837159"
+    },
+    "results/FINAL_PAPER_EVIDENCE.md": {
+      "bytes": 16183,
+      "sha256": "0ae88ee1a347665eba4c26faef5b90385c0faa9a1ffb74e0bd72703b35788956"
+    },
+    "docs/STAGE2_SUMMARY.md": {
+      "bytes": 10124,
+      "sha256": "d16962a06bb64f2b3448816af02464ff787ba1683cd94a9f26324d78592866dd"
+    }
+  }
+}

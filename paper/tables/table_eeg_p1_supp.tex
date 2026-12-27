@@ -1,0 +1,21 @@
+\begin{table}[H]
+\centering
+\caption{Stationary EEG P1 decoding (\texttt{S051..S109}, $N=53$ people, $n=10$ seeds/person, 8 rivals Holm-corrected across people). All six recurrent baselines outperform LDH on stationary within-person decoding. CBP matches Plain GRU because P1 training ($\approx 64$ steps/person) ends before its 100-step maturity threshold.}
+\label{tab:eeg_p1_supp}
+\footnotesize
+\begin{tabular}{l c c}
+\toprule
+Method & Person Accuracy ($N=53$, 95\% $t$-CI) & LDH $-$ Rival ($p_{t,\text{holm}} / p_{W,\text{holm}}$) \\
+\midrule
+LDH ($H=1$, local 1-bit) & 68.14\% [64.78, 71.51] & reference \\
+GRU + L2-Init (CE) & 71.25\% [67.77, 74.72] & -3.10\% (1.8e-06 / 5.5e-06) \\
+Plain GRU (CE) & 71.20\% [67.71, 74.69] & -3.06\% (2.2e-06 / 5.7e-06) \\
+GRU + CBP (CE) & 71.20\% [67.71, 74.69] & -3.06\% (2.2e-06 / 5.7e-06) \\
+GRU + Shrink \& Perturb (CE) & 70.75\% [67.36, 74.15] & -2.61\% (6.7e-05 / 2.9e-04) \\
+PPO-GRU (1-bit reward) & 70.21\% [66.67, 73.74] & -2.06\% (6.7e-05 / 2.9e-04) \\
+GRU + LN+WD (CE) & 70.12\% [66.89, 73.35] & -1.97\% (1.4e-03 / 2.2e-03) \\
+Default Online Logistic & 68.33\% [64.68, 71.99] & -0.19\% (0.74 / 0.84) \\
+Default Ridge ($\text{window}=60, \lambda_{\text{reg}}=10$) & 67.09\% [63.56, 70.63] & +1.05\% (0.22 / 0.27) \\
+\bottomrule
+\end{tabular}
+\end{table}

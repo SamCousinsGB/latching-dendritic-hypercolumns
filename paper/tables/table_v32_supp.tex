@@ -1,0 +1,19 @@
+\begin{table}[H]
+\centering
+\caption{Ablation of Martinotti somatostatin (SST) inhibition across synthetic benchmarks (SST-on seeds \texttt{10001..10010}, SST-off seeds \texttt{11001..11010}) and paired EEG evaluations (identical seeds \texttt{11001..11010}, $N=53$ for P2 and $N=32$ for P3). In-cap.\ savings denotes episode-50 accuracy gain on revisited shifts over novel shifts; revisit savings denotes zero-shot revisit gain.}
+\label{tab:v32_supp}
+\footnotesize
+\begin{tabular}{l c c}
+\toprule
+Benchmark (sample size) & LDH with SST & LDH without SST \\
+\midrule
+Single-task default / $16\times$ delay ($n=10$ seeds) & 98.75\% / 97.50\% & 100.00\% / 99.99\% \\
+7-Click T-Maze ($n=10$ seeds) & 69.53\% & 71.66\% \\
+48D XOR 100-Shift $H=32$ Q4 / In-cap.\ savings ($n=10$ seeds) & 90.37\% (+36.81\%) & 98.28\% (+44.94\%) \\
+48D XOR 300-Shift $H=32$ Q4 ($n=10$ seeds) & 92.94\% & 98.56\% \\
+128D 8-Rule $H=38$, 600 / 1,200 eps/rule ($n=10$ seeds) & 89.19\% / 98.50\% & 97.26\% / 99.70\% \\
+EEG P2 Pure 48D 100-Shift Q4 ($n=10$ seeds, $N=53$, paired) & 66.49\% & 68.83\% \\
+EEG P3 128D revisit savings ($n=10$ seeds, $N=32$, paired) & +14.41\% & +14.97\% \\
+\bottomrule
+\end{tabular}
+\end{table}

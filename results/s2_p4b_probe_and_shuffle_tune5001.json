@@ -1,0 +1,171 @@
+{
+  "seeds": [
+    5001,
+    5002,
+    5003
+  ],
+  "conditions": {
+    "4L_true_reward": {
+      "name": "4L_true_reward",
+      "depth": 4,
+      "freeze_deep": false,
+      "shuffle_rewards": false,
+      "acc_1x_mean": 100.0,
+      "acc_1x_per_seed": [
+        100.0,
+        100.0,
+        100.0
+      ],
+      "top_probe_train_mean": 100.0,
+      "top_probe_heldout_mean": 100.0,
+      "top_probe_heldout_per_seed": [
+        100.0,
+        100.0,
+        100.0
+      ],
+      "avg_dW_over_W": [
+        1.062,
+        0.555,
+        0.721,
+        13.249
+      ],
+      "elapsed_s": 70.1
+    },
+    "4L_shuffled_reward": {
+      "name": "4L_shuffled_reward",
+      "depth": 4,
+      "freeze_deep": false,
+      "shuffle_rewards": true,
+      "acc_1x_mean": 49.17,
+      "acc_1x_per_seed": [
+        56.88,
+        45.0,
+        45.62
+      ],
+      "top_probe_train_mean": 58.89,
+      "top_probe_heldout_mean": 54.17,
+      "top_probe_heldout_per_seed": [
+        54.17,
+        55.0,
+        53.33
+      ],
+      "avg_dW_over_W": [
+        0.989,
+        0.537,
+        0.546,
+        1.891
+      ],
+      "elapsed_s": 69.1
+    },
+    "4L_frozen_deep": {
+      "name": "4L_frozen_deep",
+      "depth": 4,
+      "freeze_deep": true,
+      "shuffle_rewards": false,
+      "acc_1x_mean": 49.17,
+      "acc_1x_per_seed": [
+        52.5,
+        50.62,
+        44.38
+      ],
+      "top_probe_train_mean": 99.45,
+      "top_probe_heldout_mean": 53.33,
+      "top_probe_heldout_per_seed": [
+        55.83,
+        45.83,
+        58.33
+      ],
+      "avg_dW_over_W": [
+        0.0,
+        0.0,
+        0.0,
+        2.91
+      ],
+      "elapsed_s": 67.2
+    },
+    "6L_true_reward": {
+      "name": "6L_true_reward",
+      "depth": 6,
+      "freeze_deep": false,
+      "shuffle_rewards": false,
+      "acc_1x_mean": 100.0,
+      "acc_1x_per_seed": [
+        100.0,
+        100.0,
+        100.0
+      ],
+      "top_probe_train_mean": 100.0,
+      "top_probe_heldout_mean": 100.0,
+      "top_probe_heldout_per_seed": [
+        100.0,
+        100.0,
+        100.0
+      ],
+      "avg_dW_over_W": [
+        1.066,
+        0.55,
+        0.68,
+        0.607,
+        0.609,
+        18.423
+      ],
+      "elapsed_s": 80.5
+    },
+    "6L_shuffled_reward": {
+      "name": "6L_shuffled_reward",
+      "depth": 6,
+      "freeze_deep": false,
+      "shuffle_rewards": true,
+      "acc_1x_mean": 49.58,
+      "acc_1x_per_seed": [
+        51.25,
+        47.5,
+        50.0
+      ],
+      "top_probe_train_mean": 53.33,
+      "top_probe_heldout_mean": 53.61,
+      "top_probe_heldout_per_seed": [
+        57.5,
+        51.67,
+        51.67
+      ],
+      "avg_dW_over_W": [
+        0.982,
+        0.534,
+        0.546,
+        0.541,
+        0.536,
+        2.795
+      ],
+      "elapsed_s": 81.6
+    },
+    "6L_frozen_deep": {
+      "name": "6L_frozen_deep",
+      "depth": 6,
+      "freeze_deep": true,
+      "shuffle_rewards": false,
+      "acc_1x_mean": 53.33,
+      "acc_1x_per_seed": [
+        55.62,
+        51.25,
+        53.12
+      ],
+      "top_probe_train_mean": 90.83,
+      "top_probe_heldout_mean": 48.89,
+      "top_probe_heldout_per_seed": [
+        49.17,
+        48.33,
+        49.17
+      ],
+      "avg_dW_over_W": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        3.652
+      ],
+      "elapsed_s": 77.7
+    }
+  }
+}

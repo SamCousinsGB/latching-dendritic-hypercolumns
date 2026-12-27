@@ -1,0 +1,55 @@
+{
+  "device": {
+    "name": "gfx1100",
+    "wgps": 48,
+    "lds_kib": 32
+  },
+  "sram_lds_bytes_per_wg": 10752,
+  "benchmarks": [
+    {
+      "M_parallel_streams": 16,
+      "n_episodes": 100,
+      "T": 18,
+      "elapsed_s": 0.4166,
+      "us_per_agent_step": 14.4651,
+      "agent_episodes_per_sec": 3840.7,
+      "finite_ok": true
+    },
+    {
+      "M_parallel_streams": 64,
+      "n_episodes": 100,
+      "T": 18,
+      "elapsed_s": 0.4318,
+      "us_per_agent_step": 3.7482,
+      "agent_episodes_per_sec": 14822.0,
+      "finite_ok": true
+    },
+    {
+      "M_parallel_streams": 256,
+      "n_episodes": 100,
+      "T": 18,
+      "elapsed_s": 0.585,
+      "us_per_agent_step": 1.2696,
+      "agent_episodes_per_sec": 43759.5,
+      "finite_ok": true
+    },
+    {
+      "M_parallel_streams": 1024,
+      "n_episodes": 100,
+      "T": 18,
+      "elapsed_s": 1.8025,
+      "us_per_agent_step": 0.9779,
+      "agent_episodes_per_sec": 56810.4,
+      "finite_ok": true
+    },
+    {
+      "M_parallel_streams": 2048,
+      "n_episodes": 100,
+      "T": 18,
+      "elapsed_s": 3.5964,
+      "us_per_agent_step": 0.9756,
+      "agent_episodes_per_sec": 56946.2,
+      "finite_ok": true
+    }
+  ]
+}

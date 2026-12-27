@@ -1,0 +1,6381 @@
+{
+  "n_graded": 2,
+  "seed": 4001,
+  "runs": {
+    "v21_100shifts": {
+      "model": "v2.1_dendritic_6+2",
+      "n_shifts": 100,
+      "elapsed_s": 189.8,
+      "first_quarter_ep_to_crit": 449.24,
+      "last_quarter_ep_to_crit": 449.28,
+      "first_quarter_end_acc": 91.84,
+      "last_quarter_end_acc": 92.08,
+      "overall_reach_crit_pct": 13.0,
+      "revisit_ep_to_crit": 446.83,
+      "age_matched_novel_ep_to_crit": 447.81,
+      "replay_free_savings_pct": 0.22,
+      "shifts": [
+        {
+          "shift": 0,
+          "rule_id": 0,
+          "kind": "anchor_init",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 86.25
+        },
+        {
+          "shift": 1,
+          "rule_id": 1,
+          "kind": "anchor_init",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 82.0
+        },
+        {
+          "shift": 2,
+          "rule_id": 2,
+          "kind": "anchor_init",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 89.75
+        },
+        {
+          "shift": 3,
+          "rule_id": 3,
+          "kind": "anchor_init",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 88.0
+        },
+        {
+          "shift": 4,
+          "rule_id": 4,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 93.5
+        },
+        {
+          "shift": 5,
+          "rule_id": 5,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 91.0
+        },
+        {
+          "shift": 6,
+          "rule_id": 6,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 92.25
+        },
+        {
+          "shift": 7,
+          "rule_id": 7,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 95.5
+        },
+        {
+          "shift": 8,
+          "rule_id": 8,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 94.5
+        },
+        {
+          "shift": 9,
+          "rule_id": 9,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 93.25
+        },
+        {
+          "shift": 10,
+          "rule_id": 10,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 94.5
+        },
+        {
+          "shift": 11,
+          "rule_id": 11,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 90.5
+        },
+        {
+          "shift": 12,
+          "rule_id": 12,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 92.5
+        },
+        {
+          "shift": 13,
+          "rule_id": 13,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 90.75
+        },
+        {
+          "shift": 14,
+          "rule_id": 14,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 94.25
+        },
+        {
+          "shift": 15,
+          "rule_id": 15,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 431,
+          "reached_crit": true,
+          "end_greedy_acc": 94.0
+        },
+        {
+          "shift": 16,
+          "rule_id": 16,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 92.25
+        },
+        {
+          "shift": 17,
+          "rule_id": 17,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 96.75
+        },
+        {
+          "shift": 18,
+          "rule_id": 18,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 90.75
+        },
+        {
+          "shift": 19,
+          "rule_id": 19,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 97.75
+        },
+        {
+          "shift": 20,
+          "rule_id": 20,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 90.75
+        },
+        {
+          "shift": 21,
+          "rule_id": 21,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 92.75
+        },
+        {
+          "shift": 22,
+          "rule_id": 22,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 90.0
+        },
+        {
+          "shift": 23,
+          "rule_id": 23,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 92.5
+        },
+        {
+          "shift": 24,
+          "rule_id": 24,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 90.0
+        },
+        {
+          "shift": 25,
+          "rule_id": 0,
+          "kind": "revisit",
+          "is_revisit": true,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 90.0
+        },
+        {
+          "shift": 26,
+          "rule_id": 1,
+          "kind": "revisit",
+          "is_revisit": true,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 94.0
+        },
+        {
+          "shift": 27,
+          "rule_id": 2,
+          "kind": "revisit",
+          "is_revisit": true,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 91.75
+        },
+        {
+          "shift": 28,
+          "rule_id": 3,
+          "kind": "revisit",
+          "is_revisit": true,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 93.5
+        },
+        {
+          "shift": 29,
+          "rule_id": 25,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 88.5
+        },
+        {
+          "shift": 30,
+          "rule_id": 26,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 91.25
+        },
+        {
+          "shift": 31,
+          "rule_id": 27,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 427,
+          "reached_crit": true,
+          "end_greedy_acc": 92.5
+        },
+        {
+          "shift": 32,
+          "rule_id": 28,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 423,
+          "reached_crit": true,
+          "end_greedy_acc": 94.25
+        },
+        {
+          "shift": 33,
+          "rule_id": 29,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 94.25
+        },
+        {
+          "shift": 34,
+          "rule_id": 30,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 446,
+          "reached_crit": true,
+          "end_greedy_acc": 95.75
+        },
+        {
+          "shift": 35,
+          "rule_id": 31,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 92.5
+        },
+        {
+          "shift": 36,
+          "rule_id": 32,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 91.5
+        },
+        {
+          "shift": 37,
+          "rule_id": 33,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 92.25
+        },
+        {
+          "shift": 38,
+          "rule_id": 34,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 90.0
+        },
+        {
+          "shift": 39,
+          "rule_id": 35,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 95.25
+        },
+        {
+          "shift": 40,
+          "rule_id": 36,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 93.0
+        },
+        {
+          "shift": 41,
+          "rule_id": 37,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 421,
+          "reached_crit": true,
+          "end_greedy_acc": 88.75
+        },
+        {
+          "shift": 42,
+          "rule_id": 38,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 90.0
+        },
+        {
+          "shift": 43,
+          "rule_id": 39,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 89.0
+        },
+        {
+          "shift": 44,
+          "rule_id": 40,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 447,
+          "reached_crit": true,
+          "end_greedy_acc": 90.5
+        },
+        {
+          "shift": 45,
+          "rule_id": 41,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 95.0
+        },
+        {
+          "shift": 46,
+          "rule_id": 42,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 90.75
+        },
+        {
+          "shift": 47,
+          "rule_id": 43,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 92.25
+        },
+        {
+          "shift": 48,
+          "rule_id": 44,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 92.75
+        },
+        {
+          "shift": 49,
+          "rule_id": 45,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 96.5
+        },
+        {
+          "shift": 50,
+          "rule_id": 0,
+          "kind": "revisit",
+          "is_revisit": true,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 91.5
+        },
+        {
+          "shift": 51,
+          "rule_id": 1,
+          "kind": "revisit",
+          "is_revisit": true,
+          "ep_to_crit": 423,
+          "reached_crit": true,
+          "end_greedy_acc": 93.75
+        },
+        {
+          "shift": 52,
+          "rule_id": 2,
+          "kind": "revisit",
+          "is_revisit": true,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 93.0
+        },
+        {
+          "shift": 53,
+          "rule_id": 3,
+          "kind": "revisit",
+          "is_revisit": true,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 89.75
+        },
+        {
+          "shift": 54,
+          "rule_id": 46,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 88.5
+        },
+        {
+          "shift": 55,
+          "rule_id": 47,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 93.25
+        },
+        {
+          "shift": 56,
+          "rule_id": 48,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 95.25
+        },
+        {
+          "shift": 57,
+          "rule_id": 49,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 438,
+          "reached_crit": true,
+          "end_greedy_acc": 97.0
+        },
+        {
+          "shift": 58,
+          "rule_id": 50,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 94.0
+        },
+        {
+          "shift": 59,
+          "rule_id": 51,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 92.5
+        },
+        {
+          "shift": 60,
+          "rule_id": 52,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 93.25
+        },
+        {
+          "shift": 61,
+          "rule_id": 53,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 434,
+          "reached_crit": true,
+          "end_greedy_acc": 90.75
+        },
+        {
+          "shift": 62,
+          "rule_id": 54,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 89.5
+        },
+        {
+          "shift": 63,
+          "rule_id": 55,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 91.0
+        },
+        {
+          "shift": 64,
+          "rule_id": 56,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 93.5
+        },
+        {
+          "shift": 65,
+          "rule_id": 57,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 92.5
+        },
+        {
+          "shift": 66,
+          "rule_id": 58,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 94.5
+        },
+        {
+          "shift": 67,
+          "rule_id": 59,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 433,
+          "reached_crit": true,
+          "end_greedy_acc": 92.25
+        },
+        {
+          "shift": 68,
+          "rule_id": 60,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 92.5
+        },
+        {
+          "shift": 69,
+          "rule_id": 61,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 89.25
+        },
+        {
+          "shift": 70,
+          "rule_id": 62,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 92.5
+        },
+        {
+          "shift": 71,
+          "rule_id": 63,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 91.25
+        },
+        {
+          "shift": 72,
+          "rule_id": 64,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 92.0
+        },
+        {
+          "shift": 73,
+          "rule_id": 65,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 95.0
+        },
+        {
+          "shift": 74,
+          "rule_id": 66,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": true,
+          "end_greedy_acc": 93.5
+        },
+        {
+          "shift": 75,
+          "rule_id": 0,
+          "kind": "revisit",
+          "is_revisit": true,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 92.25
+        },
+        {
+          "shift": 76,
+          "rule_id": 1,
+          "kind": "revisit",
+          "is_revisit": true,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 86.25
+        },
+        {
+          "shift": 77,
+          "rule_id": 2,
+          "kind": "revisit",
+          "is_revisit": true,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 94.75
+        },
+        {
+          "shift": 78,
+          "rule_id": 3,
+          "kind": "revisit",
+          "is_revisit": true,
+          "ep_to_crit": 439,
+          "reached_crit": true,
+          "end_greedy_acc": 90.25
+        },
+        {
+          "shift": 79,
+          "rule_id": 67,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 90.5
+        },
+        {
+          "shift": 80,
+          "rule_id": 68,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 93.25
+        },
+        {
+          "shift": 81,
+          "rule_id": 69,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 94.25
+        },
+        {
+          "shift": 82,
+          "rule_id": 70,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 91.75
+        },
+        {
+          "shift": 83,
+          "rule_id": 71,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 91.25
+        },
+        {
+          "shift": 84,
+          "rule_id": 72,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 95.25
+        },
+        {
+          "shift": 85,
+          "rule_id": 73,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 90.25
+        },
+        {
+          "shift": 86,
+          "rule_id": 74,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 92.5
+        },
+        {
+          "shift": 87,
+          "rule_id": 75,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 94.75
+        },
+        {
+          "shift": 88,
+          "rule_id": 76,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 89.25
+        },
+        {
+          "shift": 89,
+          "rule_id": 77,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 94.0
+        },
+        {
+          "shift": 90,
+          "rule_id": 78,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 91.5
+        },
+        {
+          "shift": 91,
+          "rule_id": 79,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 90.0
+        },
+        {
+          "shift": 92,
+          "rule_id": 80,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 93.25
+        },
+        {
+          "shift": 93,
+          "rule_id": 81,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 93.0
+        },
+        {
+          "shift": 94,
+          "rule_id": 82,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 443,
+          "reached_crit": true,
+          "end_greedy_acc": 96.25
+        },
+        {
+          "shift": 95,
+          "rule_id": 83,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 94.25
+        },
+        {
+          "shift": 96,
+          "rule_id": 84,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 90.5
+        },
+        {
+          "shift": 97,
+          "rule_id": 85,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 87.75
+        },
+        {
+          "shift": 98,
+          "rule_id": 86,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 94.25
+        },
+        {
+          "shift": 99,
+          "rule_id": 87,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 90.75
+        }
+      ]
+    },
+    "gru_26k_bptt_100shifts": {
+      "model": "gru_26k_bptt_ce",
+      "n_shifts": 100,
+      "elapsed_s": 151.2,
+      "first_quarter_ep_to_crit": 450.0,
+      "last_quarter_ep_to_crit": 450.0,
+      "first_quarter_end_acc": 50.12,
+      "last_quarter_end_acc": 50.57,
+      "overall_reach_crit_pct": 0.0,
+      "revisit_ep_to_crit": 450.0,
+      "age_matched_novel_ep_to_crit": 450.0,
+      "replay_free_savings_pct": 0.0,
+      "shifts": [
+        {
+          "shift": 0,
+          "rule_id": 0,
+          "kind": "anchor_init",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 50.31
+        },
+        {
+          "shift": 1,
+          "rule_id": 1,
+          "kind": "anchor_init",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 48.54
+        },
+        {
+          "shift": 2,
+          "rule_id": 2,
+          "kind": "anchor_init",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 50.31
+        },
+        {
+          "shift": 3,
+          "rule_id": 3,
+          "kind": "anchor_init",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 51.15
+        },
+        {
+          "shift": 4,
+          "rule_id": 4,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 48.65
+        },
+        {
+          "shift": 5,
+          "rule_id": 5,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 50.83
+        },
+        {
+          "shift": 6,
+          "rule_id": 6,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 48.96
+        },
+        {
+          "shift": 7,
+          "rule_id": 7,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 51.67
+        },
+        {
+          "shift": 8,
+          "rule_id": 8,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 49.69
+        },
+        {
+          "shift": 9,
+          "rule_id": 9,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 48.75
+        },
+        {
+          "shift": 10,
+          "rule_id": 10,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 51.46
+        },
+        {
+          "shift": 11,
+          "rule_id": 11,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 54.06
+        },
+        {
+          "shift": 12,
+          "rule_id": 12,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 49.17
+        },
+        {
+          "shift": 13,
+          "rule_id": 13,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 46.77
+        },
+        {
+          "shift": 14,
+          "rule_id": 14,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 52.6
+        },
+        {
+          "shift": 15,
+          "rule_id": 15,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 49.79
+        },
+        {
+          "shift": 16,
+          "rule_id": 16,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 49.27
+        },
+        {
+          "shift": 17,
+          "rule_id": 17,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 51.46
+        },
+        {
+          "shift": 18,
+          "rule_id": 18,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 50.42
+        },
+        {
+          "shift": 19,
+          "rule_id": 19,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 47.4
+        },
+        {
+          "shift": 20,
+          "rule_id": 20,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 49.58
+        },
+        {
+          "shift": 21,
+          "rule_id": 21,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 49.69
+        },
+        {
+          "shift": 22,
+          "rule_id": 22,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 50.83
+        },
+        {
+          "shift": 23,
+          "rule_id": 23,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 51.46
+        },
+        {
+          "shift": 24,
+          "rule_id": 24,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 50.1
+        },
+        {
+          "shift": 25,
+          "rule_id": 0,
+          "kind": "revisit",
+          "is_revisit": true,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 47.08
+        },
+        {
+          "shift": 26,
+          "rule_id": 1,
+          "kind": "revisit",
+          "is_revisit": true,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 51.46
+        },
+        {
+          "shift": 27,
+          "rule_id": 2,
+          "kind": "revisit",
+          "is_revisit": true,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 50.42
+        },
+        {
+          "shift": 28,
+          "rule_id": 3,
+          "kind": "revisit",
+          "is_revisit": true,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 49.38
+        },
+        {
+          "shift": 29,
+          "rule_id": 25,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 50.83
+        },
+        {
+          "shift": 30,
+          "rule_id": 26,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 50.83
+        },
+        {
+          "shift": 31,
+          "rule_id": 27,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 49.69
+        },
+        {
+          "shift": 32,
+          "rule_id": 28,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 50.0
+        },
+        {
+          "shift": 33,
+          "rule_id": 29,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 51.15
+        },
+        {
+          "shift": 34,
+          "rule_id": 30,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 50.42
+        },
+        {
+          "shift": 35,
+          "rule_id": 31,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 51.04
+        },
+        {
+          "shift": 36,
+          "rule_id": 32,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 50.83
+        },
+        {
+          "shift": 37,
+          "rule_id": 33,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 50.52
+        },
+        {
+          "shift": 38,
+          "rule_id": 34,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 50.21
+        },
+        {
+          "shift": 39,
+          "rule_id": 35,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 50.21
+        },
+        {
+          "shift": 40,
+          "rule_id": 36,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 48.65
+        },
+        {
+          "shift": 41,
+          "rule_id": 37,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 49.69
+        },
+        {
+          "shift": 42,
+          "rule_id": 38,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 48.23
+        },
+        {
+          "shift": 43,
+          "rule_id": 39,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 48.85
+        },
+        {
+          "shift": 44,
+          "rule_id": 40,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 51.15
+        },
+        {
+          "shift": 45,
+          "rule_id": 41,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 51.56
+        },
+        {
+          "shift": 46,
+          "rule_id": 42,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 52.92
+        },
+        {
+          "shift": 47,
+          "rule_id": 43,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 51.46
+        },
+        {
+          "shift": 48,
+          "rule_id": 44,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 50.52
+        },
+        {
+          "shift": 49,
+          "rule_id": 45,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 50.62
+        },
+        {
+          "shift": 50,
+          "rule_id": 0,
+          "kind": "revisit",
+          "is_revisit": true,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 48.44
+        },
+        {
+          "shift": 51,
+          "rule_id": 1,
+          "kind": "revisit",
+          "is_revisit": true,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 50.1
+        },
+        {
+          "shift": 52,
+          "rule_id": 2,
+          "kind": "revisit",
+          "is_revisit": true,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 50.62
+        },
+        {
+          "shift": 53,
+          "rule_id": 3,
+          "kind": "revisit",
+          "is_revisit": true,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 50.0
+        },
+        {
+          "shift": 54,
+          "rule_id": 46,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 50.1
+        },
+        {
+          "shift": 55,
+          "rule_id": 47,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 51.56
+        },
+        {
+          "shift": 56,
+          "rule_id": 48,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 49.9
+        },
+        {
+          "shift": 57,
+          "rule_id": 49,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 48.54
+        },
+        {
+          "shift": 58,
+          "rule_id": 50,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 52.29
+        },
+        {
+          "shift": 59,
+          "rule_id": 51,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 47.6
+        },
+        {
+          "shift": 60,
+          "rule_id": 52,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 49.69
+        },
+        {
+          "shift": 61,
+          "rule_id": 53,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 51.04
+        },
+        {
+          "shift": 62,
+          "rule_id": 54,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 52.6
+        },
+        {
+          "shift": 63,
+          "rule_id": 55,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 49.37
+        },
+        {
+          "shift": 64,
+          "rule_id": 56,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 49.79
+        },
+        {
+          "shift": 65,
+          "rule_id": 57,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 51.35
+        },
+        {
+          "shift": 66,
+          "rule_id": 58,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 50.63
+        },
+        {
+          "shift": 67,
+          "rule_id": 59,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 48.33
+        },
+        {
+          "shift": 68,
+          "rule_id": 60,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 52.4
+        },
+        {
+          "shift": 69,
+          "rule_id": 61,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 50.94
+        },
+        {
+          "shift": 70,
+          "rule_id": 62,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 51.77
+        },
+        {
+          "shift": 71,
+          "rule_id": 63,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 53.33
+        },
+        {
+          "shift": 72,
+          "rule_id": 64,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 48.85
+        },
+        {
+          "shift": 73,
+          "rule_id": 65,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 50.31
+        },
+        {
+          "shift": 74,
+          "rule_id": 66,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 49.06
+        },
+        {
+          "shift": 75,
+          "rule_id": 0,
+          "kind": "revisit",
+          "is_revisit": true,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 48.12
+        },
+        {
+          "shift": 76,
+          "rule_id": 1,
+          "kind": "revisit",
+          "is_revisit": true,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 50.94
+        },
+        {
+          "shift": 77,
+          "rule_id": 2,
+          "kind": "revisit",
+          "is_revisit": true,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 51.35
+        },
+        {
+          "shift": 78,
+          "rule_id": 3,
+          "kind": "revisit",
+          "is_revisit": true,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 53.33
+        },
+        {
+          "shift": 79,
+          "rule_id": 67,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 51.35
+        },
+        {
+          "shift": 80,
+          "rule_id": 68,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 51.35
+        },
+        {
+          "shift": 81,
+          "rule_id": 69,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 53.13
+        },
+        {
+          "shift": 82,
+          "rule_id": 70,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 50.62
+        },
+        {
+          "shift": 83,
+          "rule_id": 71,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 46.46
+        },
+        {
+          "shift": 84,
+          "rule_id": 72,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 52.71
+        },
+        {
+          "shift": 85,
+          "rule_id": 73,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 53.96
+        },
+        {
+          "shift": 86,
+          "rule_id": 74,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 50.83
+        },
+        {
+          "shift": 87,
+          "rule_id": 75,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 48.75
+        },
+        {
+          "shift": 88,
+          "rule_id": 76,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 49.17
+        },
+        {
+          "shift": 89,
+          "rule_id": 77,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 50.21
+        },
+        {
+          "shift": 90,
+          "rule_id": 78,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 49.79
+        },
+        {
+          "shift": 91,
+          "rule_id": 79,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 48.02
+        },
+        {
+          "shift": 92,
+          "rule_id": 80,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 51.77
+        },
+        {
+          "shift": 93,
+          "rule_id": 81,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 51.35
+        },
+        {
+          "shift": 94,
+          "rule_id": 82,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 52.81
+        },
+        {
+          "shift": 95,
+          "rule_id": 83,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 50.83
+        },
+        {
+          "shift": 96,
+          "rule_id": 84,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 48.02
+        },
+        {
+          "shift": 97,
+          "rule_id": 85,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 49.06
+        },
+        {
+          "shift": 98,
+          "rule_id": 86,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 51.46
+        },
+        {
+          "shift": 99,
+          "rule_id": 87,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 48.96
+        }
+      ]
+    },
+    "gru_26k_cbp_100shifts": {
+      "model": "gru_26k_cbp_ce",
+      "n_shifts": 100,
+      "elapsed_s": 155.6,
+      "first_quarter_ep_to_crit": 329.56,
+      "last_quarter_ep_to_crit": 433.88,
+      "first_quarter_end_acc": 80.74,
+      "last_quarter_end_acc": 63.2,
+      "overall_reach_crit_pct": 31.0,
+      "revisit_ep_to_crit": 394.92,
+      "age_matched_novel_ep_to_crit": 422.29,
+      "replay_free_savings_pct": 6.48,
+      "shifts": [
+        {
+          "shift": 0,
+          "rule_id": 0,
+          "kind": "anchor_init",
+          "is_revisit": false,
+          "ep_to_crit": 434,
+          "reached_crit": true,
+          "end_greedy_acc": 97.6
+        },
+        {
+          "shift": 1,
+          "rule_id": 1,
+          "kind": "anchor_init",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 49.58
+        },
+        {
+          "shift": 2,
+          "rule_id": 2,
+          "kind": "anchor_init",
+          "is_revisit": false,
+          "ep_to_crit": 116,
+          "reached_crit": true,
+          "end_greedy_acc": 98.33
+        },
+        {
+          "shift": 3,
+          "rule_id": 3,
+          "kind": "anchor_init",
+          "is_revisit": false,
+          "ep_to_crit": 365,
+          "reached_crit": true,
+          "end_greedy_acc": 100.0
+        },
+        {
+          "shift": 4,
+          "rule_id": 4,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 122,
+          "reached_crit": true,
+          "end_greedy_acc": 99.9
+        },
+        {
+          "shift": 5,
+          "rule_id": 5,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 180,
+          "reached_crit": true,
+          "end_greedy_acc": 100.0
+        },
+        {
+          "shift": 6,
+          "rule_id": 6,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 122,
+          "reached_crit": true,
+          "end_greedy_acc": 99.9
+        },
+        {
+          "shift": 7,
+          "rule_id": 7,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 209,
+          "reached_crit": true,
+          "end_greedy_acc": 100.0
+        },
+        {
+          "shift": 8,
+          "rule_id": 8,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 260,
+          "reached_crit": true,
+          "end_greedy_acc": 100.0
+        },
+        {
+          "shift": 9,
+          "rule_id": 9,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 298,
+          "reached_crit": true,
+          "end_greedy_acc": 99.9
+        },
+        {
+          "shift": 10,
+          "rule_id": 10,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 51.98
+        },
+        {
+          "shift": 11,
+          "rule_id": 11,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 247,
+          "reached_crit": true,
+          "end_greedy_acc": 100.0
+        },
+        {
+          "shift": 12,
+          "rule_id": 12,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 298,
+          "reached_crit": true,
+          "end_greedy_acc": 100.0
+        },
+        {
+          "shift": 13,
+          "rule_id": 13,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 49.27
+        },
+        {
+          "shift": 14,
+          "rule_id": 14,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 50.0
+        },
+        {
+          "shift": 15,
+          "rule_id": 15,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 52.08
+        },
+        {
+          "shift": 16,
+          "rule_id": 16,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 48.23
+        },
+        {
+          "shift": 17,
+          "rule_id": 17,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 50.62
+        },
+        {
+          "shift": 18,
+          "rule_id": 18,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 60.62
+        },
+        {
+          "shift": 19,
+          "rule_id": 19,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 272,
+          "reached_crit": true,
+          "end_greedy_acc": 100.0
+        },
+        {
+          "shift": 20,
+          "rule_id": 20,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 62.5
+        },
+        {
+          "shift": 21,
+          "rule_id": 21,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 267,
+          "reached_crit": true,
+          "end_greedy_acc": 100.0
+        },
+        {
+          "shift": 22,
+          "rule_id": 22,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 372,
+          "reached_crit": true,
+          "end_greedy_acc": 99.58
+        },
+        {
+          "shift": 23,
+          "rule_id": 23,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 177,
+          "reached_crit": true,
+          "end_greedy_acc": 100.0
+        },
+        {
+          "shift": 24,
+          "rule_id": 24,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 48.33
+        },
+        {
+          "shift": 25,
+          "rule_id": 0,
+          "kind": "revisit",
+          "is_revisit": true,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 50.1
+        },
+        {
+          "shift": 26,
+          "rule_id": 1,
+          "kind": "revisit",
+          "is_revisit": true,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 50.0
+        },
+        {
+          "shift": 27,
+          "rule_id": 2,
+          "kind": "revisit",
+          "is_revisit": true,
+          "ep_to_crit": 71,
+          "reached_crit": true,
+          "end_greedy_acc": 100.0
+        },
+        {
+          "shift": 28,
+          "rule_id": 3,
+          "kind": "revisit",
+          "is_revisit": true,
+          "ep_to_crit": 346,
+          "reached_crit": true,
+          "end_greedy_acc": 100.0
+        },
+        {
+          "shift": 29,
+          "rule_id": 25,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 49.58
+        },
+        {
+          "shift": 30,
+          "rule_id": 26,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 404,
+          "reached_crit": true,
+          "end_greedy_acc": 98.54
+        },
+        {
+          "shift": 31,
+          "rule_id": 27,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 49.06
+        },
+        {
+          "shift": 32,
+          "rule_id": 28,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 68.96
+        },
+        {
+          "shift": 33,
+          "rule_id": 29,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 48.44
+        },
+        {
+          "shift": 34,
+          "rule_id": 30,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 274,
+          "reached_crit": true,
+          "end_greedy_acc": 100.0
+        },
+        {
+          "shift": 35,
+          "rule_id": 31,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 188,
+          "reached_crit": true,
+          "end_greedy_acc": 99.27
+        },
+        {
+          "shift": 36,
+          "rule_id": 32,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 387,
+          "reached_crit": true,
+          "end_greedy_acc": 98.75
+        },
+        {
+          "shift": 37,
+          "rule_id": 33,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 261,
+          "reached_crit": true,
+          "end_greedy_acc": 100.0
+        },
+        {
+          "shift": 38,
+          "rule_id": 34,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 52.5
+        },
+        {
+          "shift": 39,
+          "rule_id": 35,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 444,
+          "reached_crit": true,
+          "end_greedy_acc": 85.0
+        },
+        {
+          "shift": 40,
+          "rule_id": 36,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 51.35
+        },
+        {
+          "shift": 41,
+          "rule_id": 37,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 68.23
+        },
+        {
+          "shift": 42,
+          "rule_id": 38,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 52.71
+        },
+        {
+          "shift": 43,
+          "rule_id": 39,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 280,
+          "reached_crit": true,
+          "end_greedy_acc": 100.0
+        },
+        {
+          "shift": 44,
+          "rule_id": 40,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 64.9
+        },
+        {
+          "shift": 45,
+          "rule_id": 41,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 249,
+          "reached_crit": true,
+          "end_greedy_acc": 100.0
+        },
+        {
+          "shift": 46,
+          "rule_id": 42,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 48.12
+        },
+        {
+          "shift": 47,
+          "rule_id": 43,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 50.83
+        },
+        {
+          "shift": 48,
+          "rule_id": 44,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 215,
+          "reached_crit": true,
+          "end_greedy_acc": 100.0
+        },
+        {
+          "shift": 49,
+          "rule_id": 45,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 52.08
+        },
+        {
+          "shift": 50,
+          "rule_id": 0,
+          "kind": "revisit",
+          "is_revisit": true,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 50.0
+        },
+        {
+          "shift": 51,
+          "rule_id": 1,
+          "kind": "revisit",
+          "is_revisit": true,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 47.92
+        },
+        {
+          "shift": 52,
+          "rule_id": 2,
+          "kind": "revisit",
+          "is_revisit": true,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 47.19
+        },
+        {
+          "shift": 53,
+          "rule_id": 3,
+          "kind": "revisit",
+          "is_revisit": true,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 48.75
+        },
+        {
+          "shift": 54,
+          "rule_id": 46,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 50.0
+        },
+        {
+          "shift": 55,
+          "rule_id": 47,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 50.1
+        },
+        {
+          "shift": 56,
+          "rule_id": 48,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 51.67
+        },
+        {
+          "shift": 57,
+          "rule_id": 49,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 51.77
+        },
+        {
+          "shift": 58,
+          "rule_id": 50,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 49.9
+        },
+        {
+          "shift": 59,
+          "rule_id": 51,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 48.12
+        },
+        {
+          "shift": 60,
+          "rule_id": 52,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 52.71
+        },
+        {
+          "shift": 61,
+          "rule_id": 53,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 47.71
+        },
+        {
+          "shift": 62,
+          "rule_id": 54,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 51.88
+        },
+        {
+          "shift": 63,
+          "rule_id": 55,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 51.56
+        },
+        {
+          "shift": 64,
+          "rule_id": 56,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 48.96
+        },
+        {
+          "shift": 65,
+          "rule_id": 57,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 52.92
+        },
+        {
+          "shift": 66,
+          "rule_id": 58,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 56.04
+        },
+        {
+          "shift": 67,
+          "rule_id": 59,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 277,
+          "reached_crit": true,
+          "end_greedy_acc": 100.0
+        },
+        {
+          "shift": 68,
+          "rule_id": 60,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 51.15
+        },
+        {
+          "shift": 69,
+          "rule_id": 61,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 50.0
+        },
+        {
+          "shift": 70,
+          "rule_id": 62,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 49.69
+        },
+        {
+          "shift": 71,
+          "rule_id": 63,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 51.04
+        },
+        {
+          "shift": 72,
+          "rule_id": 64,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 49.58
+        },
+        {
+          "shift": 73,
+          "rule_id": 65,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 52.5
+        },
+        {
+          "shift": 74,
+          "rule_id": 66,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 51.04
+        },
+        {
+          "shift": 75,
+          "rule_id": 0,
+          "kind": "revisit",
+          "is_revisit": true,
+          "ep_to_crit": 272,
+          "reached_crit": true,
+          "end_greedy_acc": 100.0
+        },
+        {
+          "shift": 76,
+          "rule_id": 1,
+          "kind": "revisit",
+          "is_revisit": true,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 49.38
+        },
+        {
+          "shift": 77,
+          "rule_id": 2,
+          "kind": "revisit",
+          "is_revisit": true,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 50.62
+        },
+        {
+          "shift": 78,
+          "rule_id": 3,
+          "kind": "revisit",
+          "is_revisit": true,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 48.33
+        },
+        {
+          "shift": 79,
+          "rule_id": 67,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 49.48
+        },
+        {
+          "shift": 80,
+          "rule_id": 68,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 48.44
+        },
+        {
+          "shift": 81,
+          "rule_id": 69,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 51.56
+        },
+        {
+          "shift": 82,
+          "rule_id": 70,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 75.52
+        },
+        {
+          "shift": 83,
+          "rule_id": 71,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 50.42
+        },
+        {
+          "shift": 84,
+          "rule_id": 72,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 57.71
+        },
+        {
+          "shift": 85,
+          "rule_id": 73,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 52.4
+        },
+        {
+          "shift": 86,
+          "rule_id": 74,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 50.42
+        },
+        {
+          "shift": 87,
+          "rule_id": 75,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 50.52
+        },
+        {
+          "shift": 88,
+          "rule_id": 76,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 49.06
+        },
+        {
+          "shift": 89,
+          "rule_id": 77,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 315,
+          "reached_crit": true,
+          "end_greedy_acc": 100.0
+        },
+        {
+          "shift": 90,
+          "rule_id": 78,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 50.42
+        },
+        {
+          "shift": 91,
+          "rule_id": 79,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 82.81
+        },
+        {
+          "shift": 92,
+          "rule_id": 80,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 50.31
+        },
+        {
+          "shift": 93,
+          "rule_id": 81,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 61.98
+        },
+        {
+          "shift": 94,
+          "rule_id": 82,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 412,
+          "reached_crit": true,
+          "end_greedy_acc": 99.48
+        },
+        {
+          "shift": 95,
+          "rule_id": 83,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 51.35
+        },
+        {
+          "shift": 96,
+          "rule_id": 84,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 76.25
+        },
+        {
+          "shift": 97,
+          "rule_id": 85,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 50.42
+        },
+        {
+          "shift": 98,
+          "rule_id": 86,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 398,
+          "reached_crit": true,
+          "end_greedy_acc": 99.79
+        },
+        {
+          "shift": 99,
+          "rule_id": 87,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 73.23
+        }
+      ]
+    },
+    "ppo_gru_26k_cont_100shifts": {
+      "model": "ppo_gru_26k_continuous",
+      "n_shifts": 100,
+      "elapsed_s": 569.1,
+      "first_quarter_ep_to_crit": 396.96,
+      "last_quarter_ep_to_crit": 450.0,
+      "first_quarter_end_acc": 58.89,
+      "last_quarter_end_acc": 49.75,
+      "overall_reach_crit_pct": 4.0,
+      "revisit_ep_to_crit": 450.0,
+      "age_matched_novel_ep_to_crit": 450.0,
+      "replay_free_savings_pct": 0.0,
+      "shifts": [
+        {
+          "shift": 0,
+          "rule_id": 0,
+          "kind": "anchor_init",
+          "is_revisit": false,
+          "ep_to_crit": 124,
+          "reached_crit": true,
+          "end_greedy_acc": 100.0
+        },
+        {
+          "shift": 1,
+          "rule_id": 1,
+          "kind": "anchor_init",
+          "is_revisit": false,
+          "ep_to_crit": 105,
+          "reached_crit": true,
+          "end_greedy_acc": 99.9
+        },
+        {
+          "shift": 2,
+          "rule_id": 2,
+          "kind": "anchor_init",
+          "is_revisit": false,
+          "ep_to_crit": 76,
+          "reached_crit": true,
+          "end_greedy_acc": 99.79
+        },
+        {
+          "shift": 3,
+          "rule_id": 3,
+          "kind": "anchor_init",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 52.92
+        },
+        {
+          "shift": 4,
+          "rule_id": 4,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 169,
+          "reached_crit": true,
+          "end_greedy_acc": 99.17
+        },
+        {
+          "shift": 5,
+          "rule_id": 5,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 49.17
+        },
+        {
+          "shift": 6,
+          "rule_id": 6,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 50.83
+        },
+        {
+          "shift": 7,
+          "rule_id": 7,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 50.83
+        },
+        {
+          "shift": 8,
+          "rule_id": 8,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 52.92
+        },
+        {
+          "shift": 9,
+          "rule_id": 9,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 53.13
+        },
+        {
+          "shift": 10,
+          "rule_id": 10,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 52.08
+        },
+        {
+          "shift": 11,
+          "rule_id": 11,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 56.67
+        },
+        {
+          "shift": 12,
+          "rule_id": 12,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 50.0
+        },
+        {
+          "shift": 13,
+          "rule_id": 13,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 51.88
+        },
+        {
+          "shift": 14,
+          "rule_id": 14,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 50.21
+        },
+        {
+          "shift": 15,
+          "rule_id": 15,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 51.35
+        },
+        {
+          "shift": 16,
+          "rule_id": 16,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 50.21
+        },
+        {
+          "shift": 17,
+          "rule_id": 17,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 50.21
+        },
+        {
+          "shift": 18,
+          "rule_id": 18,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 49.69
+        },
+        {
+          "shift": 19,
+          "rule_id": 19,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 53.85
+        },
+        {
+          "shift": 20,
+          "rule_id": 20,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 48.54
+        },
+        {
+          "shift": 21,
+          "rule_id": 21,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 47.71
+        },
+        {
+          "shift": 22,
+          "rule_id": 22,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 52.19
+        },
+        {
+          "shift": 23,
+          "rule_id": 23,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 50.52
+        },
+        {
+          "shift": 24,
+          "rule_id": 24,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 48.54
+        },
+        {
+          "shift": 25,
+          "rule_id": 0,
+          "kind": "revisit",
+          "is_revisit": true,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 47.6
+        },
+        {
+          "shift": 26,
+          "rule_id": 1,
+          "kind": "revisit",
+          "is_revisit": true,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 51.87
+        },
+        {
+          "shift": 27,
+          "rule_id": 2,
+          "kind": "revisit",
+          "is_revisit": true,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 50.31
+        },
+        {
+          "shift": 28,
+          "rule_id": 3,
+          "kind": "revisit",
+          "is_revisit": true,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 52.4
+        },
+        {
+          "shift": 29,
+          "rule_id": 25,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 48.23
+        },
+        {
+          "shift": 30,
+          "rule_id": 26,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 50.31
+        },
+        {
+          "shift": 31,
+          "rule_id": 27,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 45.31
+        },
+        {
+          "shift": 32,
+          "rule_id": 28,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 52.08
+        },
+        {
+          "shift": 33,
+          "rule_id": 29,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 48.96
+        },
+        {
+          "shift": 34,
+          "rule_id": 30,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 49.79
+        },
+        {
+          "shift": 35,
+          "rule_id": 31,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 48.75
+        },
+        {
+          "shift": 36,
+          "rule_id": 32,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 50.94
+        },
+        {
+          "shift": 37,
+          "rule_id": 33,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 46.67
+        },
+        {
+          "shift": 38,
+          "rule_id": 34,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 50.73
+        },
+        {
+          "shift": 39,
+          "rule_id": 35,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 48.44
+        },
+        {
+          "shift": 40,
+          "rule_id": 36,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 48.12
+        },
+        {
+          "shift": 41,
+          "rule_id": 37,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 48.54
+        },
+        {
+          "shift": 42,
+          "rule_id": 38,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 50.52
+        },
+        {
+          "shift": 43,
+          "rule_id": 39,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 52.81
+        },
+        {
+          "shift": 44,
+          "rule_id": 40,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 47.4
+        },
+        {
+          "shift": 45,
+          "rule_id": 41,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 47.81
+        },
+        {
+          "shift": 46,
+          "rule_id": 42,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 49.58
+        },
+        {
+          "shift": 47,
+          "rule_id": 43,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 48.02
+        },
+        {
+          "shift": 48,
+          "rule_id": 44,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 51.46
+        },
+        {
+          "shift": 49,
+          "rule_id": 45,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 48.85
+        },
+        {
+          "shift": 50,
+          "rule_id": 0,
+          "kind": "revisit",
+          "is_revisit": true,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 48.65
+        },
+        {
+          "shift": 51,
+          "rule_id": 1,
+          "kind": "revisit",
+          "is_revisit": true,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 53.96
+        },
+        {
+          "shift": 52,
+          "rule_id": 2,
+          "kind": "revisit",
+          "is_revisit": true,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 47.5
+        },
+        {
+          "shift": 53,
+          "rule_id": 3,
+          "kind": "revisit",
+          "is_revisit": true,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 49.37
+        },
+        {
+          "shift": 54,
+          "rule_id": 46,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 48.54
+        },
+        {
+          "shift": 55,
+          "rule_id": 47,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 48.23
+        },
+        {
+          "shift": 56,
+          "rule_id": 48,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 50.94
+        },
+        {
+          "shift": 57,
+          "rule_id": 49,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 52.92
+        },
+        {
+          "shift": 58,
+          "rule_id": 50,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 49.48
+        },
+        {
+          "shift": 59,
+          "rule_id": 51,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 48.44
+        },
+        {
+          "shift": 60,
+          "rule_id": 52,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 49.06
+        },
+        {
+          "shift": 61,
+          "rule_id": 53,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 48.85
+        },
+        {
+          "shift": 62,
+          "rule_id": 54,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 49.79
+        },
+        {
+          "shift": 63,
+          "rule_id": 55,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 52.4
+        },
+        {
+          "shift": 64,
+          "rule_id": 56,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 50.94
+        },
+        {
+          "shift": 65,
+          "rule_id": 57,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 51.04
+        },
+        {
+          "shift": 66,
+          "rule_id": 58,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 48.44
+        },
+        {
+          "shift": 67,
+          "rule_id": 59,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 49.79
+        },
+        {
+          "shift": 68,
+          "rule_id": 60,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 47.92
+        },
+        {
+          "shift": 69,
+          "rule_id": 61,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 48.85
+        },
+        {
+          "shift": 70,
+          "rule_id": 62,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 50.62
+        },
+        {
+          "shift": 71,
+          "rule_id": 63,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 49.06
+        },
+        {
+          "shift": 72,
+          "rule_id": 64,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 50.21
+        },
+        {
+          "shift": 73,
+          "rule_id": 65,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 51.67
+        },
+        {
+          "shift": 74,
+          "rule_id": 66,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 49.38
+        },
+        {
+          "shift": 75,
+          "rule_id": 0,
+          "kind": "revisit",
+          "is_revisit": true,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 50.21
+        },
+        {
+          "shift": 76,
+          "rule_id": 1,
+          "kind": "revisit",
+          "is_revisit": true,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 50.31
+        },
+        {
+          "shift": 77,
+          "rule_id": 2,
+          "kind": "revisit",
+          "is_revisit": true,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 51.04
+        },
+        {
+          "shift": 78,
+          "rule_id": 3,
+          "kind": "revisit",
+          "is_revisit": true,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 52.19
+        },
+        {
+          "shift": 79,
+          "rule_id": 67,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 49.27
+        },
+        {
+          "shift": 80,
+          "rule_id": 68,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 49.17
+        },
+        {
+          "shift": 81,
+          "rule_id": 69,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 49.69
+        },
+        {
+          "shift": 82,
+          "rule_id": 70,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 47.6
+        },
+        {
+          "shift": 83,
+          "rule_id": 71,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 48.44
+        },
+        {
+          "shift": 84,
+          "rule_id": 72,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 50.0
+        },
+        {
+          "shift": 85,
+          "rule_id": 73,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 51.25
+        },
+        {
+          "shift": 86,
+          "rule_id": 74,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 50.1
+        },
+        {
+          "shift": 87,
+          "rule_id": 75,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 49.69
+        },
+        {
+          "shift": 88,
+          "rule_id": 76,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 50.42
+        },
+        {
+          "shift": 89,
+          "rule_id": 77,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 48.33
+        },
+        {
+          "shift": 90,
+          "rule_id": 78,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 50.1
+        },
+        {
+          "shift": 91,
+          "rule_id": 79,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 44.79
+        },
+        {
+          "shift": 92,
+          "rule_id": 80,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 51.67
+        },
+        {
+          "shift": 93,
+          "rule_id": 81,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 48.54
+        },
+        {
+          "shift": 94,
+          "rule_id": 82,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 52.6
+        },
+        {
+          "shift": 95,
+          "rule_id": 83,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 51.67
+        },
+        {
+          "shift": 96,
+          "rule_id": 84,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 50.62
+        },
+        {
+          "shift": 97,
+          "rule_id": 85,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 48.23
+        },
+        {
+          "shift": 98,
+          "rule_id": 86,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 47.81
+        },
+        {
+          "shift": 99,
+          "rule_id": 87,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 50.1
+        }
+      ]
+    },
+    "v21_300shifts_endurance": {
+      "model": "v2.1_dendritic_6+2",
+      "n_shifts": 300,
+      "elapsed_s": 569.9,
+      "first_quarter_ep_to_crit": 447.91,
+      "last_quarter_ep_to_crit": 448.53,
+      "first_quarter_end_acc": 92.18,
+      "last_quarter_end_acc": 92.17,
+      "overall_reach_crit_pct": 10.0,
+      "revisit_ep_to_crit": 447.16,
+      "age_matched_novel_ep_to_crit": 448.65,
+      "replay_free_savings_pct": 0.33,
+      "shifts": [
+        {
+          "shift": 0,
+          "rule_id": 0,
+          "kind": "anchor_init",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 83.25
+        },
+        {
+          "shift": 1,
+          "rule_id": 1,
+          "kind": "anchor_init",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 92.0
+        },
+        {
+          "shift": 2,
+          "rule_id": 2,
+          "kind": "anchor_init",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 82.0
+        },
+        {
+          "shift": 3,
+          "rule_id": 3,
+          "kind": "anchor_init",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 86.75
+        },
+        {
+          "shift": 4,
+          "rule_id": 4,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 90.25
+        },
+        {
+          "shift": 5,
+          "rule_id": 5,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 89.0
+        },
+        {
+          "shift": 6,
+          "rule_id": 6,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 90.0
+        },
+        {
+          "shift": 7,
+          "rule_id": 7,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 91.0
+        },
+        {
+          "shift": 8,
+          "rule_id": 8,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 92.0
+        },
+        {
+          "shift": 9,
+          "rule_id": 9,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 95.75
+        },
+        {
+          "shift": 10,
+          "rule_id": 10,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 95.5
+        },
+        {
+          "shift": 11,
+          "rule_id": 11,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 91.75
+        },
+        {
+          "shift": 12,
+          "rule_id": 12,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 89.25
+        },
+        {
+          "shift": 13,
+          "rule_id": 13,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 94.75
+        },
+        {
+          "shift": 14,
+          "rule_id": 14,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 92.0
+        },
+        {
+          "shift": 15,
+          "rule_id": 15,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 91.5
+        },
+        {
+          "shift": 16,
+          "rule_id": 16,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 91.25
+        },
+        {
+          "shift": 17,
+          "rule_id": 17,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 95.5
+        },
+        {
+          "shift": 18,
+          "rule_id": 18,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 93.5
+        },
+        {
+          "shift": 19,
+          "rule_id": 19,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 90.25
+        },
+        {
+          "shift": 20,
+          "rule_id": 20,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 89.5
+        },
+        {
+          "shift": 21,
+          "rule_id": 21,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 94.25
+        },
+        {
+          "shift": 22,
+          "rule_id": 22,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 91.0
+        },
+        {
+          "shift": 23,
+          "rule_id": 23,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 93.75
+        },
+        {
+          "shift": 24,
+          "rule_id": 24,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 95.25
+        },
+        {
+          "shift": 25,
+          "rule_id": 0,
+          "kind": "revisit",
+          "is_revisit": true,
+          "ep_to_crit": 428,
+          "reached_crit": true,
+          "end_greedy_acc": 94.25
+        },
+        {
+          "shift": 26,
+          "rule_id": 1,
+          "kind": "revisit",
+          "is_revisit": true,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 90.75
+        },
+        {
+          "shift": 27,
+          "rule_id": 2,
+          "kind": "revisit",
+          "is_revisit": true,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 90.75
+        },
+        {
+          "shift": 28,
+          "rule_id": 3,
+          "kind": "revisit",
+          "is_revisit": true,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 94.5
+        },
+        {
+          "shift": 29,
+          "rule_id": 25,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 440,
+          "reached_crit": true,
+          "end_greedy_acc": 91.25
+        },
+        {
+          "shift": 30,
+          "rule_id": 26,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 93.75
+        },
+        {
+          "shift": 31,
+          "rule_id": 27,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 94.5
+        },
+        {
+          "shift": 32,
+          "rule_id": 28,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 91.25
+        },
+        {
+          "shift": 33,
+          "rule_id": 29,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 93.25
+        },
+        {
+          "shift": 34,
+          "rule_id": 30,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 91.25
+        },
+        {
+          "shift": 35,
+          "rule_id": 31,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 93.0
+        },
+        {
+          "shift": 36,
+          "rule_id": 32,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 94.5
+        },
+        {
+          "shift": 37,
+          "rule_id": 33,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 91.5
+        },
+        {
+          "shift": 38,
+          "rule_id": 34,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 96.25
+        },
+        {
+          "shift": 39,
+          "rule_id": 35,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 88.75
+        },
+        {
+          "shift": 40,
+          "rule_id": 36,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 92.75
+        },
+        {
+          "shift": 41,
+          "rule_id": 37,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 93.0
+        },
+        {
+          "shift": 42,
+          "rule_id": 38,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 88.0
+        },
+        {
+          "shift": 43,
+          "rule_id": 39,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 426,
+          "reached_crit": true,
+          "end_greedy_acc": 93.75
+        },
+        {
+          "shift": 44,
+          "rule_id": 40,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 95.5
+        },
+        {
+          "shift": 45,
+          "rule_id": 41,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 93.0
+        },
+        {
+          "shift": 46,
+          "rule_id": 42,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 90.5
+        },
+        {
+          "shift": 47,
+          "rule_id": 43,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 87.5
+        },
+        {
+          "shift": 48,
+          "rule_id": 44,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 92.0
+        },
+        {
+          "shift": 49,
+          "rule_id": 45,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 91.0
+        },
+        {
+          "shift": 50,
+          "rule_id": 0,
+          "kind": "revisit",
+          "is_revisit": true,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 93.0
+        },
+        {
+          "shift": 51,
+          "rule_id": 1,
+          "kind": "revisit",
+          "is_revisit": true,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 93.0
+        },
+        {
+          "shift": 52,
+          "rule_id": 2,
+          "kind": "revisit",
+          "is_revisit": true,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 92.5
+        },
+        {
+          "shift": 53,
+          "rule_id": 3,
+          "kind": "revisit",
+          "is_revisit": true,
+          "ep_to_crit": 406,
+          "reached_crit": true,
+          "end_greedy_acc": 95.25
+        },
+        {
+          "shift": 54,
+          "rule_id": 46,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 95.25
+        },
+        {
+          "shift": 55,
+          "rule_id": 47,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 95.5
+        },
+        {
+          "shift": 56,
+          "rule_id": 48,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 90.75
+        },
+        {
+          "shift": 57,
+          "rule_id": 49,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 94.75
+        },
+        {
+          "shift": 58,
+          "rule_id": 50,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 91.0
+        },
+        {
+          "shift": 59,
+          "rule_id": 51,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 92.75
+        },
+        {
+          "shift": 60,
+          "rule_id": 52,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 92.5
+        },
+        {
+          "shift": 61,
+          "rule_id": 53,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 93.75
+        },
+        {
+          "shift": 62,
+          "rule_id": 54,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 439,
+          "reached_crit": true,
+          "end_greedy_acc": 95.0
+        },
+        {
+          "shift": 63,
+          "rule_id": 55,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 98.25
+        },
+        {
+          "shift": 64,
+          "rule_id": 56,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 90.25
+        },
+        {
+          "shift": 65,
+          "rule_id": 57,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 91.75
+        },
+        {
+          "shift": 66,
+          "rule_id": 58,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": true,
+          "end_greedy_acc": 95.25
+        },
+        {
+          "shift": 67,
+          "rule_id": 59,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 88.25
+        },
+        {
+          "shift": 68,
+          "rule_id": 60,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 90.0
+        },
+        {
+          "shift": 69,
+          "rule_id": 61,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 93.75
+        },
+        {
+          "shift": 70,
+          "rule_id": 62,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 90.5
+        },
+        {
+          "shift": 71,
+          "rule_id": 63,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 93.5
+        },
+        {
+          "shift": 72,
+          "rule_id": 64,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 94.5
+        },
+        {
+          "shift": 73,
+          "rule_id": 65,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 404,
+          "reached_crit": true,
+          "end_greedy_acc": 94.75
+        },
+        {
+          "shift": 74,
+          "rule_id": 66,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 90.25
+        },
+        {
+          "shift": 75,
+          "rule_id": 0,
+          "kind": "revisit",
+          "is_revisit": true,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 90.0
+        },
+        {
+          "shift": 76,
+          "rule_id": 1,
+          "kind": "revisit",
+          "is_revisit": true,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 92.5
+        },
+        {
+          "shift": 77,
+          "rule_id": 2,
+          "kind": "revisit",
+          "is_revisit": true,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 93.5
+        },
+        {
+          "shift": 78,
+          "rule_id": 3,
+          "kind": "revisit",
+          "is_revisit": true,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 94.5
+        },
+        {
+          "shift": 79,
+          "rule_id": 67,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 89.0
+        },
+        {
+          "shift": 80,
+          "rule_id": 68,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 89.75
+        },
+        {
+          "shift": 81,
+          "rule_id": 69,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 442,
+          "reached_crit": true,
+          "end_greedy_acc": 95.75
+        },
+        {
+          "shift": 82,
+          "rule_id": 70,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 93.5
+        },
+        {
+          "shift": 83,
+          "rule_id": 71,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 91.75
+        },
+        {
+          "shift": 84,
+          "rule_id": 72,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 92.0
+        },
+        {
+          "shift": 85,
+          "rule_id": 73,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 94.5
+        },
+        {
+          "shift": 86,
+          "rule_id": 74,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 92.5
+        },
+        {
+          "shift": 87,
+          "rule_id": 75,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 93.5
+        },
+        {
+          "shift": 88,
+          "rule_id": 76,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 94.5
+        },
+        {
+          "shift": 89,
+          "rule_id": 77,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 89.75
+        },
+        {
+          "shift": 90,
+          "rule_id": 78,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 92.5
+        },
+        {
+          "shift": 91,
+          "rule_id": 79,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 89.5
+        },
+        {
+          "shift": 92,
+          "rule_id": 80,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 93.75
+        },
+        {
+          "shift": 93,
+          "rule_id": 81,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 89.0
+        },
+        {
+          "shift": 94,
+          "rule_id": 82,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 91.25
+        },
+        {
+          "shift": 95,
+          "rule_id": 83,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 93.75
+        },
+        {
+          "shift": 96,
+          "rule_id": 84,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 85.75
+        },
+        {
+          "shift": 97,
+          "rule_id": 85,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 92.0
+        },
+        {
+          "shift": 98,
+          "rule_id": 86,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 94.75
+        },
+        {
+          "shift": 99,
+          "rule_id": 87,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 95.75
+        },
+        {
+          "shift": 100,
+          "rule_id": 0,
+          "kind": "revisit",
+          "is_revisit": true,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 95.5
+        },
+        {
+          "shift": 101,
+          "rule_id": 1,
+          "kind": "revisit",
+          "is_revisit": true,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 95.25
+        },
+        {
+          "shift": 102,
+          "rule_id": 2,
+          "kind": "revisit",
+          "is_revisit": true,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 94.75
+        },
+        {
+          "shift": 103,
+          "rule_id": 3,
+          "kind": "revisit",
+          "is_revisit": true,
+          "ep_to_crit": 448,
+          "reached_crit": true,
+          "end_greedy_acc": 93.25
+        },
+        {
+          "shift": 104,
+          "rule_id": 88,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 89.5
+        },
+        {
+          "shift": 105,
+          "rule_id": 89,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 93.0
+        },
+        {
+          "shift": 106,
+          "rule_id": 90,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 90.0
+        },
+        {
+          "shift": 107,
+          "rule_id": 91,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": true,
+          "end_greedy_acc": 95.0
+        },
+        {
+          "shift": 108,
+          "rule_id": 92,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 93.25
+        },
+        {
+          "shift": 109,
+          "rule_id": 93,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 96.0
+        },
+        {
+          "shift": 110,
+          "rule_id": 94,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 92.25
+        },
+        {
+          "shift": 111,
+          "rule_id": 95,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 95.75
+        },
+        {
+          "shift": 112,
+          "rule_id": 96,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 91.75
+        },
+        {
+          "shift": 113,
+          "rule_id": 97,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 93.0
+        },
+        {
+          "shift": 114,
+          "rule_id": 98,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 93.75
+        },
+        {
+          "shift": 115,
+          "rule_id": 99,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 91.0
+        },
+        {
+          "shift": 116,
+          "rule_id": 100,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 91.0
+        },
+        {
+          "shift": 117,
+          "rule_id": 101,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 89.25
+        },
+        {
+          "shift": 118,
+          "rule_id": 102,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 89.25
+        },
+        {
+          "shift": 119,
+          "rule_id": 103,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 95.0
+        },
+        {
+          "shift": 120,
+          "rule_id": 104,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 94.5
+        },
+        {
+          "shift": 121,
+          "rule_id": 105,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 92.75
+        },
+        {
+          "shift": 122,
+          "rule_id": 106,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 86.0
+        },
+        {
+          "shift": 123,
+          "rule_id": 107,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 89.5
+        },
+        {
+          "shift": 124,
+          "rule_id": 108,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 92.75
+        },
+        {
+          "shift": 125,
+          "rule_id": 0,
+          "kind": "revisit",
+          "is_revisit": true,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 92.25
+        },
+        {
+          "shift": 126,
+          "rule_id": 1,
+          "kind": "revisit",
+          "is_revisit": true,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 87.5
+        },
+        {
+          "shift": 127,
+          "rule_id": 2,
+          "kind": "revisit",
+          "is_revisit": true,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 89.25
+        },
+        {
+          "shift": 128,
+          "rule_id": 3,
+          "kind": "revisit",
+          "is_revisit": true,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 88.75
+        },
+        {
+          "shift": 129,
+          "rule_id": 109,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 93.0
+        },
+        {
+          "shift": 130,
+          "rule_id": 110,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 426,
+          "reached_crit": true,
+          "end_greedy_acc": 95.0
+        },
+        {
+          "shift": 131,
+          "rule_id": 111,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 94.5
+        },
+        {
+          "shift": 132,
+          "rule_id": 112,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 90.0
+        },
+        {
+          "shift": 133,
+          "rule_id": 113,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 91.25
+        },
+        {
+          "shift": 134,
+          "rule_id": 114,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 96.0
+        },
+        {
+          "shift": 135,
+          "rule_id": 115,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 88.5
+        },
+        {
+          "shift": 136,
+          "rule_id": 116,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 93.25
+        },
+        {
+          "shift": 137,
+          "rule_id": 117,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 94.75
+        },
+        {
+          "shift": 138,
+          "rule_id": 118,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 96.25
+        },
+        {
+          "shift": 139,
+          "rule_id": 119,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 92.25
+        },
+        {
+          "shift": 140,
+          "rule_id": 120,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 93.0
+        },
+        {
+          "shift": 141,
+          "rule_id": 121,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 87.75
+        },
+        {
+          "shift": 142,
+          "rule_id": 122,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 93.0
+        },
+        {
+          "shift": 143,
+          "rule_id": 123,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 90.5
+        },
+        {
+          "shift": 144,
+          "rule_id": 124,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 88.75
+        },
+        {
+          "shift": 145,
+          "rule_id": 125,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 93.25
+        },
+        {
+          "shift": 146,
+          "rule_id": 126,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 90.5
+        },
+        {
+          "shift": 147,
+          "rule_id": 127,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 89.25
+        },
+        {
+          "shift": 148,
+          "rule_id": 128,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 92.0
+        },
+        {
+          "shift": 149,
+          "rule_id": 129,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 94.75
+        },
+        {
+          "shift": 150,
+          "rule_id": 0,
+          "kind": "revisit",
+          "is_revisit": true,
+          "ep_to_crit": 450,
+          "reached_crit": true,
+          "end_greedy_acc": 92.5
+        },
+        {
+          "shift": 151,
+          "rule_id": 1,
+          "kind": "revisit",
+          "is_revisit": true,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 94.75
+        },
+        {
+          "shift": 152,
+          "rule_id": 2,
+          "kind": "revisit",
+          "is_revisit": true,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 90.5
+        },
+        {
+          "shift": 153,
+          "rule_id": 3,
+          "kind": "revisit",
+          "is_revisit": true,
+          "ep_to_crit": 424,
+          "reached_crit": true,
+          "end_greedy_acc": 92.75
+        },
+        {
+          "shift": 154,
+          "rule_id": 130,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 92.0
+        },
+        {
+          "shift": 155,
+          "rule_id": 131,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 94.25
+        },
+        {
+          "shift": 156,
+          "rule_id": 132,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 88.5
+        },
+        {
+          "shift": 157,
+          "rule_id": 133,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 92.75
+        },
+        {
+          "shift": 158,
+          "rule_id": 134,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 91.75
+        },
+        {
+          "shift": 159,
+          "rule_id": 135,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 91.0
+        },
+        {
+          "shift": 160,
+          "rule_id": 136,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 91.75
+        },
+        {
+          "shift": 161,
+          "rule_id": 137,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 95.0
+        },
+        {
+          "shift": 162,
+          "rule_id": 138,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 92.25
+        },
+        {
+          "shift": 163,
+          "rule_id": 139,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 441,
+          "reached_crit": true,
+          "end_greedy_acc": 91.75
+        },
+        {
+          "shift": 164,
+          "rule_id": 140,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 88.75
+        },
+        {
+          "shift": 165,
+          "rule_id": 141,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 87.75
+        },
+        {
+          "shift": 166,
+          "rule_id": 142,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 440,
+          "reached_crit": true,
+          "end_greedy_acc": 91.5
+        },
+        {
+          "shift": 167,
+          "rule_id": 143,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 87.25
+        },
+        {
+          "shift": 168,
+          "rule_id": 144,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 93.25
+        },
+        {
+          "shift": 169,
+          "rule_id": 145,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 94.25
+        },
+        {
+          "shift": 170,
+          "rule_id": 146,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 93.0
+        },
+        {
+          "shift": 171,
+          "rule_id": 147,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 97.5
+        },
+        {
+          "shift": 172,
+          "rule_id": 148,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 92.75
+        },
+        {
+          "shift": 173,
+          "rule_id": 149,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 93.5
+        },
+        {
+          "shift": 174,
+          "rule_id": 150,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 449,
+          "reached_crit": true,
+          "end_greedy_acc": 92.0
+        },
+        {
+          "shift": 175,
+          "rule_id": 0,
+          "kind": "revisit",
+          "is_revisit": true,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 93.0
+        },
+        {
+          "shift": 176,
+          "rule_id": 1,
+          "kind": "revisit",
+          "is_revisit": true,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 93.0
+        },
+        {
+          "shift": 177,
+          "rule_id": 2,
+          "kind": "revisit",
+          "is_revisit": true,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 95.25
+        },
+        {
+          "shift": 178,
+          "rule_id": 3,
+          "kind": "revisit",
+          "is_revisit": true,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 92.5
+        },
+        {
+          "shift": 179,
+          "rule_id": 151,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 94.25
+        },
+        {
+          "shift": 180,
+          "rule_id": 152,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 96.0
+        },
+        {
+          "shift": 181,
+          "rule_id": 153,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 96.5
+        },
+        {
+          "shift": 182,
+          "rule_id": 154,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 92.25
+        },
+        {
+          "shift": 183,
+          "rule_id": 155,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 90.0
+        },
+        {
+          "shift": 184,
+          "rule_id": 156,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 90.0
+        },
+        {
+          "shift": 185,
+          "rule_id": 157,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 93.75
+        },
+        {
+          "shift": 186,
+          "rule_id": 158,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 90.75
+        },
+        {
+          "shift": 187,
+          "rule_id": 159,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 92.25
+        },
+        {
+          "shift": 188,
+          "rule_id": 160,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 95.5
+        },
+        {
+          "shift": 189,
+          "rule_id": 161,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 90.5
+        },
+        {
+          "shift": 190,
+          "rule_id": 162,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 92.75
+        },
+        {
+          "shift": 191,
+          "rule_id": 163,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 90.5
+        },
+        {
+          "shift": 192,
+          "rule_id": 164,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 88.75
+        },
+        {
+          "shift": 193,
+          "rule_id": 165,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 92.5
+        },
+        {
+          "shift": 194,
+          "rule_id": 166,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 89.0
+        },
+        {
+          "shift": 195,
+          "rule_id": 167,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 93.75
+        },
+        {
+          "shift": 196,
+          "rule_id": 168,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 91.75
+        },
+        {
+          "shift": 197,
+          "rule_id": 169,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 89.0
+        },
+        {
+          "shift": 198,
+          "rule_id": 170,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 92.0
+        },
+        {
+          "shift": 199,
+          "rule_id": 171,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 93.25
+        },
+        {
+          "shift": 200,
+          "rule_id": 0,
+          "kind": "revisit",
+          "is_revisit": true,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 87.5
+        },
+        {
+          "shift": 201,
+          "rule_id": 1,
+          "kind": "revisit",
+          "is_revisit": true,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 92.0
+        },
+        {
+          "shift": 202,
+          "rule_id": 2,
+          "kind": "revisit",
+          "is_revisit": true,
+          "ep_to_crit": 419,
+          "reached_crit": true,
+          "end_greedy_acc": 95.75
+        },
+        {
+          "shift": 203,
+          "rule_id": 3,
+          "kind": "revisit",
+          "is_revisit": true,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 94.75
+        },
+        {
+          "shift": 204,
+          "rule_id": 172,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 93.5
+        },
+        {
+          "shift": 205,
+          "rule_id": 173,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 89.5
+        },
+        {
+          "shift": 206,
+          "rule_id": 174,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 87.75
+        },
+        {
+          "shift": 207,
+          "rule_id": 175,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 90.75
+        },
+        {
+          "shift": 208,
+          "rule_id": 176,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 87.25
+        },
+        {
+          "shift": 209,
+          "rule_id": 177,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 88.0
+        },
+        {
+          "shift": 210,
+          "rule_id": 178,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 90.75
+        },
+        {
+          "shift": 211,
+          "rule_id": 179,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 440,
+          "reached_crit": true,
+          "end_greedy_acc": 90.75
+        },
+        {
+          "shift": 212,
+          "rule_id": 180,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 422,
+          "reached_crit": true,
+          "end_greedy_acc": 94.5
+        },
+        {
+          "shift": 213,
+          "rule_id": 181,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 447,
+          "reached_crit": true,
+          "end_greedy_acc": 92.5
+        },
+        {
+          "shift": 214,
+          "rule_id": 182,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 446,
+          "reached_crit": true,
+          "end_greedy_acc": 91.75
+        },
+        {
+          "shift": 215,
+          "rule_id": 183,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 91.25
+        },
+        {
+          "shift": 216,
+          "rule_id": 184,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 88.0
+        },
+        {
+          "shift": 217,
+          "rule_id": 185,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 92.25
+        },
+        {
+          "shift": 218,
+          "rule_id": 186,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 94.25
+        },
+        {
+          "shift": 219,
+          "rule_id": 187,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 93.75
+        },
+        {
+          "shift": 220,
+          "rule_id": 188,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 89.5
+        },
+        {
+          "shift": 221,
+          "rule_id": 189,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 437,
+          "reached_crit": true,
+          "end_greedy_acc": 97.0
+        },
+        {
+          "shift": 222,
+          "rule_id": 190,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 93.75
+        },
+        {
+          "shift": 223,
+          "rule_id": 191,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 94.25
+        },
+        {
+          "shift": 224,
+          "rule_id": 192,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 449,
+          "reached_crit": true,
+          "end_greedy_acc": 95.0
+        },
+        {
+          "shift": 225,
+          "rule_id": 0,
+          "kind": "revisit",
+          "is_revisit": true,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 95.0
+        },
+        {
+          "shift": 226,
+          "rule_id": 1,
+          "kind": "revisit",
+          "is_revisit": true,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 92.75
+        },
+        {
+          "shift": 227,
+          "rule_id": 2,
+          "kind": "revisit",
+          "is_revisit": true,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 95.25
+        },
+        {
+          "shift": 228,
+          "rule_id": 3,
+          "kind": "revisit",
+          "is_revisit": true,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 93.5
+        },
+        {
+          "shift": 229,
+          "rule_id": 193,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 93.75
+        },
+        {
+          "shift": 230,
+          "rule_id": 194,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 95.5
+        },
+        {
+          "shift": 231,
+          "rule_id": 195,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 94.25
+        },
+        {
+          "shift": 232,
+          "rule_id": 196,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 91.75
+        },
+        {
+          "shift": 233,
+          "rule_id": 197,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 93.75
+        },
+        {
+          "shift": 234,
+          "rule_id": 198,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 89.75
+        },
+        {
+          "shift": 235,
+          "rule_id": 199,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 445,
+          "reached_crit": true,
+          "end_greedy_acc": 93.0
+        },
+        {
+          "shift": 236,
+          "rule_id": 200,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 94.0
+        },
+        {
+          "shift": 237,
+          "rule_id": 201,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 90.0
+        },
+        {
+          "shift": 238,
+          "rule_id": 202,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 90.5
+        },
+        {
+          "shift": 239,
+          "rule_id": 203,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 93.25
+        },
+        {
+          "shift": 240,
+          "rule_id": 204,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 89.25
+        },
+        {
+          "shift": 241,
+          "rule_id": 205,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 91.75
+        },
+        {
+          "shift": 242,
+          "rule_id": 206,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 90.25
+        },
+        {
+          "shift": 243,
+          "rule_id": 207,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 94.0
+        },
+        {
+          "shift": 244,
+          "rule_id": 208,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 90.25
+        },
+        {
+          "shift": 245,
+          "rule_id": 209,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 94.25
+        },
+        {
+          "shift": 246,
+          "rule_id": 210,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 93.75
+        },
+        {
+          "shift": 247,
+          "rule_id": 211,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 91.75
+        },
+        {
+          "shift": 248,
+          "rule_id": 212,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 91.0
+        },
+        {
+          "shift": 249,
+          "rule_id": 213,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 89.25
+        },
+        {
+          "shift": 250,
+          "rule_id": 0,
+          "kind": "revisit",
+          "is_revisit": true,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 91.75
+        },
+        {
+          "shift": 251,
+          "rule_id": 1,
+          "kind": "revisit",
+          "is_revisit": true,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 91.0
+        },
+        {
+          "shift": 252,
+          "rule_id": 2,
+          "kind": "revisit",
+          "is_revisit": true,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 88.25
+        },
+        {
+          "shift": 253,
+          "rule_id": 3,
+          "kind": "revisit",
+          "is_revisit": true,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 90.75
+        },
+        {
+          "shift": 254,
+          "rule_id": 214,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 93.0
+        },
+        {
+          "shift": 255,
+          "rule_id": 215,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 90.25
+        },
+        {
+          "shift": 256,
+          "rule_id": 216,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 90.25
+        },
+        {
+          "shift": 257,
+          "rule_id": 217,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 92.75
+        },
+        {
+          "shift": 258,
+          "rule_id": 218,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 95.5
+        },
+        {
+          "shift": 259,
+          "rule_id": 219,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 91.0
+        },
+        {
+          "shift": 260,
+          "rule_id": 220,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 92.0
+        },
+        {
+          "shift": 261,
+          "rule_id": 221,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 441,
+          "reached_crit": true,
+          "end_greedy_acc": 90.75
+        },
+        {
+          "shift": 262,
+          "rule_id": 222,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 85.25
+        },
+        {
+          "shift": 263,
+          "rule_id": 223,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 421,
+          "reached_crit": true,
+          "end_greedy_acc": 96.75
+        },
+        {
+          "shift": 264,
+          "rule_id": 224,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 88.75
+        },
+        {
+          "shift": 265,
+          "rule_id": 225,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 93.75
+        },
+        {
+          "shift": 266,
+          "rule_id": 226,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 92.5
+        },
+        {
+          "shift": 267,
+          "rule_id": 227,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 93.5
+        },
+        {
+          "shift": 268,
+          "rule_id": 228,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 95.5
+        },
+        {
+          "shift": 269,
+          "rule_id": 229,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 91.75
+        },
+        {
+          "shift": 270,
+          "rule_id": 230,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 87.25
+        },
+        {
+          "shift": 271,
+          "rule_id": 231,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 86.0
+        },
+        {
+          "shift": 272,
+          "rule_id": 232,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 89.75
+        },
+        {
+          "shift": 273,
+          "rule_id": 233,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 93.75
+        },
+        {
+          "shift": 274,
+          "rule_id": 234,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 93.25
+        },
+        {
+          "shift": 275,
+          "rule_id": 0,
+          "kind": "revisit",
+          "is_revisit": true,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 93.75
+        },
+        {
+          "shift": 276,
+          "rule_id": 1,
+          "kind": "revisit",
+          "is_revisit": true,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 90.25
+        },
+        {
+          "shift": 277,
+          "rule_id": 2,
+          "kind": "revisit",
+          "is_revisit": true,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 90.75
+        },
+        {
+          "shift": 278,
+          "rule_id": 3,
+          "kind": "revisit",
+          "is_revisit": true,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 93.5
+        },
+        {
+          "shift": 279,
+          "rule_id": 235,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 93.25
+        },
+        {
+          "shift": 280,
+          "rule_id": 236,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 86.5
+        },
+        {
+          "shift": 281,
+          "rule_id": 237,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 424,
+          "reached_crit": true,
+          "end_greedy_acc": 91.25
+        },
+        {
+          "shift": 282,
+          "rule_id": 238,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 93.0
+        },
+        {
+          "shift": 283,
+          "rule_id": 239,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 429,
+          "reached_crit": true,
+          "end_greedy_acc": 93.5
+        },
+        {
+          "shift": 284,
+          "rule_id": 240,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 95.0
+        },
+        {
+          "shift": 285,
+          "rule_id": 241,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 93.25
+        },
+        {
+          "shift": 286,
+          "rule_id": 242,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 93.25
+        },
+        {
+          "shift": 287,
+          "rule_id": 243,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 93.75
+        },
+        {
+          "shift": 288,
+          "rule_id": 244,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 92.25
+        },
+        {
+          "shift": 289,
+          "rule_id": 245,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 92.75
+        },
+        {
+          "shift": 290,
+          "rule_id": 246,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 93.25
+        },
+        {
+          "shift": 291,
+          "rule_id": 247,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 91.5
+        },
+        {
+          "shift": 292,
+          "rule_id": 248,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 94.75
+        },
+        {
+          "shift": 293,
+          "rule_id": 249,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 95.75
+        },
+        {
+          "shift": 294,
+          "rule_id": 250,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 438,
+          "reached_crit": true,
+          "end_greedy_acc": 92.25
+        },
+        {
+          "shift": 295,
+          "rule_id": 251,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 442,
+          "reached_crit": true,
+          "end_greedy_acc": 94.5
+        },
+        {
+          "shift": 296,
+          "rule_id": 252,
+          "kind": "polarity_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 96.25
+        },
+        {
+          "shift": 297,
+          "rule_id": 253,
+          "kind": "subspace_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 88.0
+        },
+        {
+          "shift": 298,
+          "rule_id": 254,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 90.5
+        },
+        {
+          "shift": 299,
+          "rule_id": 255,
+          "kind": "order_and_swap",
+          "is_revisit": false,
+          "ep_to_crit": 450,
+          "reached_crit": false,
+          "end_greedy_acc": 93.25
+        }
+      ]
+    }
+  }
+}
